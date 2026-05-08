@@ -1,0 +1,41 @@
+METADATA
+Name: Three-equation New-Keynesian model with a permanent productivity shock
+Description: Contains persistent demand and productivity shocks
+Author: Konstantinos Theodoridis, doctored by Kate Reinold
+
+MODEL VARIABLES
+GDP: 						        gdp
+GDP growth:                         dgdp
+Inflation: 					        pinf
+Productivity exogenous process: 	z
+Demand forcing process:             g
+Nominal interest rate: 				r
+
+SHOCKS
+Demand shock: 					    vg
+Permanent productivity shock: 		vz
+Monetary policy shock: 				vm
+
+PARAMETERS
+Discount factor: 				            beta:		0.998	
+Intertemporal substitution: 		        tau:		1.5	
+Slope of Philips curve: 			        kappa:		0.5	
+Inflation policy reaction: 			        psipinf:	1.5  	
+GDP policy reaction: 				        psigdp:		0.125	
+Persistence of the demand process: 	        rhog:		0.8	
+Persistence of the productivity process: 	rhoz:		0.9	
+Std of demand shock: 				        sigmavg:	0.5	
+ Std of productivity shock: 			    sigmavz:	0.5	
+Std of monetary policy shock:	 		    sigmavm:	0.5	
+Lag in IS curve:				            rhogdp:		0.15	
+Lag in Phillips curve:				        rhopinf:	0.15	
+
+
+MODEL EQUATIONS
+IS curve: 					gdp{t} = rhogdp*gdp{t-1} + gdp{t+1} - (1/tau)*(r{t}-pinf{t+1}) + (1-rhog)*g{t} + (rhoz/tau) * z{t}
+Phillips curve: 				pinf{t} = rhopinf*pinf{t-1} + beta*pinf{t+1} + kappa*(gdp{t}-z{t})
+Taylor rule: 					r{t} = psipinf*pinf{t}+psigdp*gdp{t} + sigmavm*vm{t}
+GDP growth:                         dgdp{t} = gdp{t} - gdp{t-1}
+Demand forcing process: 			g{t} = rhog*g{t-1} + sigmavg*vg{t}
+Productivity forcing process: 			z{t} = rhoz*z{t-1} + sigmavz*vz{t}
+

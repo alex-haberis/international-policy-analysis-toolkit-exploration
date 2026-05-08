@@ -1,0 +1,2187 @@
+METADATA         
+Name:          FRBUSv2022 
+Description:   Model converted from Dynare files  09-Apr-2026 11:20:39 
+Author:        Alex Haberis. Converted from 2022 release of the linear version of FRBUS.
+
+ 
+%Modifications in variable names:
+%-------------------------------
+%Suffix '_mps' added to modified names. 
+%Suffix '_ssmps' added to steady-state variables. 
+%Suffix '' to var existing with lower and upper cases.
+ 
+
+ 
+MODEL VARIABLES 
+Definition of PCE inflation: PCEinflation
+Lag identity for picniaLag: picniaLag
+Lag identity for picniaLag2: picniaLag2
+Definition of annual GDP growth: d4xgdp
+Lag identity for xgdp_l: xgdp_l_Lag
+Lag identity for xgdp_l_Lag2: xgdp_l_Lag2
+Lag identity for xgdp_l_Lag3: xgdp_l_Lag3
+Lag identity for rff : rfflag
+rInstr       :         rInstr
+  1 delrff         :    delrff 
+  2 dpadj          :    dpadj 
+  3 dpgap          :    dpgap 
+  4 ebfi_l         :    ebfi_l 
+  5 ebfin_l        :    ebfin_l 
+  6 ec_l           :    ec_l 
+  7 ecd_l          :    ecd_l 
+  8 ech_l          :    ech_l 
+  9 ecnia_l        :    ecnia_l 
+ 10 ecnian_l       :    ecnian_l 
+ 11 eco_l          :    eco_l 
+ 12 egfe_l         :    egfe_l 
+ 13 egfen_l        :    egfen_l 
+ 14 egfet_l        :    egfet_l 
+ 15 egfl_l         :    egfl_l 
+ 16 egfln_l        :    egfln_l 
+ 17 egflt_l        :    egflt_l 
+ 18 egse_l         :    egse_l 
+ 19 egsen_l        :    egsen_l 
+ 20 egset_l        :    egset_l 
+ 21 egsl_l         :    egsl_l 
+ 22 egsln_l        :    egsln_l 
+ 23 egslt_l        :    egslt_l 
+ 24 eh_l           :    eh_l 
+ 25 ehn_l          :    ehn_l 
+ 26 em_l           :    em_l 
+ 27 emn_l          :    emn_l 
+ 28 emo_l          :    emo_l 
+ 29 emon_l         :    emon_l 
+ 30 emp_l          :    emp_l 
+ 31 empn_l         :    empn_l 
+ 32 ex_l           :    ex_l 
+ 33 exn_l          :    exn_l 
+ 34 fcbn_l         :    fcbn_l 
+ 35 fgdp_l         :    fgdp_l 
+ 36 fgdpt_l        :    fgdpt_l 
+ 37 fnicn_l        :    fnicn_l 
+ 38 fniln_l        :    fniln_l 
+ 39 fnirn_l        :    fnirn_l 
+ 40 fpc_l          :    fpc_l 
+ 41 fpi10          :    fpi10 
+ 42 fpi10t_mps     :    fpi10t_mps 
+ 43 fpic           :    fpic 
+ 44 fpx_l          :    fpx_l 
+ 45 fpxr_l         :    fpxr_l 
+ 46 fpxrr_l        :    fpxrr_l 
+ 47 frl10          :    frl10 
+ 48 frs10          :    frs10 
+ 49 frstar         :    frstar 
+ 50 ftcin_l        :    ftcin_l 
+ 51 fxgap          :    fxgap 
+ 52 fynicn_l       :    fynicn_l 
+ 53 fyniln_l       :    fyniln_l 
+ 54 gfdbtnp_l      :    gfdbtnp_l 
+ 55 gfdbtn_l       :    gfdbtn_l 
+ 56 ugfsrp         :    ugfsrp 
+ 57 uleg_l         :    uleg_l 
+ 58 gfexpn_l       :    gfexpn_l 
+ 59 gfintn_l       :    gfintn_l 
+ 60 gfrecn_l       :    gfrecn_l 
+ 61 gtn_l          :    gtn_l 
+ 62 gtr_l          :    gtr_l 
+ 63 gtrd           :    gtrd 
+ 64 hgemp          :    hgemp 
+ 65 hggdp          :    hggdp 
+ 66 hggdpt         :    hggdpt 
+ 67 hgpbfir        :    hgpbfir 
+ 68 hgpkir         :    hgpkir 
+ 69 hgynid         :    hgynid 
+ 70 hks            :    hks 
+ 71 hlept          :    hlept 
+ 72 hlprdt         :    hlprdt 
+ 73 hmfpt          :    hmfpt 
+ 74 hqlfpr         :    hqlfpr 
+ 75 hqlww          :    hqlww 
+ 76 huqpct         :    huqpct 
+ 77 huxb           :    huxb 
+ 78 hxbt           :    hxbt 
+ 79 hxbtr          :    hxbtr 
+ 80 jccan_l        :    jccan_l 
+ 81 jkcd_l         :    jkcd_l 
+ 82 kbfi_l         :    kbfi_l 
+ 83 kcd_l          :    kcd_l 
+ 84 kh_l           :    kh_l 
+ 85 ki_l           :    ki_l 
+ 86 ks_l           :    ks_l 
+ 87 leg_l          :    leg_l 
+ 88 leh_l          :    leh_l 
+ 89 leo_l          :    leo_l 
+ 90 lep_l          :    lep_l 
+ 91 leppot_l       :    leppot_l 
+ 92 lf_l           :    lf_l 
+ 93 lfpr           :    lfpr 
+ 94 lhp_l          :    lhp_l 
+ 95 lprdt_l        :    lprdt_l 
+ 96 lur            :    lur 
+ 97 lurnat         :    lurnat 
+ 98 lww_l          :    lww_l 
+ 99 mei_l          :    mei_l 
+100 mep_l          :    mep_l 
+101 mfpt_l         :    mfpt_l 
+102 pbfir_l        :    pbfir_l 
+103 pcdr_l         :    pcdr_l 
+104 pcer_l         :    pcer_l 
+105 pcfr_l         :    pcfr_l 
+106 pchr_l         :    pchr_l 
+107 pcnia_l        :    pcnia_l 
+108 pcor_l         :    pcor_l 
+109 pcpi_l         :    pcpi_l 
+110 pcpix_l        :    pcpix_l 
+111 pcxfe_l        :    pcxfe_l 
+112 pegfr_l        :    pegfr_l 
+113 pegsr_l        :    pegsr_l 
+114 pgdp_l         :    pgdp_l 
+115 pgfl_l         :    pgfl_l 
+116 pgsl_l         :    pgsl_l 
+117 phouse_l       :    phouse_l 
+118 phr_l          :    phr_l 
+119 pic4           :    pic4 
+120 picnia         :    picnia 
+121 picx4          :    picx4 
+122 picxfe         :    picxfe 
+123 pieci          :    pieci 
+124 pigdp          :    pigdp 
+125 pipl           :    pipl 
+126 pipxnc         :    pipxnc 
+127 pkbfir         :    pkbfir 
+128 pl_l           :    pl_l 
+129 pmo_l          :    pmo_l 
+130 pmp_l          :    pmp_l 
+131 poil_l         :    poil_l 
+132 poilr_l        :    poilr_l 
+133 ptr            :    ptr 
+134 pxb_l          :    pxb_l 
+135 pxnc_l         :    pxnc_l 
+136 pxp_l          :    pxp_l 
+137 pxr_l          :    pxr_l 
+138 qebfi_l        :    qebfi_l 
+139 qec_l          :    qec_l 
+140 qecd_l         :    qecd_l 
+141 qeco_l         :    qeco_l 
+142 qeh_l          :    qeh_l 
+143 qkir_l         :    qkir_l 
+144 qlf_l          :    qlf_l 
+145 qlfpr          :    qlfpr 
+146 qlhp_l         :    qlhp_l 
+147 qlww_l         :    qlww_l 
+148 qpcnia_l       :    qpcnia_l 
+149 qpl_l          :    qpl_l 
+150 qpmo_l         :    qpmo_l 
+151 qpxb_l         :    qpxb_l 
+152 qpxnc_l        :    qpxnc_l 
+153 qpxp_l         :    qpxp_l 
+154 qynidn_l       :    qynidn_l 
+155 rbbb           :    rbbb 
+156 rbbbp          :    rbbbp 
+157 rbfi           :    rbfi 
+158 rcar           :    rcar 
+159 rccd           :    rccd 
+160 rcch           :    rcch 
+161 rcgain         :    rcgain 
+162 req            :    req 
+163 reqp           :    reqp 
+164 rfynic         :    rfynic 
+165 rfynil         :    rfynil 
+166 rg10           :    rg10 
+167 rg10p          :    rg10p 
+168 rg30           :    rg30 
+169 rg30p          :    rg30p 
+170 rg5            :    rg5 
+171 rg5p           :    rg5p 
+172 rgfint         :    rgfint 
+173 rgw            :    rgw 
+174 rme            :    rme 
+175 rrff           :    rrff 
+176 rrtr           :    rrtr 
+177 rspnia         :    rspnia 
+178 rstar          :    rstar 
+179 rtb            :    rtb 
+180 rtbfi_l        :    rtbfi_l 
+181 rtinv          :    rtinv 
+182 rtr            :    rtr 
+183 tcin_l         :    tcin_l 
+184 tpn_l          :    tpn_l 
+185 trci           :    trci 
+186 trp            :    trp 
+187 trpt           :    trpt 
+188 trptd          :    trptd 
+189 trpts          :    trpts 
+190 tryh           :    tryh 
+191 uqpct_l        :    uqpct_l 
+192 uxbt_l         :    uxbt_l 
+193 uynicpnr       :    uynicpnr 
+194 vbfi           :    vbfi 
+195 wpo_l          :    wpo_l 
+196 wpon_l         :    wpon_l 
+197 wps_l          :    wps_l 
+198 wpsn_l         :    wpsn_l 
+199 xb_l           :    xb_l 
+200 xbn_l          :    xbn_l 
+201 xbo_l          :    xbo_l 
+202 xbt_l          :    xbt_l 
+203 xbtr_l         :    xbtr_l 
+204 xfs_l          :    xfs_l 
+205 xfsn_l         :    xfsn_l 
+206 xgap           :    xgap 
+207 xgap2          :    xgap2 
+208 xgdi_l         :    xgdi_l 
+209 xgdin_l        :    xgdin_l 
+210 xgdo_l         :    xgdo_l 
+211 xgdp_l         :    xgdp_l 
+212 xgdpn_l        :    xgdpn_l 
+213 xgdpt_l        :    xgdpt_l 
+214 xgdptn_l       :    xgdptn_l 
+215 xp_l           :    xp_l 
+216 xpn_l          :    xpn_l 
+217 ydn_l          :    ydn_l 
+218 yh_l           :    yh_l 
+219 yhgap          :    yhgap 
+220 yhibn_l        :    yhibn_l 
+221 yhl_l          :    yhl_l 
+222 yhln_l         :    yhln_l 
+223 yhp_l          :    yhp_l 
+224 yhpcd_l        :    yhpcd_l 
+225 yhpgap         :    yhpgap 
+226 yhpntn_l       :    yhpntn_l 
+227 yhpshr_l       :    yhpshr_l 
+228 yhptn_l        :    yhptn_l 
+229 yhshr_l        :    yhshr_l 
+230 yhsn_l         :    yhsn_l 
+231 yht_l          :    yht_l 
+232 yhtgap         :    yhtgap 
+233 yhtn_l         :    yhtn_l 
+234 yhtshr_l       :    yhtshr_l 
+235 ykbfin_l       :    ykbfin_l 
+236 ykin_l         :    ykin_l 
+237 ynicpn_l       :    ynicpn_l 
+238 ynidn_l        :    ynidn_l 
+239 yniln_l        :    yniln_l 
+240 ynin_l         :    ynin_l 
+241 ynirn_l        :    ynirn_l 
+242 ypn_l          :    ypn_l 
+243 zdivgr         :    zdivgr 
+244 zebfi          :    zebfi 
+245 zecd           :    zecd 
+246 zeco           :    zeco 
+247 zeh            :    zeh 
+248 zgap05         :    zgap05 
+249 zgap10         :    zgap10 
+250 zgap30         :    zgap30 
+251 zgapc2         :    zgapc2 
+252 zlhp           :    zlhp 
+253 zpi10          :    zpi10 
+254 zpi10f         :    zpi10f 
+255 zpi5           :    zpi5 
+256 zpib5          :    zpib5 
+257 zpic30         :    zpic30 
+258 zpic58         :    zpic58 
+259 zpicxfe        :    zpicxfe 
+260 zpieci         :    zpieci 
+261 zrff10         :    zrff10 
+262 zrff30         :    zrff30 
+263 zrff5          :    zrff5 
+264 zyh_l          :    zyh_l 
+265 zyhp_l         :    zyhp_l 
+266 zyhpst_l       :    zyhpst_l 
+267 zyhst_l        :    zyhst_l 
+268 zyht_l         :    zyht_l 
+269 zyhtst_l       :    zyhtst_l 
+270 zynid          :    zynid 
+271 ugap           :    ugap 
+272 rff            :    rff 
+273 rule           :    rule 
+274 fiscal         :    fiscal 
+275 fiscalav       :    fiscalav 
+% 276 - 336 were processes for mon pol news shocks
+337 AUX_ENDO_LEAD_4864:    AUX_ENDO_LEAD_4864 
+338 AUX_ENDO_LEAD_4868:    AUX_ENDO_LEAD_4868 
+339 AUX_ENDO_LEAD_4872:    AUX_ENDO_LEAD_4872 
+340 AUX_ENDO_LEAD_4876:    AUX_ENDO_LEAD_4876 
+341 AUX_ENDO_LEAD_4880:    AUX_ENDO_LEAD_4880 
+342 AUX_ENDO_LEAD_4884:    AUX_ENDO_LEAD_4884 
+343 AUX_ENDO_LEAD_4044:    AUX_ENDO_LEAD_4044 
+344 AUX_ENDO_LAG_3_1  :    AUX_ENDO_LAG_3_1 
+345 AUX_ENDO_LAG_3_2  :    AUX_ENDO_LAG_3_2 
+346 AUX_ENDO_LAG_198_1:    AUX_ENDO_LAG_198_1 
+347 AUX_ENDO_LAG_6_1  :    AUX_ENDO_LAG_6_1 
+348 AUX_ENDO_LAG_83_1 :    AUX_ENDO_LAG_83_1 
+349 AUX_ENDO_LAG_7_1  :    AUX_ENDO_LAG_7_1 
+350 AUX_ENDO_LAG_83_2 :    AUX_ENDO_LAG_83_2 
+351 AUX_ENDO_LAG_10_1 :    AUX_ENDO_LAG_10_1 
+352 AUX_ENDO_LAG_11_1 :    AUX_ENDO_LAG_11_1 
+353 AUX_ENDO_LAG_11_2 :    AUX_ENDO_LAG_11_2 
+354 AUX_ENDO_LAG_65_1 :    AUX_ENDO_LAG_65_1 
+355 AUX_ENDO_LAG_65_2 :    AUX_ENDO_LAG_65_2 
+356 AUX_ENDO_LAG_14_1 :    AUX_ENDO_LAG_14_1 
+357 AUX_ENDO_LAG_14_2 :    AUX_ENDO_LAG_14_2 
+358 AUX_ENDO_LAG_17_1 :    AUX_ENDO_LAG_17_1 
+359 AUX_ENDO_LAG_17_2 :    AUX_ENDO_LAG_17_2 
+360 AUX_ENDO_LAG_20_1 :    AUX_ENDO_LAG_20_1 
+361 AUX_ENDO_LAG_20_2 :    AUX_ENDO_LAG_20_2 
+362 AUX_ENDO_LAG_23_1 :    AUX_ENDO_LAG_23_1 
+363 AUX_ENDO_LAG_23_2 :    AUX_ENDO_LAG_23_2 
+364 AUX_ENDO_LAG_173_1:    AUX_ENDO_LAG_173_1 
+365 AUX_ENDO_LAG_206_1:    AUX_ENDO_LAG_206_1 
+366 AUX_ENDO_LAG_50_1 :    AUX_ENDO_LAG_50_1 
+367 AUX_ENDO_LAG_40_1 :    AUX_ENDO_LAG_40_1 
+368 AUX_ENDO_LAG_40_2 :    AUX_ENDO_LAG_40_2 
+369 AUX_ENDO_LAG_40_3 :    AUX_ENDO_LAG_40_3 
+370 AUX_ENDO_LAG_45_1 :    AUX_ENDO_LAG_45_1 
+371 AUX_ENDO_LAG_46_1 :    AUX_ENDO_LAG_46_1 
+372 AUX_ENDO_LAG_47_1 :    AUX_ENDO_LAG_47_1 
+373 AUX_ENDO_LAG_40_4 :    AUX_ENDO_LAG_40_4 
+374 AUX_ENDO_LAG_47_2 :    AUX_ENDO_LAG_47_2 
+375 AUX_ENDO_LAG_40_5 :    AUX_ENDO_LAG_40_5 
+376 AUX_ENDO_LAG_206_2:    AUX_ENDO_LAG_206_2 
+377 AUX_ENDO_LAG_206_3:    AUX_ENDO_LAG_206_3 
+378 AUX_ENDO_LAG_206_4:    AUX_ENDO_LAG_206_4 
+379 AUX_ENDO_LAG_84_1 :    AUX_ENDO_LAG_84_1 
+380 AUX_ENDO_LAG_203_1:    AUX_ENDO_LAG_203_1 
+381 AUX_ENDO_LAG_203_2:    AUX_ENDO_LAG_203_2 
+382 AUX_ENDO_LAG_93_1 :    AUX_ENDO_LAG_93_1 
+383 AUX_ENDO_LAG_200_1:    AUX_ENDO_LAG_200_1 
+384 AUX_ENDO_LAG_71_1 :    AUX_ENDO_LAG_71_1 
+385 AUX_ENDO_LAG_102_1:    AUX_ENDO_LAG_102_1 
+386 AUX_ENDO_LAG_104_1:    AUX_ENDO_LAG_104_1 
+387 AUX_ENDO_LAG_104_2:    AUX_ENDO_LAG_104_2 
+388 AUX_ENDO_LAG_104_3:    AUX_ENDO_LAG_104_3 
+389 AUX_ENDO_LAG_105_1:    AUX_ENDO_LAG_105_1 
+390 AUX_ENDO_LAG_116_1:    AUX_ENDO_LAG_116_1 
+391 AUX_ENDO_LAG_106_1:    AUX_ENDO_LAG_106_1 
+392 AUX_ENDO_LAG_106_2:    AUX_ENDO_LAG_106_2 
+393 AUX_ENDO_LAG_106_3:    AUX_ENDO_LAG_106_3 
+394 AUX_ENDO_LAG_110_1:    AUX_ENDO_LAG_110_1 
+395 AUX_ENDO_LAG_110_2:    AUX_ENDO_LAG_110_2 
+396 AUX_ENDO_LAG_110_3:    AUX_ENDO_LAG_110_3 
+397 AUX_ENDO_LAG_122_1:    AUX_ENDO_LAG_122_1 
+398 AUX_ENDO_LAG_122_2:    AUX_ENDO_LAG_122_2 
+399 AUX_ENDO_LAG_122_3:    AUX_ENDO_LAG_122_3 
+400 AUX_ENDO_LAG_125_1:    AUX_ENDO_LAG_125_1 
+401 AUX_ENDO_LAG_119_1:    AUX_ENDO_LAG_119_1 
+402 AUX_ENDO_LAG_75_1 :    AUX_ENDO_LAG_75_1 
+403 AUX_ENDO_LAG_131_1:    AUX_ENDO_LAG_131_1 
+404 AUX_ENDO_LAG_65_3 :    AUX_ENDO_LAG_65_3 
+405 AUX_ENDO_LAG_65_4 :    AUX_ENDO_LAG_65_4 
+406 AUX_ENDO_LAG_65_5 :    AUX_ENDO_LAG_65_5 
+407 AUX_ENDO_LAG_65_6 :    AUX_ENDO_LAG_65_6 
+408 AUX_ENDO_LAG_65_7 :    AUX_ENDO_LAG_65_7 
+409 AUX_ENDO_LAG_65_8 :    AUX_ENDO_LAG_65_8 
+410 AUX_ENDO_LAG_65_9 :    AUX_ENDO_LAG_65_9 
+411 AUX_ENDO_LAG_65_10:    AUX_ENDO_LAG_65_10 
+412 AUX_ENDO_LAG_65_11:    AUX_ENDO_LAG_65_11 
+413 AUX_ENDO_LAG_65_12:    AUX_ENDO_LAG_65_12 
+414 AUX_ENDO_LAG_65_13:    AUX_ENDO_LAG_65_13 
+415 AUX_ENDO_LAG_65_14:    AUX_ENDO_LAG_65_14 
+416 AUX_ENDO_LAG_163_1:    AUX_ENDO_LAG_163_1 
+417 AUX_ENDO_LAG_164_1:    AUX_ENDO_LAG_164_1 
+418 AUX_ENDO_LAG_54_1 :    AUX_ENDO_LAG_54_1 
+419 AUX_ENDO_LAG_121_1:    AUX_ENDO_LAG_121_1 
+420 AUX_ENDO_LAG_121_2:    AUX_ENDO_LAG_121_2 
+421 AUX_ENDO_LAG_178_1:    AUX_ENDO_LAG_178_1 
+422 AUX_ENDO_LAG_185_1:    AUX_ENDO_LAG_185_1 
+423 AUX_ENDO_LAG_186_1:    AUX_ENDO_LAG_186_1 
+424 AUX_ENDO_LAG_211_1:    AUX_ENDO_LAG_211_1 
+425 AUX_ENDO_LAG_237_1:    AUX_ENDO_LAG_237_1 
+426 AUX_ENDO_LAG_133_1:    AUX_ENDO_LAG_133_1 
+427 AUX_ENDO_LAG_119_2:    AUX_ENDO_LAG_119_2 
+428 AUX_ENDO_LAG_119_3:    AUX_ENDO_LAG_119_3 
+429 AUX_ENDO_LAG_271_1:    AUX_ENDO_LAG_271_1 
+430 AUX_ENDO_LAG_271_2:    AUX_ENDO_LAG_271_2 
+431 AUX_ENDO_LAG_271_3:    AUX_ENDO_LAG_271_3 
+432 AUX_ENDO_LAG_205_1:    AUX_ENDO_LAG_205_1 
+433 AUX_ENDO_LAG_205_2:    AUX_ENDO_LAG_205_2 
+434 AUX_ENDO_LAG_205_3:    AUX_ENDO_LAG_205_3 
+435 AUX_ENDO_LAG_137_1:    AUX_ENDO_LAG_137_1 
+436 AUX_ENDO_LAG_137_2:    AUX_ENDO_LAG_137_2 
+437 AUX_ENDO_LAG_137_3:    AUX_ENDO_LAG_137_3 
+438 AUX_ENDO_LAG_137_4:    AUX_ENDO_LAG_137_4 
+439 AUX_ENDO_LAG_218_1:    AUX_ENDO_LAG_218_1 
+440 AUX_ENDO_LAG_218_2:    AUX_ENDO_LAG_218_2 
+441 AUX_ENDO_LAG_218_3:    AUX_ENDO_LAG_218_3 
+442 AUX_ENDO_LAG_231_1:    AUX_ENDO_LAG_231_1 
+443 AUX_ENDO_LAG_231_2:    AUX_ENDO_LAG_231_2 
+444 AUX_ENDO_LAG_231_3:    AUX_ENDO_LAG_231_3 
+445 AUX_ENDO_LAG_224_1:    AUX_ENDO_LAG_224_1 
+446 AUX_ENDO_LAG_224_2:    AUX_ENDO_LAG_224_2 
+447 AUX_ENDO_LAG_224_3:    AUX_ENDO_LAG_224_3 
+448 AUX_ENDO_LAG_139_1:    AUX_ENDO_LAG_139_1 
+449 AUX_ENDO_LAG_139_2:    AUX_ENDO_LAG_139_2 
+450 AUX_ENDO_LAG_139_3:    AUX_ENDO_LAG_139_3 
+451 AUX_ENDO_LAG_139_4:    AUX_ENDO_LAG_139_4 
+452 AUX_ENDO_LAG_140_1:    AUX_ENDO_LAG_140_1 
+453 AUX_ENDO_LAG_140_2:    AUX_ENDO_LAG_140_2 
+454 AUX_ENDO_LAG_140_3:    AUX_ENDO_LAG_140_3 
+455 AUX_ENDO_LAG_140_4:    AUX_ENDO_LAG_140_4 
+456 AUX_ENDO_LAG_141_1:    AUX_ENDO_LAG_141_1 
+457 AUX_ENDO_LAG_141_2:    AUX_ENDO_LAG_141_2 
+458 AUX_ENDO_LAG_141_3:    AUX_ENDO_LAG_141_3 
+459 AUX_ENDO_LAG_141_4:    AUX_ENDO_LAG_141_4 
+460 AUX_ENDO_LAG_94_1 :    AUX_ENDO_LAG_94_1 
+461 AUX_ENDO_LAG_121_3:    AUX_ENDO_LAG_121_3 
+462 AUX_ENDO_LAG_95_1 :    AUX_ENDO_LAG_95_1 
+463 AUX_ENDO_LAG_96_1 :    AUX_ENDO_LAG_96_1 
+464 AUX_ENDO_LAG_153_1:    AUX_ENDO_LAG_153_1 
+465 AUX_ENDO_LAG_153_2:    AUX_ENDO_LAG_153_2 
+466 AUX_ENDO_LAG_133_2:    AUX_ENDO_LAG_133_2 
+467 AUX_ENDO_LAG_153_3:    AUX_ENDO_LAG_153_3 
+468 AUX_ENDO_LAG_133_3:    AUX_ENDO_LAG_133_3 
+469 AUX_ENDO_LAG_153_4:    AUX_ENDO_LAG_153_4 
+470 AUX_ENDO_LAG_133_4:    AUX_ENDO_LAG_133_4 
+471 AUX_EXO_LAG_393_0 :    AUX_EXO_LAG_393_0 
+472 AUX_EXO_LAG_427_0 :    AUX_EXO_LAG_427_0 
+473 AUX_EXO_LAG_399_0 :    AUX_EXO_LAG_399_0 
+474 AUX_EXO_LAG_413_0 :    AUX_EXO_LAG_413_0 
+475 AUX_EXO_LAG_410_0 :    AUX_EXO_LAG_410_0 
+476 AUX_EXO_LAG_409_0 :    AUX_EXO_LAG_409_0 
+477 AUX_EXO_LAG_416_0 :    AUX_EXO_LAG_416_0 
+478 AUX_EXO_LAG_411_0 :    AUX_EXO_LAG_411_0 
+479 AUX_EXO_LAG_414_0 :    AUX_EXO_LAG_414_0 
+480 AUX_EXO_LAG_412_0 :    AUX_EXO_LAG_412_0 
+481 AUX_EXO_LAG_390_0 :    AUX_EXO_LAG_390_0 
+482 AUX_EXO_LAG_422_0 :    AUX_EXO_LAG_422_0 
+483 AUX_EXO_LAG_401_0 :    AUX_EXO_LAG_401_0 
+484 AUX_EXO_LAG_401_1 :    AUX_EXO_LAG_401_1 
+485 AUX_EXO_LAG_402_0 :    AUX_EXO_LAG_402_0 
+486 AUX_EXO_LAG_449_0 :    AUX_EXO_LAG_449_0 
+487 AUX_EXO_LAG_449_1 :    AUX_EXO_LAG_449_1 
+488 AUX_EXO_LAG_404_0 :    AUX_EXO_LAG_404_0 
+
+ 
+SHOCKS 
+  1 ebfi_l_aerr  :    ebfi_l_aerr 
+  2 ecd_l_aerr   :    ecd_l_aerr 
+  3 ech_l_aerr   :    ech_l_aerr 
+  4 eco_l_aerr   :    eco_l_aerr 
+  5 egfe_l_aerr  :    egfe_l_aerr 
+  6 egfl_l_aerr  :    egfl_l_aerr 
+  7 egse_l_aerr  :    egse_l_aerr 
+  8 egsl_l_aerr  :    egsl_l_aerr 
+  9 eh_l_aerr    :    eh_l_aerr 
+ 10 emo_l_aerr   :    emo_l_aerr 
+ 11 emp_l_aerr   :    emp_l_aerr 
+ 12 ex_l_aerr    :    ex_l_aerr 
+ 13 fpxrr_l_aerr :    fpxrr_l_aerr 
+ 14 fxgap_aerr   :    fxgap_aerr 
+ 15 gtrd_aerr    :    gtrd_aerr 
+ 16 hmfpt_aerr   :    hmfpt_aerr 
+ 17 hqlfpr_aerr  :    hqlfpr_aerr 
+ 18 hqlww_aerr   :    hqlww_aerr 
+ 19 ki_l_aerr    :    ki_l_aerr 
+ 20 leo_l_aerr   :    leo_l_aerr 
+ 21 lfpr_aerr    :    lfpr_aerr 
+ 22 lhp_l_aerr   :    lhp_l_aerr 
+ 23 lurnat_aerr  :    lurnat_aerr 
+ 24 lww_l_aerr   :    lww_l_aerr 
+ 25 mfpt_l_aerr  :    mfpt_l_aerr 
+ 26 pbfir_l_aerr :    pbfir_l_aerr 
+ 27 pcer_l_aerr  :    pcer_l_aerr 
+ 28 pcfr_l_aerr  :    pcfr_l_aerr 
+ 29 pegfr_l_aerr :    pegfr_l_aerr 
+ 30 pegsr_l_aerr :    pegsr_l_aerr 
+ 31 phouse_l_aerr:    phouse_l_aerr 
+ 32 phr_l_aerr   :    phr_l_aerr 
+ 33 picxfe_aerr  :    picxfe_aerr 
+ 34 pieci_aerr   :    pieci_aerr 
+ 35 pmo_l_aerr   :    pmo_l_aerr 
+ 36 poilr_l_aerr :    poilr_l_aerr 
+ 37 pxr_l_aerr   :    pxr_l_aerr 
+ 38 rbbbp_aerr   :    rbbbp_aerr 
+ 39 rcar_aerr    :    rcar_aerr 
+ 40 rcgain_aerr  :    rcgain_aerr 
+ 41 reqp_aerr    :    reqp_aerr 
+ 42 rfynic_aerr  :    rfynic_aerr 
+ 43 rfynil_aerr  :    rfynil_aerr 
+ 44 rg10p_aerr   :    rg10p_aerr 
+ 45 rg30p_aerr   :    rg30p_aerr 
+ 46 rg5p_aerr    :    rg5p_aerr 
+ 47 rgfint_aerr  :    rgfint_aerr 
+ 48 rme_aerr     :    rme_aerr 
+ 49 trci_aerr    :    trci_aerr 
+ 50 trp_aerr     :    trp_aerr 
+ 51 ynidn_l_aerr :    ynidn_l_aerr 
+ 52 ynirn_l_aerr :    ynirn_l_aerr 
+ 53 adjlegrt     :    adjlegrt 
+ 54 d79a         :    d79a 
+ 55 d8095        :    d8095 
+ 56 d83          :    d83 
+ 57 d87          :    d87 
+ 58 ddockm       :    ddockm 
+ 59 ddockx       :    ddockx 
+ 60 dfmprr       :    dfmprr 
+ 61 dglprd       :    dglprd 
+ 62 emptrt       :    emptrt 
+ 63 fpitrg       :    fpitrg 
+ 64 fpxrrt       :    fpxrrt 
+ 65 ugfdbtp_l    :    ugfdbtp_l 
+ 66 gfdrt        :    gfdrt 
+ 67 gfsrt        :    gfsrt 
+ 68 gtrt         :    gtrt 
+ 69 hgpcdr       :    hgpcdr 
+ 70 hksr         :    hksr 
+ 71 jrbfi        :    jrbfi 
+ 72 jrcd         :    jrcd 
+ 73 jrh          :    jrh 
+ 74 lqualt_l     :    lqualt_l 
+ 75 n16_l        :    n16_l 
+ 76 pcfrt        :    pcfrt 
+ 77 pitarg       :    pitarg 
+ 78 pkir         :    pkir 
+ 79 poilrt       :    poilrt 
+ 80 pwstar_l     :    pwstar_l 
+ 81 qleor        :    qleor 
+ 82 rfnict       :    rfnict 
+ 83 rfrs10       :    rfrs10 
+ 84 t_mps47      :    t_mps47 
+ 85 tapddp       :    tapddp 
+ 86 tdpv         :    tdpv 
+ 87 trcit        :    trcit 
+ 88 trfcim       :    trfcim 
+ 89 trfpm        :    trfpm 
+ 90 tritc        :    tritc 
+ 91 trspp        :    trspp 
+ 92 uemot        :    uemot 
+ 93 ufcbr        :    ufcbr 
+ 94 ufnir        :    ufnir 
+ 95 uftcin       :    uftcin 
+ 96 ugfdbt_l     :    ugfdbt_l 
+ 97 upcpi        :    upcpi 
+ 98 upcpix       :    upcpix 
+ 99 upgfl        :    upgfl 
+100 upgsl        :    upgsl 
+101 upkbfir      :    upkbfir 
+102 upmp         :    upmp 
+103 upxb         :    upxb 
+104 uvbfi        :    uvbfi 
+105 uyd          :    uyd 
+106 uyhibn       :    uyhibn 
+107 uyhln        :    uyhln 
+108 uyhptn       :    uyhptn 
+109 uyhsn        :    uyhsn 
+110 uyhtn        :    uyhtn 
+111 uyl          :    uyl 
+112 uyni         :    uyni 
+113 uyp          :    uyp 
+114 ymsdn        :    ymsdn 
+115 fiscal_aerr  :    fiscal_aerr 
+116 e0           :    e0
+
+
+ 
+  
+PARAMETERS 
+   1 y_dpgap_1    : y_dpgap_1    :    0.002500 
+   2 y_dpgap_2    : y_dpgap_2    :   -0.103650 
+   3 y_dpgap_3    : y_dpgap_3    :    0.103650 
+   4 y_dpgap_4    : y_dpgap_4    :   -0.341042 
+   5 y_dpgap_5    : y_dpgap_5    :    0.341042 
+   6 y_dpgap_6    : y_dpgap_6    :   -0.121366 
+   7 y_dpgap_7    : y_dpgap_7    :    0.121366 
+   8 y_dpgap_8    : y_dpgap_8    :   -0.104959 
+   9 y_dpgap_9    : y_dpgap_9    :    0.104959 
+  10 y_dpgap_10   : y_dpgap_10   :   -0.328984 
+  11 y_dpgap_11   : y_dpgap_11   :    0.328984 
+  12 y_ebfi_l_1   : y_ebfi_l_1   :    1.276606 
+  13 y_ebfi_l_2   : y_ebfi_l_2   :    0.045362 
+  14 y_ebfi_l_3   : y_ebfi_l_3   :   -0.135656 
+  15 y_ebfi_l_4   : y_ebfi_l_4   :   -0.186312 
+  16 y_ebfi_l_5   : y_ebfi_l_5   :    0.616485 
+  17 y_ebfi_l_6   : y_ebfi_l_6   :    0.383515 
+  18 y_ebfi_l_7   : y_ebfi_l_7   :   -0.383515 
+  19 y_ebfi_l_8   : y_ebfi_l_8   :   -0.000959 
+  21 y_ec_l_1     : y_ec_l_1     :    0.731061 
+  22 y_ec_l_2     : y_ec_l_2     :   -0.731061 
+  23 y_ec_l_3     : y_ec_l_3     :    0.157421 
+  24 y_ec_l_4     : y_ec_l_4     :   -0.157421 
+  25 y_ec_l_5     : y_ec_l_5     :    0.022369 
+  26 y_ec_l_6     : y_ec_l_6     :    0.089149 
+  27 y_ec_l_7     : y_ec_l_7     :   -0.022369 
+  28 y_ec_l_8     : y_ec_l_8     :   -0.089149 
+  29 y_ecd_l_1    : y_ecd_l_1    :    0.783857 
+  30 y_ecd_l_2    : y_ecd_l_2    :    0.156150 
+  31 y_ecd_l_3    : y_ecd_l_3    :    0.059993 
+  32 y_ecd_l_4    : y_ecd_l_4    :    0.029680 
+  33 y_ech_l_1    : y_ech_l_1    :    1.713484 
+  34 y_ech_l_2    : y_ech_l_2    :   -1.713484 
+  35 y_ech_l_3    : y_ech_l_3    :    9.760512 
+  36 y_ech_l_4    : y_ech_l_4    :   -0.718707 
+  37 y_ech_l_5    : y_ech_l_5    :    0.718707 
+  38 y_ecnia_l_1  : y_ecnia_l_1  :    0.735000 
+  39 y_ecnia_l_2  : y_ecnia_l_2  :   -0.735000 
+  40 y_ecnia_l_3  : y_ecnia_l_3  :    0.105500 
+  41 y_ecnia_l_4  : y_ecnia_l_4  :   -0.105500 
+  42 y_ecnia_l_5  : y_ecnia_l_5  :    0.159500 
+  43 y_ecnia_l_6  : y_ecnia_l_6  :   -0.159500 
+  45 y_eco_l_1    : y_eco_l_1    :    1.175468 
+  46 y_eco_l_2    : y_eco_l_2    :    0.109703 
+  47 y_eco_l_3    : y_eco_l_3    :   -0.285171 
+  48 y_eco_l_4    : y_eco_l_4    :    0.692476 
+  49 y_eco_l_5    : y_eco_l_5    :    0.229572 
+  50 y_eco_l_6    : y_eco_l_6    :    0.077952 
+  51 y_eco_l_7    : y_eco_l_7    :   -0.229613 
+  52 y_eco_l_8    : y_eco_l_8    :   -0.077911 
+  53 y_egfe_l_1   : y_egfe_l_1   :    0.726276 
+  54 y_egfe_l_2   : y_egfe_l_2   :   -1.383400 
+  55 y_egfe_l_3   : y_egfe_l_3   :    0.049714 
+  56 y_egfe_l_4   : y_egfe_l_4   :    0.103594 
+  57 y_egfe_l_5   : y_egfe_l_5   :    1.503815 
+  58 y_egfe_l_6   : y_egfe_l_6   :   -0.000984 
+  59 y_egfe_l_7   : y_egfe_l_7   :    0.000726 
+  61 y_egfet_l_1  : y_egfet_l_1  :    0.900000 
+  62 y_egfet_l_2  : y_egfet_l_2  :   -0.100000 
+  63 y_egfet_l_3  : y_egfet_l_3  :   -0.100000 
+  64 y_egfet_l_4  : y_egfet_l_4  :    0.100000 
+  65 y_egfet_l_5  : y_egfet_l_5  :    0.000625 
+  66 y_egfet_l_6  : y_egfet_l_6  :    0.000625 
+  67 y_egfet_l_7  : y_egfet_l_7  :    0.000625 
+  68 y_egfet_l_8  : y_egfet_l_8  :    0.000625 
+  69 y_egfl_l_1   : y_egfl_l_1   :    1.161976 
+  70 y_egfl_l_2   : y_egfl_l_2   :   -1.127314 
+  71 y_egfl_l_3   : y_egfl_l_3   :   -0.302869 
+  72 y_egfl_l_4   : y_egfl_l_4   :    0.061334 
+  73 y_egfl_l_5   : y_egfl_l_5   :    1.206872 
+  74 y_egfl_l_6   : y_egfl_l_6   :   -0.002507 
+  75 y_egfl_l_7   : y_egfl_l_7   :    0.002351 
+  77 y_egflt_l_1  : y_egflt_l_1  :    0.900000 
+  78 y_egflt_l_2  : y_egflt_l_2  :   -0.100000 
+  79 y_egflt_l_3  : y_egflt_l_3  :    0.100000 
+  80 y_egflt_l_4  : y_egflt_l_4  :    0.000625 
+  81 y_egflt_l_5  : y_egflt_l_5  :    0.000625 
+  82 y_egflt_l_6  : y_egflt_l_6  :    0.000625 
+  83 y_egflt_l_7  : y_egflt_l_7  :    0.000625 
+  84 y_egse_l_1   : y_egse_l_1   :    1.000494 
+  85 y_egse_l_2   : y_egse_l_2   :   -0.797615 
+  86 y_egse_l_3   : y_egse_l_3   :   -0.128950 
+  87 y_egse_l_4   : y_egse_l_4   :   -0.002630 
+  88 y_egse_l_5   : y_egse_l_5   :    0.928701 
+  89 y_egse_l_6   : y_egse_l_6   :    0.001581 
+  90 y_egse_l_7   : y_egse_l_7   :   -0.000854 
+  92 y_egset_l_1  : y_egset_l_1  :    0.900000 
+  93 y_egset_l_2  : y_egset_l_2  :   -0.100000 
+  94 y_egset_l_3  : y_egset_l_3  :   -0.100000 
+  95 y_egset_l_4  : y_egset_l_4  :    0.100000 
+  96 y_egset_l_5  : y_egset_l_5  :    0.000625 
+  97 y_egset_l_6  : y_egset_l_6  :    0.000625 
+  98 y_egset_l_7  : y_egset_l_7  :    0.000625 
+  99 y_egset_l_8  : y_egset_l_8  :    0.000625 
+ 100 y_egsl_l_1   : y_egsl_l_1   :    1.044832 
+ 101 y_egsl_l_2   : y_egsl_l_2   :   -0.633546 
+ 102 y_egsl_l_3   : y_egsl_l_3   :   -0.134689 
+ 103 y_egsl_l_4   : y_egsl_l_4   :   -0.021558 
+ 104 y_egsl_l_5   : y_egsl_l_5   :    0.744961 
+ 105 y_egsl_l_6   : y_egsl_l_6   :   -0.001433 
+ 106 y_egsl_l_7   : y_egsl_l_7   :    0.001765 
+ 108 y_egslt_l_1  : y_egslt_l_1  :    0.900000 
+ 109 y_egslt_l_2  : y_egslt_l_2  :   -0.100000 
+ 110 y_egslt_l_3  : y_egslt_l_3  :    0.100000 
+ 111 y_egslt_l_4  : y_egslt_l_4  :    0.000625 
+ 112 y_egslt_l_5  : y_egslt_l_5  :    0.000625 
+ 113 y_egslt_l_6  : y_egslt_l_6  :    0.000625 
+ 114 y_egslt_l_7  : y_egslt_l_7  :    0.000625 
+ 115 y_eh_l_1     : y_eh_l_1     :    1.357628 
+ 116 y_eh_l_2     : y_eh_l_2     :    0.013099 
+ 117 y_eh_l_3     : y_eh_l_3     :   -0.164666 
+ 118 y_eh_l_4     : y_eh_l_4     :   -0.206061 
+ 119 y_eh_l_5     : y_eh_l_5     :   -0.028273 
+ 120 y_eh_l_6     : y_eh_l_6     :    0.028273 
+ 121 y_eh_l_7     : y_eh_l_7     :   -0.000787 
+ 123 y_em_l_1     : y_em_l_1     :    0.001260 
+ 124 y_em_l_2     : y_em_l_2     :   -0.000857 
+ 125 y_em_l_3     : y_em_l_3     :    0.001259 
+ 126 y_em_l_4     : y_em_l_4     :   -0.000781 
+ 127 y_em_l_5     : y_em_l_5     :    0.928321 
+ 128 y_em_l_6     : y_em_l_6     :   -0.928321 
+ 129 y_em_l_7     : y_em_l_7     :   -0.000403 
+ 130 y_em_l_8     : y_em_l_8     :   -0.000478 
+ 131 y_em_l_9     : y_em_l_9     :    0.071679 
+ 132 y_em_l_10    : y_em_l_10    :   -0.071679 
+ 134 y_emn_l_2    : y_emn_l_2    :    0.928554 
+ 135 y_emn_l_3    : y_emn_l_3    :    0.071446 
+ 136 y_emo_l_1    : y_emo_l_1    :    0.819290 
+ 137 y_emo_l_2    : y_emo_l_2    :   -0.180710 
+ 138 y_emo_l_3    : y_emo_l_3    :    1.310182 
+ 139 y_emo_l_4    : y_emo_l_4    :    0.180710 
+ 140 y_emo_l_5    : y_emo_l_5    :    0.013582 
+ 141 y_emo_l_6    : y_emo_l_6    :    0.002789 
+ 142 y_emo_l_7    : y_emo_l_7    :   -0.016371 
+ 143 y_emo_l_8    : y_emo_l_8    :    0.723525 
+ 144 y_emo_l_9    : y_emo_l_9    :   -0.404694 
+ 146 y_emp_l_1    : y_emp_l_1    :   40.185615 
+ 147 y_emp_l_2    : y_emp_l_2    :    0.048026 
+ 148 y_emp_l_3    : y_emp_l_3    :   -0.048026 
+ 149 y_emp_l_4    : y_emp_l_4    :   -0.048026 
+ 150 y_emp_l_5    : y_emp_l_5    :    0.048026 
+ 151 y_emp_l_6    : y_emp_l_6    :    0.022115 
+ 153 y_ex_l_1     : y_ex_l_1     :    0.892272 
+ 154 y_ex_l_2     : y_ex_l_2     :   -0.107728 
+ 155 y_ex_l_3     : y_ex_l_3     :   -0.107728 
+ 156 y_ex_l_4     : y_ex_l_4     :   -0.107728 
+ 157 y_ex_l_5     : y_ex_l_5     :    0.107728 
+ 158 y_ex_l_6     : y_ex_l_6     :    0.107728 
+ 159 y_ex_l_7     : y_ex_l_7     :    0.014816 
+ 160 y_ex_l_8     : y_ex_l_8     :   -0.004542 
+ 161 y_ex_l_9     : y_ex_l_9     :   -0.010274 
+ 162 y_ex_l_10    : y_ex_l_10    :    1.015857 
+ 165 ybcbn_l_2    : ybcbn_l_2    :   -5.550685 
+ 166 ybcbn_l_3    : ybcbn_l_3    :    6.860520 
+ 167 ybcbn_l_4    : ybcbn_l_4    :   -2.529097 
+ 168 ybcbn_l_5    : ybcbn_l_5    :    1.913334 
+ 169 ybcbn_l_6    : ybcbn_l_6    :  -35.246301 
+ 170 ybcbn_l_7    : ybcbn_l_7    :    0.305928 
+ 171 ybcbn_l_8    : ybcbn_l_8    :    0.305928 
+ 173 ybgdp_l_2    : ybgdp_l_2    :    0.010000 
+ 174 ybgdpt_l_1   : ybgdpt_l_1   :    0.900000 
+ 175 ybgdpt_l_2   : ybgdpt_l_2   :    0.100000 
+ 176 ybgdpt_l_3   : ybgdpt_l_3   :    0.000625 
+ 177 ybgdpt_l_4   : ybgdpt_l_4   :    0.000625 
+ 178 ybgdpt_l_5   : ybgdpt_l_5   :    0.000625 
+ 179 ybgdpt_l_6   : ybgdpt_l_6   :    0.000625 
+ 180 ybnicn_l_1   : ybnicn_l_1   :    0.993278 
+ 181 ybnicn_l_2   : ybnicn_l_2   :    0.006722 
+ 183 ybnicn_l_4   : ybnicn_l_4   :    0.537028 
+ 184 ybnicn_l_5   : ybnicn_l_5   :   -0.537028 
+ 185 ybnicn_l_6   : ybnicn_l_6   :   -0.666313 
+ 186 ybnicn_l_7   : ybnicn_l_7   :    0.666313 
+ 187 ybnicn_l_8   : ybnicn_l_8   :    0.892965 
+ 188 ybniln_l_1   : ybniln_l_1   :    0.982047 
+ 190 ybniln_l_3   : ybniln_l_3   :    0.692943 
+ 191 ybniln_l_4   : ybniln_l_4   :    0.010001 
+ 192 ybniln_l_5   : ybniln_l_5   :    0.003739 
+ 193 ybniln_l_6   : ybniln_l_6   :    0.315405 
+ 194 ybniln_l_7   : ybniln_l_7   :   -0.315405 
+ 195 ybniln_l_8   : ybniln_l_8   :   -0.059138 
+ 196 ybniln_l_9   : ybniln_l_9   :    0.059138 
+ 197 ybniln_l_10  : ybniln_l_10  :    0.004214 
+ 199 ybnirn_l_2   : ybnirn_l_2   : -169.102653 
+ 201 ybpc_l_2     : ybpc_l_2     :    0.002500 
+ 202 ybpi10_1     : ybpi10_1     :    0.156994 
+ 203 ybpi10_2     : ybpi10_2     :    0.156994 
+ 204 ybpi10_3     : ybpi10_3     :    0.156994 
+ 205 ybpi10_4     : ybpi10_4     :    0.156994 
+ 206 ybpi10_5     : ybpi10_5     :    0.372025 
+ 207 ybpi10_6     : ybpi10_6     :    0.322146 
+ 208 ybpi10t_1    : ybpi10t_1    :    0.950000 
+ 209 ybpi10t_2    : ybpi10t_2    :    0.050000 
+ 210 ybpic_1      : ybpic_1      :    0.678830 
+ 211 ybpic_2      : ybpic_2      :    0.321170 
+ 213 ybpxr_l_1    : ybpxr_l_1    :    0.048000 
+ 214 ybpxr_l_2    : ybpxr_l_2    :   -0.048000 
+ 215 ybpxr_l_3    : ybpxr_l_3    :   -0.048000 
+ 216 ybpxr_l_4    : ybpxr_l_4    :    0.048000 
+ 217 ybpxr_l_5    : ybpxr_l_5    :    0.563832 
+ 218 ybpxr_l_6    : ybpxr_l_6    :   -0.726654 
+ 219 ybpxr_l_7    : ybpxr_l_7    :    0.162822 
+ 220 ybpxrr_l_1   : ybpxrr_l_1   :    1.183649 
+ 221 ybpxrr_l_2   : ybpxrr_l_2   :   -0.002919 
+ 222 ybpxrr_l_3   : ybpxrr_l_3   :   -0.211090 
+ 223 ybpxrr_l_4   : ybpxrr_l_4   :    0.003024 
+ 224 ybrl10_1     : ybrl10_1     :    0.988458 
+ 225 ybrl10_2     : ybrl10_2     :   -0.292010 
+ 226 ybrl10_3     : ybrl10_3     :   -0.065505 
+ 227 ybrl10_4     : ybrl10_4     :    0.369056 
+ 228 ybrl10_5     : ybrl10_5     :    0.124551 
+ 229 ybrl10_6     : ybrl10_6     :   -0.124551 
+ 230 ybrs10_1     : ybrs10_1     :    4.784348 
+ 231 ybrs10_2     : ybrs10_2     :    0.000000 
+ 232 ybrs10_3     : ybrs10_3     :    0.250000 
+ 233 ybrs10_4     : ybrs10_4     :    0.250000 
+ 234 ybrs10_5     : ybrs10_5     :    0.250000 
+ 235 ybrs10_6     : ybrs10_6     :    0.250000 
+ 236 ybrs10_7     : ybrs10_7     :    0.000000 
+ 237 ybrs10_8     : ybrs10_8     :    0.000000 
+ 238 ybrstar_1    : ybrstar_1    :    0.950000 
+ 239 ybrstar_2    : ybrstar_2    :    0.050000 
+ 240 ybrstar_3    : ybrstar_3    :   -0.012500 
+ 241 ybrstar_4    : ybrstar_4    :   -0.012500 
+ 242 ybrstar_5    : ybrstar_5    :   -0.012500 
+ 243 ybrstar_6    : ybrstar_6    :   -0.012500 
+ 245 ybtcin_l_2   : ybtcin_l_2   :  190.397828 
+ 246 ybxgap_1     : ybxgap_1     :    1.290724 
+ 247 ybxgap_2     : ybxgap_2     :   -0.468009 
+ 248 ybxgap_3     : ybxgap_3     :   -0.016667 
+ 249 ybxgap_4     : ybxgap_4     :    0.004167 
+ 250 ybxgap_5     : ybxgap_5     :    0.008333 
+ 251 ybxgap_6     : ybxgap_6     :    0.012500 
+ 252 ybxgap_7     : ybxgap_7     :    0.012500 
+ 253 ybxgap_8     : ybxgap_8     :   -0.016667 
+ 254 ybxgap_9     : ybxgap_9     :    0.008333 
+ 255 ybxgap_10    : ybxgap_10    :   -0.016667 
+ 256 ybxgap_11    : ybxgap_11    :    0.004167 
+ 257 ybxgap_12    : ybxgap_12    :    0.050000 
+ 258 ybxgap_13    : ybxgap_13    :    0.037346 
+ 260 ybynicn_l_2  : ybynicn_l_2  :    0.203972 
+ 262 ybyniln_l_2  : ybyniln_l_2  :    0.344643 
+ 264 y_gfdbtnp_l_2: y_gfdbtnp_l_2:    0.984645 
+ 265 y_gfdbtnp_l_3: y_gfdbtnp_l_3:    0.073792 
+ 266 y_gfdbtnp_l_4: y_gfdbtnp_l_4:   -0.058438 
+ 268 y_ugfsrp_1   : y_ugfsrp_1   :    0.947688 
+ 269 y_uleg_l_1   : y_uleg_l_1   :   -0.016297 
+ 270 y_uleg_l_2   : y_uleg_l_2   :    0.016297 
+ 271 y_uleg_l_3   : y_uleg_l_3   :    0.100000 
+ 273 y_gfexpn_l_2 : y_gfexpn_l_2 :    0.096415 
+ 274 y_gfexpn_l_3 : y_gfexpn_l_3 :    0.193639 
+ 275 y_gfexpn_l_4 : y_gfexpn_l_4 :    0.600945 
+ 276 y_gfexpn_l_5 : y_gfexpn_l_5 :    0.109002 
+ 278 y_gfintn_l_2 : y_gfintn_l_2 :   34.038852 
+ 280 y_gfrecn_l_2 : y_gfrecn_l_2 :    0.576457 
+ 281 y_gfrecn_l_3 : y_gfrecn_l_3 :    0.074368 
+ 282 y_gfrecn_l_4 : y_gfrecn_l_4 :    5.572512 
+ 283 y_gfrecn_l_5 : y_gfrecn_l_5 :    0.349175 
+ 286 y_gtr_l_2    : y_gtr_l_2    :    7.395010 
+ 287 y_gtr_l_3    : y_gtr_l_3    :    7.395010 
+ 288 y_gtrd_1     : y_gtrd_1     :   -0.000176 
+ 289 y_gtrd_2     : y_gtrd_2     :   -0.000207 
+ 290 y_gtrd_3     : y_gtrd_3     :   -0.000049 
+ 291 y_gtrd_4     : y_gtrd_4     :   -0.000049 
+ 292 y_gtrd_5     : y_gtrd_5     :   -0.000049 
+ 293 y_gtrd_6     : y_gtrd_6     :    0.862482 
+ 294 y_gtrd_7     : y_gtrd_7     :    0.000309 
+ 295 y_hgemp_1    : y_hgemp_1    :    0.900000 
+ 296 y_hgemp_2    : y_hgemp_2    :   40.000000 
+ 297 y_hgemp_3    : y_hgemp_3    :  -40.000000 
+ 298 y_hggdp_1    : y_hggdp_1    :  400.000000 
+ 299 y_hggdp_2    : y_hggdp_2    : -400.000000 
+ 300 y_hgpbfir_1  : y_hgpbfir_1  :    0.975000 
+ 301 y_hgpbfir_2  : y_hgpbfir_2  :   10.000000 
+ 302 y_hgpbfir_3  : y_hgpbfir_3  :   10.000000 
+ 303 y_hgpbfir_4  : y_hgpbfir_4  :  -10.000000 
+ 304 y_hgpbfir_5  : y_hgpbfir_5  :  -10.000000 
+ 305 y_hgpbfir_6  : y_hgpbfir_6  :  -10.000000 
+ 306 y_hgpbfir_7  : y_hgpbfir_7  :   10.000000 
+ 307 y_hgpkir_1   : y_hgpkir_1   :    0.900000 
+ 308 y_hgpkir_2   : y_hgpkir_2   :   43.129848 
+ 309 y_hgpkir_3   : y_hgpkir_3   :  -43.059139 
+ 310 y_hgynid_1   : y_hgynid_1   :  454.348917 
+ 311 y_hgynid_2   : y_hgynid_2   :  -54.348917 
+ 312 y_hgynid_3   : y_hgynid_3   : -400.000000 
+ 313 y_hgynid_4   : y_hgynid_4   : -455.236653 
+ 314 y_hgynid_5   : y_hgynid_5   :   55.236653 
+ 315 y_hgynid_6   : y_hgynid_6   :  400.000000 
+ 316 y_hks_1      : y_hks_1      :  384.319485 
+ 317 y_hks_2      : y_hks_2      : -384.319485 
+ 318 y_hks_3      : y_hks_3      :   15.680515 
+ 319 y_hks_4      : y_hks_4      :  -15.680515 
+ 320 y_hlept_1    : y_hlept_1    :  400.000000 
+ 321 y_hlept_2    : y_hlept_2    :  400.000000 
+ 322 y_hlept_3    : y_hlept_3    : -400.000000 
+ 323 y_hmfpt_1    : y_hmfpt_1    :    0.950000 
+ 324 y_hqlfpr_1   : y_hqlfpr_1   :    0.950000 
+ 325 y_hqlww_1    : y_hqlww_1    :    0.950000 
+ 326 y_huqpct_1   : y_huqpct_1   :    0.950000 
+ 327 y_huxb_1     : y_huxb_1     :    0.324768 
+ 328 y_huxb_2     : y_huxb_2     :    0.950000 
+ 329 y_hxbt_1     : y_hxbt_1     :    0.725000 
+ 330 y_hxbt_2     : y_hxbt_2     :    0.725000 
+ 331 y_hxbt_3     : y_hxbt_3     :  290.000000 
+ 332 y_hxbt_4     : y_hxbt_4     : -290.000000 
+ 333 y_hxbt_5     : y_hxbt_5     :    0.275000 
+ 335 y_jccan_l_2  : y_jccan_l_2  :    0.820517 
+ 336 y_jccan_l_3  : y_jccan_l_3  :   -0.948638 
+ 337 y_jccan_l_4  : y_jccan_l_4  :    0.121328 
+ 338 y_jccan_l_5  : y_jccan_l_5  :    0.128121 
+ 339 y_jccan_l_6  : y_jccan_l_6  :    1.352233 
+ 340 y_jccan_l_7  : y_jccan_l_7  :    0.128121 
+ 342 y_jkcd_l_2   : y_jkcd_l_2   :    4.668174 
+ 344 y_kbfi_l_2   : y_kbfi_l_2   :    0.028108 
+ 345 y_kbfi_l_3   : y_kbfi_l_3   :   -0.026520 
+ 346 y_kbfi_l_4   : y_kbfi_l_4   :    0.028108 
+ 347 y_kbfi_l_5   : y_kbfi_l_5   :   -0.248868 
+ 348 y_kbfi_l_6   : y_kbfi_l_6   :    0.971892 
+ 350 y_kcd_l_2    : y_kcd_l_2    :    0.066147 
+ 351 y_kcd_l_3    : y_kcd_l_3    :   -0.246674 
+ 352 y_kcd_l_4    : y_kcd_l_4    :    0.933853 
+ 354 y_kh_l_2     : y_kh_l_2     :    0.008730 
+ 355 y_kh_l_3     : y_kh_l_3     :   -0.249249 
+ 356 y_kh_l_4     : y_kh_l_4     :    0.991270 
+ 357 y_ki_l_1     : y_ki_l_1     :    1.442048 
+ 358 y_ki_l_2     : y_ki_l_2     :    0.014692 
+ 359 y_ki_l_3     : y_ki_l_3     :    0.250724 
+ 360 y_ki_l_4     : y_ki_l_4     :   -0.456740 
+ 361 y_ki_l_5     : y_ki_l_5     :    0.071196 
+ 362 y_ki_l_6     : y_ki_l_6     :   -0.307228 
+ 363 y_ks_l_1     : y_ks_l_1     :    0.002500 
+ 364 y_leg_l_1    : y_leg_l_1    :    0.248486 
+ 365 y_leg_l_2    : y_leg_l_2    :    0.751514 
+ 367 y_leh_l_2    : y_leh_l_2    :    0.813980 
+ 368 y_leh_l_3    : y_leh_l_3    :    0.132452 
+ 369 y_leh_l_4    : y_leh_l_4    :    0.053568 
+ 370 y_leo_l_1    : y_leo_l_1    :   20.765273 
+ 371 y_leo_l_2    : y_leo_l_2    :    0.756668 
+ 372 y_leo_l_3    : y_leo_l_3    :  -15.650187 
+ 373 y_leo_l_4    : y_leo_l_4    :   -0.756668 
+ 374 y_leo_l_5    : y_leo_l_5    :   -0.016426 
+ 377 y_leppot_l_2 : y_leppot_l_2 :   -0.011003 
+ 378 y_leppot_l_3 : y_leppot_l_3 :   -1.100287 
+ 379 y_leppot_l_4 : y_leppot_l_4 :   -0.857255 
+ 381 y_lf_l_2     : y_lf_l_2     :    1.586594 
+ 382 y_lfpr_1     : y_lfpr_1     :    0.432393 
+ 383 y_lfpr_2     : y_lfpr_2     :    0.567607 
+ 384 y_lfpr_3     : y_lfpr_3     :   -0.000875 
+ 385 y_lfpr_4     : y_lfpr_4     :    0.000875 
+ 386 y_lhp_l_1    : y_lhp_l_1    :    1.000591 
+ 387 y_lhp_l_2    : y_lhp_l_2    :    0.202290 
+ 388 y_lhp_l_3    : y_lhp_l_3    :   -0.202881 
+ 389 y_lhp_l_4    : y_lhp_l_4    :    0.372064 
+ 390 y_lhp_l_5    : y_lhp_l_5    :    0.627936 
+ 391 y_lhp_l_6    : y_lhp_l_6    :   -0.755332 
+ 392 y_lhp_l_7    : y_lhp_l_7    :   -0.001570 
+ 393 y_lhp_l_8    : y_lhp_l_8    :    0.127396 
+ 394 y_lhp_l_9    : y_lhp_l_9    :    0.000318 
+ 395 y_lur_1      : y_lur_1      :  -96.220809 
+ 396 y_lur_2      : y_lur_2      :   96.220809 
+ 397 y_lurnat_1   : y_lurnat_1   :    0.950000 
+ 398 y_lww_l_1    : y_lww_l_1    :    0.804290 
+ 399 y_lww_l_2    : y_lww_l_2    :    0.001704 
+ 400 y_lww_l_3    : y_lww_l_3    :    0.195710 
+ 401 y_lww_l_4    : y_lww_l_4    :    0.318482 
+ 402 y_lww_l_5    : y_lww_l_5    :   -0.318482 
+ 403 y_lww_l_6    : y_lww_l_6    :   -0.000796 
+ 404 y_mfpt_l_1   : y_mfpt_l_1   :    0.002500 
+ 405 y_pbfir_l_1  : y_pbfir_l_1  :    0.002500 
+ 406 y_pcdr_l_1   : y_pcdr_l_1   :    1.509848 
+ 407 y_pcdr_l_2   : y_pcdr_l_2   :   -0.509848 
+ 408 y_pcer_l_1   : y_pcer_l_1   :    0.248861 
+ 409 y_pcer_l_2   : y_pcer_l_2   :   -0.248861 
+ 410 y_pcer_l_3   : y_pcer_l_3   :   -0.248861 
+ 411 y_pcer_l_4   : y_pcer_l_4   :    0.248861 
+ 412 y_pcfr_l_1   : y_pcfr_l_1   :    1.210193 
+ 413 y_pcfr_l_2   : y_pcfr_l_2   :   -0.149280 
+ 414 y_pcfr_l_3   : y_pcfr_l_3   :   -0.365198 
+ 415 y_pcfr_l_4   : y_pcfr_l_4   :    0.318574 
+ 416 y_pcfr_l_5   : y_pcfr_l_5   :   -0.338884 
+ 417 y_pcfr_l_6   : y_pcfr_l_6   :    0.333799 
+ 418 y_pchr_l_1   : y_pchr_l_1   :    1.598064 
+ 419 y_pchr_l_2   : y_pchr_l_2   :   -0.598064 
+ 420 y_pcnia_l_1  : y_pcnia_l_1  :    0.002500 
+ 421 y_pcor_l_1   : y_pcor_l_1   :   -0.143600 
+ 422 y_pcor_l_2   : y_pcor_l_2   :    0.143600 
+ 423 y_pcor_l_3   : y_pcor_l_3   :   -0.217000 
+ 424 y_pcor_l_4   : y_pcor_l_4   :    0.217000 
+ 426 y_pcpi_l_2   : y_pcpi_l_2   :    0.430674 
+ 428 y_pcpix_l_2  : y_pcpix_l_2  :    0.426412 
+ 429 y_pcxfe_l_1  : y_pcxfe_l_1  :    0.002500 
+ 430 y_pegfr_l_1  : y_pegfr_l_1  :    0.002500 
+ 431 y_pegsr_l_1  : y_pegsr_l_1  :    0.002500 
+ 433 y_pgfl_l_1   : y_pgfl_l_1   :    0.525153 
+ 434 y_pgsl_l_1   : y_pgsl_l_1   :    0.514419 
+ 435 y_phouse_l_1 : y_phouse_l_1 :    1.890318 
+ 436 y_phouse_l_2 : y_phouse_l_2 :   -0.901887 
+ 437 y_phouse_l_3 : y_phouse_l_3 :    0.011569 
+ 438 y_phouse_l_4 : y_phouse_l_4 :    0.011569 
+ 439 y_phr_l_1    : y_phr_l_1    :    0.002500 
+ 440 y_pic4_1     : y_pic4_1     :  100.000000 
+ 441 y_pic4_2     : y_pic4_2     : -100.000000 
+ 442 y_picnia_1   : y_picnia_1   :   15.960000 
+ 443 y_picnia_2   : y_picnia_2   :  -15.960000 
+ 444 y_picnia_3   : y_picnia_3   :   29.040000 
+ 445 y_picnia_4   : y_picnia_4   :  -29.040000 
+ 446 y_picx4_1    : y_picx4_1    :  100.000000 
+ 447 y_picx4_2    : y_picx4_2    : -100.000000 
+ 448 y_picxfe_1   : y_picxfe_1   :    0.404861 
+ 449 y_picxfe_2   : y_picxfe_2   :    0.591172 
+ 450 y_picxfe_3   : y_picxfe_3   :    0.003968 
+ 451 y_picxfe_4   : y_picxfe_4   :    0.462045 
+ 452 y_picxfe_5   : y_picxfe_5   :   -0.462045 
+ 453 y_pieci_1    : y_pieci_1    :    0.002932 
+ 454 y_pieci_2    : y_pieci_2    :    0.002932 
+ 455 y_pieci_3    : y_pieci_3    :    0.002932 
+ 456 y_pieci_4    : y_pieci_4    :    0.146578 
+ 457 y_pieci_5    : y_pieci_5    :    0.839226 
+ 458 y_pieci_6    : y_pieci_6    :    0.005401 
+ 459 y_pieci_7    : y_pieci_7    :    0.005401 
+ 460 y_pieci_8    : y_pieci_8    :   -2.160318 
+ 461 y_pieci_9    : y_pieci_9    :   -0.014321 
+ 462 y_pieci_10   : y_pieci_10   :    0.014321 
+ 463 y_pieci_11   : y_pieci_11   :    0.327959 
+ 464 y_pieci_12   : y_pieci_12   :   -0.327959 
+ 465 y_pigdp_1    : y_pigdp_1    :  400.000000 
+ 466 y_pigdp_2    : y_pigdp_2    : -400.000000 
+ 467 y_pipxnc_1   : y_pipxnc_1   : -796.000000 
+ 468 y_pipxnc_2   : y_pipxnc_2   :    0.462801 
+ 469 y_pipxnc_3   : y_pipxnc_3   :   -0.462801 
+ 470 y_pipxnc_4   : y_pipxnc_4   :  368.389596 
+ 471 y_pipxnc_5   : y_pipxnc_5   :    0.229745 
+ 472 y_pipxnc_6   : y_pipxnc_6   :   -0.229745 
+ 473 y_pipxnc_7   : y_pipxnc_7   :  182.877020 
+ 474 y_pipxnc_8   : y_pipxnc_8   :  -14.933403 
+ 475 y_pipxnc_9   : y_pipxnc_9   :   14.933403 
+ 476 y_pipxnc_10  : y_pipxnc_10  :   10.000000 
+ 477 y_pipxnc_11  : y_pipxnc_11  :  -10.000000 
+ 478 y_pkbfir_1   : y_pkbfir_1   :    0.960532 
+ 479 y_pkbfir_2   : y_pkbfir_2   :    1.059833 
+ 480 y_pl_l_1     : y_pl_l_1     :    0.002500 
+ 481 y_pmo_l_1    : y_pmo_l_1    :    0.622318 
+ 482 y_pmo_l_2    : y_pmo_l_2    :    0.377682 
+ 483 y_pmo_l_3    : y_pmo_l_3    :    0.007320 
+ 484 y_pmo_l_4    : y_pmo_l_4    :   -0.007320 
+ 485 y_pmo_l_5    : y_pmo_l_5    :   -0.629638 
+ 486 y_pmo_l_6    : y_pmo_l_6    :    0.234397 
+ 487 y_pmo_l_7    : y_pmo_l_7    :   -0.234397 
+ 488 y_pmo_l_8    : y_pmo_l_8    :    0.765603 
+ 490 y_pmp_l_2    : y_pmp_l_2    :    1.056457 
+ 492 y_poilr_l_1  : y_poilr_l_1  :    1.171351 
+ 493 y_poilr_l_2  : y_poilr_l_2  :   -0.346198 
+ 494 y_poilr_l_3  : y_poilr_l_3  :   -0.390345 
+ 495 y_poilr_l_4  : y_poilr_l_4  :    0.799519 
+ 496 y_ptr_1      : y_ptr_1      :    0.900000 
+ 497 y_ptr_2      : y_ptr_2      :    0.050000 
+ 498 y_ptr_3      : y_ptr_3      :    0.050000 
+ 500 y_pxb_l_2    : y_pxb_l_2    :    1.017724 
+ 501 y_pxnc_l_1   : y_pxnc_l_1   :    0.002500 
+ 502 y_pxp_l_1    : y_pxp_l_1    :    0.646900 
+ 503 y_pxp_l_2    : y_pxp_l_2    :   -0.646900 
+ 504 y_pxp_l_3    : y_pxp_l_3    :    0.353100 
+ 505 y_pxp_l_4    : y_pxp_l_4    :   -0.353100 
+ 506 y_pxr_l_1    : y_pxr_l_1    :    0.002500 
+ 508 y_qebfi_l_2  : y_qebfi_l_2  :    0.664482 
+ 509 y_qebfi_l_3  : y_qebfi_l_3  :    0.078704 
+ 510 y_qebfi_l_4  : y_qebfi_l_4  :   -0.078704 
+ 511 y_qebfi_l_5  : y_qebfi_l_5  :    7.870392 
+ 512 y_qec_l_1    : y_qec_l_1    :    0.935666 
+ 513 y_qec_l_2    : y_qec_l_2    :    0.016652 
+ 514 y_qec_l_3    : y_qec_l_3    :   -0.139711 
+ 515 y_qec_l_4    : y_qec_l_4    :    0.135401 
+ 516 y_qec_l_5    : y_qec_l_5    :    0.051993 
+ 518 y_qecd_l_2   : y_qecd_l_2   :    3.986563 
+ 519 y_qecd_l_3   : y_qecd_l_3   :    0.004983 
+ 520 y_qecd_l_4   : y_qecd_l_4   :    0.004983 
+ 521 y_qecd_l_5   : y_qecd_l_5   :    0.004983 
+ 522 y_qecd_l_6   : y_qecd_l_6   :    0.004983 
+ 523 y_qecd_l_7   : y_qecd_l_7   :    0.004983 
+ 524 y_qecd_l_8   : y_qecd_l_8   :    0.004983 
+ 525 y_qecd_l_9   : y_qecd_l_9   :    0.004983 
+ 526 y_qecd_l_10  : y_qecd_l_10  :    0.004983 
+ 527 y_qecd_l_11  : y_qecd_l_11  :   -0.023296 
+ 528 y_qecd_l_12  : y_qecd_l_12  :   -0.584354 
+ 529 y_qecd_l_13  : y_qecd_l_13  :   -0.024228 
+ 531 y_qeh_l_2    : y_qeh_l_2    :   24.601065 
+ 532 y_qeh_l_3    : y_qeh_l_3    :    0.015376 
+ 533 y_qeh_l_4    : y_qeh_l_4    :    0.015376 
+ 534 y_qeh_l_5    : y_qeh_l_5    :    0.015376 
+ 535 y_qeh_l_6    : y_qeh_l_6    :    0.015376 
+ 536 y_qeh_l_7    : y_qeh_l_7    :    0.015376 
+ 537 y_qeh_l_8    : y_qeh_l_8    :    0.015376 
+ 538 y_qeh_l_9    : y_qeh_l_9    :    0.015376 
+ 539 y_qeh_l_10   : y_qeh_l_10   :    0.015376 
+ 540 y_qeh_l_11   : y_qeh_l_11   :    0.015376 
+ 541 y_qeh_l_12   : y_qeh_l_12   :    0.015376 
+ 542 y_qeh_l_13   : y_qeh_l_13   :    0.015376 
+ 543 y_qeh_l_14   : y_qeh_l_14   :    0.015376 
+ 544 y_qeh_l_15   : y_qeh_l_15   :    0.015376 
+ 545 y_qeh_l_16   : y_qeh_l_16   :    0.015376 
+ 546 y_qeh_l_17   : y_qeh_l_17   :    0.015376 
+ 547 y_qeh_l_18   : y_qeh_l_18   :    0.015376 
+ 548 y_qeh_l_19   : y_qeh_l_19   :   -0.027035 
+ 549 y_qkir_l_1   : y_qkir_l_1   :    0.001885 
+ 551 y_qlf_l_2    : y_qlf_l_2    :    1.586923 
+ 553 y_qlww_l_1   : y_qlww_l_1   :    0.002500 
+ 554 y_qpxnc_l_1  : y_qpxnc_l_1  :    2.985075 
+ 555 y_qpxnc_l_2  : y_qpxnc_l_2  :   -2.985075 
+ 556 y_qpxnc_l_3  : y_qpxnc_l_3  :   -1.985075 
+ 557 y_qpxnc_l_4  : y_qpxnc_l_4  :    1.985075 
+ 558 y_qpxp_l_1   : y_qpxp_l_1   :    0.719598 
+ 559 y_qpxp_l_2   : y_qpxp_l_2   :   -0.719598 
+ 560 y_qynidn_l_1 : y_qynidn_l_1 :    0.354823 
+ 561 y_qynidn_l_2 : y_qynidn_l_2 :    1.135872 
+ 562 y_qynidn_l_3 : y_qynidn_l_3 :   -0.135872 
+ 563 y_rbbbp_1    : y_rbbbp_1    :   -0.189051 
+ 564 y_rbbbp_2    : y_rbbbp_2    :    0.848879 
+ 565 y_rbbbp_3    : y_rbbbp_3    :    0.160481 
+ 566 y_rbfi_1     : y_rbfi_1     :   -2.211247 
+ 567 y_rbfi_2     : y_rbfi_2     :    0.395000 
+ 568 y_rbfi_3     : y_rbfi_3     :    0.395000 
+ 569 y_rbfi_4     : y_rbfi_4     :   -0.395000 
+ 570 y_rbfi_5     : y_rbfi_5     :   -0.500000 
+ 571 y_rbfi_6     : y_rbfi_6     :    0.500000 
+ 572 y_rcar_1     : y_rcar_1     :    1.226653 
+ 573 y_rcar_2     : y_rcar_2     :    0.000000 
+ 574 y_rcar_3     : y_rcar_3     :    0.696748 
+ 575 y_rcar_4     : y_rcar_4     :    0.101669 
+ 576 y_rcar_5     : y_rcar_5     :    0.201582 
+ 577 y_rccd_1     : y_rccd_1     :  100.000000 
+ 578 y_rcch_1     : y_rcch_1     :  100.000000 
+ 579 y_rcch_2     : y_rcch_2     :   -0.054584 
+ 580 y_rcch_3     : y_rcch_3     :    0.795300 
+ 581 y_rcch_4     : y_rcch_4     :   79.530000 
+ 582 y_rcgain_1   : y_rcgain_1   :    0.328544 
+ 583 y_rcgain_2   : y_rcgain_2   :    0.225786 
+ 584 y_rcgain_3   : y_rcgain_3   :   -0.225786 
+ 585 y_reqp_1     : y_reqp_1     :    0.808086 
+ 586 y_reqp_2     : y_reqp_2     :    0.795819 
+ 587 y_reqp_3     : y_reqp_3     :   -0.643090 
+ 588 y_rfynic_1   : y_rfynic_1   :    1.004008 
+ 589 y_rfynic_2   : y_rfynic_2   :   -0.491087 
+ 590 y_rfynic_3   : y_rfynic_3   :   -0.144424 
+ 591 y_rfynic_4   : y_rfynic_4   :    0.631504 
+ 592 y_rfynil_1   : y_rfynil_1   :    0.884413 
+ 593 y_rfynil_2   : y_rfynil_2   :   -0.007265 
+ 594 y_rfynil_3   : y_rfynil_3   :   -0.171195 
+ 595 y_rfynil_4   : y_rfynil_4   :    0.026570 
+ 596 y_rfynil_5   : y_rfynil_5   :   -0.132819 
+ 597 y_rfynil_6   : y_rfynil_6   :    0.087603 
+ 598 y_rfynil_7   : y_rfynil_7   :    0.261435 
+ 599 y_rfynil_8   : y_rfynil_8   :    0.017935 
+ 600 y_rg10p_1    : y_rg10p_1    :   -0.460659 
+ 601 y_rg10p_2    : y_rg10p_2    :    0.228722 
+ 602 y_rg10p_3    : y_rg10p_3    :    0.920104 
+ 603 y_rg10p_4    : y_rg10p_4    :    0.423854 
+ 604 y_rg10p_5    : y_rg10p_5    :   -0.210448 
+ 605 y_rg30p_1    : y_rg30p_1    :   -0.624829 
+ 606 y_rg30p_2    : y_rg30p_2    :    0.134994 
+ 607 y_rg30p_3    : y_rg30p_3    :    0.938109 
+ 608 y_rg30p_4    : y_rg30p_4    :    0.586158 
+ 609 y_rg30p_5    : y_rg30p_5    :   -0.126639 
+ 610 y_rg5p_1     : y_rg5p_1     :   -0.349564 
+ 611 y_rg5p_2     : y_rg5p_2     :    0.902213 
+ 612 y_rg5p_3     : y_rg5p_3     :    0.315382 
+ 613 y_rgfint_1   : y_rgfint_1   :    0.845678 
+ 614 y_rgfint_2   : y_rgfint_2   :    0.154322 
+ 615 y_rgfint_3   : y_rgfint_3   :    0.005569 
+ 616 y_rgfint_4   : y_rgfint_4   :   -0.005569 
+ 617 y_rgw_1      : y_rgw_1      :    0.004950 
+ 618 y_rgw_2      : y_rgw_2      :    0.002710 
+ 619 y_rgw_3      : y_rgw_3      :    0.001290 
+ 620 y_rgw_4      : y_rgw_4      :    0.001050 
+ 621 y_rme_1      : y_rme_1      :    0.660307 
+ 622 y_rme_2      : y_rme_2      :    0.884201 
+ 623 y_rme_3      : y_rme_3      :   -0.544508 
+ 624 y_rme_4      : y_rme_4      :   -0.102549 
+ 625 y_rrff_1     : y_rrff_1     :   -0.250000 
+ 626 y_rrff_2     : y_rrff_2     :   -0.250000 
+ 627 y_rrff_3     : y_rrff_3     :   -0.250000 
+ 628 y_rrff_4     : y_rrff_4     :   -0.250000 
+ 629 y_rrtr_1     : y_rrtr_1     :    0.970000 
+ 630 y_rrtr_2     : y_rrtr_2     :    0.030000 
+ 631 y_rspnia_1   : y_rspnia_1   :    7.626333 
+ 632 y_rspnia_2   : y_rspnia_2   :   -7.626333 
+ 633 y_rtb_1      : y_rtb_1      :    0.799719 
+ 634 y_rtb_2      : y_rtb_2      :    0.111374 
+ 635 y_rtb_3      : y_rtb_3      :    0.770123 
+ 636 y_rtb_4      : y_rtb_4      :   -0.681215 
+ 638 y_rtbfi_l_2  : y_rtbfi_l_2  :    0.057695 
+ 639 y_rtbfi_l_3  : y_rtbfi_l_3  :    5.769496 
+ 640 y_rtbfi_l_4  : y_rtbfi_l_4  :   -0.057695 
+ 641 y_rtbfi_l_5  : y_rtbfi_l_5  :   -0.012386 
+ 642 y_rtbfi_l_6  : y_rtbfi_l_6  :    0.129532 
+ 643 y_rtbfi_l_7  : y_rtbfi_l_7  :    0.000000 
+ 644 y_rtbfi_l_8  : y_rtbfi_l_8  :   -0.260110 
+ 645 y_rtbfi_l_9  : y_rtbfi_l_9  :    0.943576 
+ 646 y_rtinv_1    : y_rtinv_1    :    0.009125 
+ 647 y_rtinv_2    : y_rtinv_2    :   -0.009125 
+ 648 y_rtinv_3    : y_rtinv_3    :    0.033056 
+ 649 y_rtinv_4    : y_rtinv_4    :    0.035652 
+ 650 y_rtinv_5    : y_rtinv_5    :    0.032983 
+ 651 y_rtinv_6    : y_rtinv_6    :    0.035507 
+ 652 y_rtinv_7    : y_rtinv_7    :   -0.066039 
+ 654 y_tcin_l_2   : y_tcin_l_2   :    8.356574 
+ 656 y_tpn_l_2    : y_tpn_l_2    :    7.019377 
+ 657 y_tpn_l_3    : y_tpn_l_3    :    1.187561 
+ 658 y_tpn_l_4    : y_tpn_l_4    :   -0.187561 
+ 659 y_trci_1     : y_trci_1     :    0.007066 
+ 660 y_trci_2     : y_trci_2     :    0.810248 
+ 661 y_trci_3     : y_trci_3     :   -0.810248 
+ 662 y_trci_4     : y_trci_4     :   -0.005725 
+ 663 y_trp_1      : y_trp_1      :    0.603942 
+ 664 y_trp_2      : y_trp_2      :   -0.603942 
+ 665 y_trp_3      : y_trp_3      :    0.236576 
+ 666 y_trp_4      : y_trp_4      :   -0.236576 
+ 667 y_trp_5      : y_trp_5      :    0.000631 
+ 668 y_trptd_1    : y_trptd_1    :    0.420215 
+ 669 y_trptd_2    : y_trptd_2    :   -0.420215 
+ 670 y_trptd_3    : y_trptd_3    :   -0.550000 
+ 671 y_trptd_4    : y_trptd_4    :   -0.422750 
+ 672 y_trptd_5    : y_trptd_5    :    0.422750 
+ 673 y_trptd_6    : y_trptd_6    :   -0.500000 
+ 674 y_trpts_1    : y_trpts_1    :   -0.018020 
+ 675 y_trpts_2    : y_trpts_2    :    0.022599 
+ 676 y_trpts_3    : y_trpts_3    :   -0.004579 
+ 677 y_trpts_4    : y_trpts_4    :    0.100000 
+ 678 y_trpts_5    : y_trpts_5    :    0.000750 
+ 679 y_tryh_1     : y_tryh_1     :    0.144437 
+ 680 y_tryh_2     : y_tryh_2     :   -0.094422 
+ 681 y_tryh_3     : y_tryh_3     :   -0.050015 
+ 682 y_uxbt_l_1   : y_uxbt_l_1   :    0.002500 
+ 683 y_uynicpnr_1 : y_uynicpnr_1 :    0.779183 
+ 684 y_vbfi_1     : y_vbfi_1     :    5.968265 
+ 685 y_vbfi_2     : y_vbfi_2     :    1.419875 
+ 686 y_vbfi_3     : y_vbfi_3     :   -1.504809 
+ 687 y_vbfi_4     : y_vbfi_4     :   -1.504809 
+ 690 y_wpon_l_2   : y_wpon_l_2   :    0.994609 
+ 691 y_wpon_l_3   : y_wpon_l_3   :    0.001465 
+ 692 y_wpon_l_4   : y_wpon_l_4   :    0.408462 
+ 693 y_wpon_l_5   : y_wpon_l_5   :   -0.408462 
+ 694 y_wpon_l_6   : y_wpon_l_6   :    0.049837 
+ 695 y_wpon_l_7   : y_wpon_l_7   :   -0.044350 
+ 696 y_wpon_l_8   : y_wpon_l_8   :   -0.001035 
+ 697 y_wpon_l_9   : y_wpon_l_9   :    0.000939 
+ 698 y_wpon_l_10  : y_wpon_l_10  :    0.000939 
+ 699 y_wpon_l_11  : y_wpon_l_11  :    0.004667 
+ 700 y_wpon_l_12  : y_wpon_l_12  :   -0.003728 
+ 702 y_wpsn_l_1   : y_wpsn_l_1   :    1.135872 
+ 703 y_wpsn_l_2   : y_wpsn_l_2   :   -0.135872 
+ 704 y_wpsn_l_3   : y_wpsn_l_3   :   -0.250000 
+ 705 y_wpsn_l_4   : y_wpsn_l_4   :    0.250000 
+ 707 y_xb_l_2     : y_xb_l_2     :    1.000000 
+ 708 y_xb_l_3     : y_xb_l_3     :   -1.000000 
+ 710 y_xbn_l_2    : y_xbn_l_2    :    1.019802 
+ 711 y_xbn_l_3    : y_xbn_l_3    :    1.019802 
+ 712 y_xbn_l_4    : y_xbn_l_4    :    1.311754 
+ 713 y_xbn_l_5    : y_xbn_l_5    :   -1.331555 
+ 714 y_xbn_l_6    : y_xbn_l_6    :   -1.331555 
+ 715 y_xbo_l_1    : y_xbo_l_1    :    0.013247 
+ 716 y_xbt_l_1    : y_xbt_l_1    :    0.725000 
+ 717 y_xbt_l_2    : y_xbt_l_2    :    0.725000 
+ 718 y_xbt_l_3    : y_xbt_l_3    :    0.725000 
+ 719 y_xbt_l_4    : y_xbt_l_4    :    0.275000 
+ 720 y_xbtr_l_1   : y_xbtr_l_1   :    0.950000 
+ 721 y_xfs_l_1    : y_xfs_l_1    :    0.684900 
+ 722 y_xfs_l_2    : y_xfs_l_2    :   -0.684900 
+ 723 y_xfs_l_3    : y_xfs_l_3    :    0.038600 
+ 724 y_xfs_l_4    : y_xfs_l_4    :   -0.038600 
+ 725 y_xfs_l_5    : y_xfs_l_5    :    0.132400 
+ 726 y_xfs_l_6    : y_xfs_l_6    :   -0.132400 
+ 727 y_xfs_l_7    : y_xfs_l_7    :    0.042900 
+ 728 y_xfs_l_8    : y_xfs_l_8    :   -0.042900 
+ 729 y_xfs_l_9    : y_xfs_l_9    :    0.022300 
+ 730 y_xfs_l_10   : y_xfs_l_10   :   -0.022300 
+ 731 y_xfs_l_11   : y_xfs_l_11   :    0.039500 
+ 732 y_xfs_l_12   : y_xfs_l_12   :   -0.039500 
+ 733 y_xfs_l_13   : y_xfs_l_13   :    0.069100 
+ 734 y_xfs_l_14   : y_xfs_l_14   :   -0.069100 
+ 735 y_xfs_l_15   : y_xfs_l_15   :    0.120300 
+ 736 y_xfs_l_16   : y_xfs_l_16   :   -0.120300 
+ 737 y_xfs_l_17   : y_xfs_l_17   :   -0.139900 
+ 738 y_xfs_l_18   : y_xfs_l_18   :    0.139900 
+ 739 y_xfs_l_19   : y_xfs_l_19   :   -0.010100 
+ 740 y_xfs_l_20   : y_xfs_l_20   :    0.010100 
+ 742 y_xfsn_l_2   : y_xfsn_l_2   :    1.003373 
+ 743 y_xfsn_l_3   : y_xfsn_l_3   :   -0.003633 
+ 744 y_xfsn_l_4   : y_xfsn_l_4   :   -0.003373 
+ 745 y_xfsn_l_5   : y_xfsn_l_5   :   -0.544852 
+ 746 y_xfsn_l_6   : y_xfsn_l_6   :    0.541479 
+ 747 y_xgap_1     : y_xgap_1     :  100.000000 
+ 748 y_xgap_2     : y_xgap_2     : -100.000000 
+ 749 y_xgap2_1    : y_xgap2_1    :  100.000000 
+ 750 y_xgap2_2    : y_xgap2_2    : -100.000000 
+ 754 y_xgdp_l_1   : y_xgdp_l_1   :    0.998500 
+ 755 y_xgdp_l_2   : y_xgdp_l_2   :   -0.998500 
+ 756 y_xgdp_l_3   : y_xgdp_l_3   :    0.626400 
+ 757 y_xgdp_l_4   : y_xgdp_l_4   :   -1.251300 
+ 758 y_xgdp_l_5   : y_xgdp_l_5   :    0.624900 
+ 760 y_xgdpn_l_2  : y_xgdpn_l_2  :    1.056401 
+ 761 y_xgdpn_l_3  : y_xgdpn_l_3  :    0.021848 
+ 762 y_xgdpn_l_4  : y_xgdpn_l_4  :    0.067452 
+ 763 y_xgdpn_l_5  : y_xgdpn_l_5  :   -0.149063 
+ 764 y_xgdpn_l_6  : y_xgdpn_l_6  :    0.003621 
+ 765 y_xgdpn_l_7  : y_xgdpn_l_7  :    0.003362 
+ 766 y_xgdpn_l_8  : y_xgdpn_l_8  :    0.543021 
+ 767 y_xgdpn_l_9  : y_xgdpn_l_9  :   -0.539659 
+ 769 y_xp_l_1     : y_xp_l_1     :    0.652668 
+ 770 y_xp_l_2     : y_xp_l_2     :   -0.652668 
+ 771 y_xp_l_3     : y_xp_l_3     :    0.036111 
+ 772 y_xp_l_4     : y_xp_l_4     :   -0.036111 
+ 773 y_xp_l_5     : y_xp_l_5     :    0.118257 
+ 774 y_xp_l_6     : y_xp_l_6     :   -0.118257 
+ 775 y_xp_l_7     : y_xp_l_7     :    0.042169 
+ 776 y_xp_l_8     : y_xp_l_8     :   -0.042169 
+ 777 y_xp_l_9     : y_xp_l_9     :    0.036582 
+ 778 y_xp_l_10    : y_xp_l_10    :   -0.036582 
+ 779 y_xp_l_11    : y_xp_l_11    :    0.114213 
+ 780 y_xp_l_12    : y_xp_l_12    :   -0.114213 
+ 783 y_ydn_l_2    : y_ydn_l_2    :    0.998336 
+ 784 y_ydn_l_3    : y_ydn_l_3    :    1.136319 
+ 785 y_ydn_l_4    : y_ydn_l_4    :   -0.136319 
+ 787 y_yh_l_2     : y_yh_l_2     :    0.526534 
+ 788 y_yh_l_3     : y_yh_l_3     :    0.178799 
+ 789 y_yh_l_4     : y_yh_l_4     :    0.294667 
+ 790 y_yhgap_1    : y_yhgap_1    :  100.000000 
+ 791 y_yhgap_2    : y_yhgap_2    : -100.000000 
+ 793 y_yhibn_l_2  : y_yhibn_l_2  :   63.355968 
+ 795 y_yhl_l_2    : y_yhl_l_2    :   -1.168847 
+ 797 y_yhln_l_2   : y_yhln_l_2   :    1.142366 
+ 799 y_yhp_l_2    : y_yhp_l_2    :   -1.106360 
+ 800 y_yhp_l_3    : y_yhp_l_3    :    0.946560 
+ 801 y_yhp_l_4    : y_yhp_l_4    :    0.053440 
+ 802 y_yhpgap_1   : y_yhpgap_1   :  100.000000 
+ 803 y_yhpgap_2   : y_yhpgap_2   : -100.000000 
+ 805 y_yhpntn_l_2 : y_yhpntn_l_2 :    1.191256 
+ 806 y_yhpntn_l_3 : y_yhpntn_l_3 :    1.191256 
+ 807 y_yhpntn_l_4 : y_yhpntn_l_4 :    1.191256 
+ 808 y_yhpntn_l_5 : y_yhpntn_l_5 :   -1.317980 
+ 809 y_yhpntn_l_6 : y_yhpntn_l_6 :    9.312302 
+ 810 y_yhpntn_l_7 : y_yhpntn_l_7 :   -1.114368 
+ 811 y_yhpntn_l_8 : y_yhpntn_l_8 :   -5.430270 
+ 812 y_yhpntn_l_9 : y_yhpntn_l_9 :   -0.714172 
+ 813 y_yhpntn_l_10: y_yhpntn_l_10:   -1.640939 
+ 816 y_yhptn_l_2  : y_yhptn_l_2  :    0.975134 
+ 817 y_yhptn_l_3  : y_yhptn_l_3  :    0.563604 
+ 818 y_yhptn_l_4  : y_yhptn_l_4  :    0.102159 
+ 819 y_yhptn_l_5  : y_yhptn_l_5  :    0.268956 
+ 820 y_yhptn_l_6  : y_yhptn_l_6  :    0.065281 
+ 822 y_yhshr_l_2  : y_yhshr_l_2  :    0.999993 
+ 823 y_yhshr_l_3  : y_yhshr_l_3  :   -0.999993 
+ 825 y_yhsn_l_2   : y_yhsn_l_2   :    8.076097 
+ 826 y_yhsn_l_3   : y_yhsn_l_3   :    2.346375 
+ 827 y_yhsn_l_4   : y_yhsn_l_4   :    4.277774 
+ 828 y_yhsn_l_5   : y_yhsn_l_5   :   -1.784621 
+ 829 y_yhsn_l_6   : y_yhsn_l_6   :  -11.669504 
+ 830 y_yhsn_l_7   : y_yhsn_l_7   :   -0.272297 
+ 831 y_yhsn_l_8   : y_yhsn_l_8   :   17.371624 
+ 832 y_yhsn_l_9   : y_yhsn_l_9   :    0.026177 
+ 834 y_yhtgap_1   : y_yhtgap_1   :  100.000000 
+ 835 y_yhtgap_2   : y_yhtgap_2   : -100.000000 
+ 837 y_yhtn_l_2   : y_yhtn_l_2   :    1.001222 
+ 840 y_ykbfin_l_2 : y_ykbfin_l_2 :    0.501135 
+ 841 y_ykbfin_l_3 : y_ykbfin_l_3 :    0.498865 
+ 843 y_ykin_l_2   : y_ykin_l_2   :   15.132636 
+ 844 y_ykin_l_3   : y_ykin_l_3   :    0.501554 
+ 845 y_ykin_l_4   : y_ykin_l_4   :    0.498446 
+ 847 y_ynicpn_l_2 : y_ynicpn_l_2 :    7.692783 
+ 848 y_ynicpn_l_3 : y_ynicpn_l_3 :   -4.795305 
+ 849 y_ynicpn_l_4 : y_ynicpn_l_4 :   -1.222020 
+ 850 y_ynicpn_l_5 : y_ynicpn_l_5 :    8.966840 
+ 851 y_ynicpn_l_6 : y_ynicpn_l_6 :   -0.675458 
+ 852 y_ynidn_l_1  : y_ynidn_l_1  :    0.000735 
+ 853 y_ynidn_l_2  : y_ynidn_l_2  :    0.683167 
+ 854 y_ynidn_l_3  : y_ynidn_l_3  :   -0.000508 
+ 855 y_ynidn_l_4  : y_ynidn_l_4  :   -0.790437 
+ 856 y_ynidn_l_5  : y_ynidn_l_5  :    0.107270 
+ 857 y_ynidn_l_6  : y_ynidn_l_6  :    0.209563 
+ 858 y_ynidn_l_7  : y_ynidn_l_7  :   -0.000158 
+ 859 y_ynidn_l_8  : y_ynidn_l_8  :   -0.209563 
+ 861 y_yniln_l_2  : y_yniln_l_2  :    0.977159 
+ 862 y_yniln_l_3  : y_yniln_l_3  :    0.829114 
+ 863 y_yniln_l_4  : y_yniln_l_4  :    0.829114 
+ 864 y_yniln_l_5  : y_yniln_l_5  :    0.041808 
+ 865 y_yniln_l_6  : y_yniln_l_6  :    0.041808 
+ 866 y_yniln_l_7  : y_yniln_l_7  :    0.129077 
+ 867 y_yniln_l_8  : y_yniln_l_8  :    0.129077 
+ 869 y_ynin_l_2   : y_ynin_l_2   :    1.000000 
+ 870 y_ynin_l_3   : y_ynin_l_3   :    1.171045 
+ 871 y_ynin_l_4   : y_ynin_l_4   :    0.064052 
+ 872 y_ynin_l_5   : y_ynin_l_5   :   -0.048457 
+ 873 y_ynin_l_6   : y_ynin_l_6   :   -0.186640 
+ 874 y_ynirn_l_1  : y_ynirn_l_1  :    7.333774 
+ 875 y_ynirn_l_2  : y_ynirn_l_2  :    0.951263 
+ 876 y_ynirn_l_3  : y_ynirn_l_3  :   -0.951263 
+ 877 y_ynirn_l_4  : y_ynirn_l_4  :    0.005487 
+ 878 y_ynirn_l_5  : y_ynirn_l_5  :   -0.005487 
+ 880 y_ypn_l_2    : y_ypn_l_2    :    0.988174 
+ 881 y_ypn_l_3    : y_ypn_l_3    :    0.549385 
+ 882 y_ypn_l_4    : y_ypn_l_4    :    0.159615 
+ 883 y_ypn_l_5    : y_ypn_l_5    :    0.291000 
+ 884 y_zdivgr_1   : y_zdivgr_1   :    0.009757 
+ 885 y_zdivgr_2   : y_zdivgr_2   :    0.990243 
+ 886 y_zebfi_1    : y_zebfi_1    :   -0.000431 
+ 887 y_zebfi_2    : y_zebfi_2    :   -0.000507 
+ 888 y_zebfi_3    : y_zebfi_3    :   -0.000039 
+ 889 y_zebfi_4    : y_zebfi_4    :    0.000168 
+ 890 y_zebfi_5    : y_zebfi_5    :   -0.000975 
+ 891 y_zebfi_6    : y_zebfi_6    :    0.000417 
+ 892 y_zebfi_7    : y_zebfi_7    :    0.000010 
+ 893 y_zebfi_8    : y_zebfi_8    :    0.000403 
+ 894 y_zebfi_9    : y_zebfi_9    :    0.000146 
+ 895 y_zebfi_10   : y_zebfi_10   :    0.000809 
+ 896 y_zebfi_11   : y_zebfi_11   :    0.000691 
+ 897 y_zebfi_12   : y_zebfi_12   :   -0.001525 
+ 898 y_zebfi_13   : y_zebfi_13   :    0.000182 
+ 899 y_zebfi_14   : y_zebfi_14   :    0.000171 
+ 900 y_zebfi_15   : y_zebfi_15   :    0.014295 
+ 901 y_zebfi_16   : y_zebfi_16   :   -0.004252 
+ 902 y_zebfi_17   : y_zebfi_17   :   -0.005030 
+ 903 y_zebfi_18   : y_zebfi_18   :   -0.001124 
+ 904 y_zebfi_19   : y_zebfi_19   :   -0.003887 
+ 905 y_zebfi_20   : y_zebfi_20   :    0.000356 
+ 906 y_zebfi_21   : y_zebfi_21   :   -0.000356 
+ 907 y_zecd_1     : y_zecd_1     :   -0.000424 
+ 908 y_zecd_2     : y_zecd_2     :   -0.000566 
+ 909 y_zecd_3     : y_zecd_3     :   -0.000428 
+ 910 y_zecd_4     : y_zecd_4     :    0.000004 
+ 911 y_zecd_5     : y_zecd_5     :   -0.001334 
+ 912 y_zecd_6     : y_zecd_6     :    0.001785 
+ 913 y_zecd_7     : y_zecd_7     :   -0.000271 
+ 914 y_zecd_8     : y_zecd_8     :    0.000460 
+ 915 y_zecd_9     : y_zecd_9     :    0.000429 
+ 916 y_zecd_10    : y_zecd_10    :   -0.001112 
+ 917 y_zecd_11    : y_zecd_11    :    0.000036 
+ 918 y_zecd_12    : y_zecd_12    :    0.000080 
+ 919 y_zecd_13    : y_zecd_13    :    0.001414 
+ 920 y_zecd_14    : y_zecd_14    :   -0.000640 
+ 921 y_zecd_15    : y_zecd_15    :   -0.000108 
+ 922 y_zecd_16    : y_zecd_16    :    0.000210 
+ 923 y_zecd_17    : y_zecd_17    :    0.000178 
+ 924 y_zecd_18    : y_zecd_18    :    0.000147 
+ 925 y_zecd_19    : y_zecd_19    :   -0.000140 
+ 926 y_zecd_20    : y_zecd_20    :   -0.000034 
+ 927 y_zecd_21    : y_zecd_21    :    0.000167 
+ 928 y_zecd_22    : y_zecd_22    :    0.000114 
+ 929 y_zecd_23    : y_zecd_23    :    0.000124 
+ 930 y_zecd_24    : y_zecd_24    :   -0.000204 
+ 931 y_zecd_25    : y_zecd_25    :    0.000058 
+ 932 y_zecd_26    : y_zecd_26    :    0.000114 
+ 933 y_zecd_27    : y_zecd_27    :    0.002551 
+ 934 y_zecd_28    : y_zecd_28    :   -0.001881 
+ 935 y_zecd_29    : y_zecd_29    :    0.030860 
+ 936 y_zecd_30    : y_zecd_30    :   -0.002013 
+ 937 y_zecd_31    : y_zecd_31    :   -0.036551 
+ 938 y_zecd_32    : y_zecd_32    :   -0.004659 
+ 939 y_zecd_33    : y_zecd_33    :    0.012364 
+ 940 y_zeco_1     : y_zeco_1     :   -0.000075 
+ 941 y_zeco_2     : y_zeco_2     :   -0.000079 
+ 942 y_zeco_3     : y_zeco_3     :   -0.000021 
+ 943 y_zeco_4     : y_zeco_4     :    0.000100 
+ 944 y_zeco_5     : y_zeco_5     :    0.000021 
+ 945 y_zeco_6     : y_zeco_6     :    0.000017 
+ 946 y_zeco_7     : y_zeco_7     :    0.000055 
+ 947 y_zeco_8     : y_zeco_8     :    0.000037 
+ 948 y_zeco_9     : y_zeco_9     :   -0.000630 
+ 949 y_zeco_10    : y_zeco_10    :    0.000274 
+ 950 y_zeco_11    : y_zeco_11    :    0.000133 
+ 951 y_zeco_12    : y_zeco_12    :   -0.000035 
+ 952 y_zeco_13    : y_zeco_13    :    0.000075 
+ 953 y_zeco_14    : y_zeco_14    :   -0.000130 
+ 954 y_zeco_15    : y_zeco_15    :   -0.000575 
+ 955 y_zeco_16    : y_zeco_16    :    0.000316 
+ 956 y_zeco_17    : y_zeco_17    :    0.000397 
+ 957 y_zeco_18    : y_zeco_18    :    0.000026 
+ 958 y_zeco_19    : y_zeco_19    :   -0.000061 
+ 959 y_zeco_20    : y_zeco_20    :   -0.000006 
+ 960 y_zeco_21    : y_zeco_21    :    0.000046 
+ 961 y_zeco_22    : y_zeco_22    :   -0.000037 
+ 962 y_zeco_23    : y_zeco_23    :    0.000206 
+ 963 y_zeco_24    : y_zeco_24    :   -0.000241 
+ 964 y_zeco_25    : y_zeco_25    :   -0.000132 
+ 965 y_zeco_26    : y_zeco_26    :   -0.000090 
+ 966 y_zeco_27    : y_zeco_27    :    0.001174 
+ 967 y_zeco_28    : y_zeco_28    :    0.073224 
+ 968 y_zeco_29    : y_zeco_29    :   -0.043900 
+ 969 y_zeco_30    : y_zeco_30    :   -0.022175 
+ 970 y_zeco_31    : y_zeco_31    :    0.001929 
+ 971 y_zeco_32    : y_zeco_32    :   -0.009078 
+ 972 y_zeh_1      : y_zeh_1      :   -0.000078 
+ 973 y_zeh_2      : y_zeh_2      :   -0.000052 
+ 974 y_zeh_3      : y_zeh_3      :   -0.000051 
+ 975 y_zeh_4      : y_zeh_4      :    0.000011 
+ 976 y_zeh_5      : y_zeh_5      :    0.000152 
+ 977 y_zeh_6      : y_zeh_6      :    0.000115 
+ 978 y_zeh_7      : y_zeh_7      :    0.000069 
+ 979 y_zeh_8      : y_zeh_8      :    0.000007 
+ 980 y_zeh_9      : y_zeh_9      :    0.000502 
+ 981 y_zeh_10     : y_zeh_10     :   -0.000531 
+ 982 y_zeh_11     : y_zeh_11     :   -0.000153 
+ 983 y_zeh_12     : y_zeh_12     :    0.000044 
+ 984 y_zeh_13     : y_zeh_13     :    0.000171 
+ 985 y_zeh_14     : y_zeh_14     :   -0.000344 
+ 986 y_zeh_15     : y_zeh_15     :    0.000055 
+ 987 y_zeh_16     : y_zeh_16     :    0.000041 
+ 988 y_zeh_17     : y_zeh_17     :   -0.000031 
+ 989 y_zeh_18     : y_zeh_18     :   -0.000005 
+ 990 y_zeh_19     : y_zeh_19     :    0.000007 
+ 991 y_zeh_20     : y_zeh_20     :    0.000015 
+ 992 y_zeh_21     : y_zeh_21     :    0.000038 
+ 993 y_zeh_22     : y_zeh_22     :    0.000033 
+ 994 y_zeh_23     : y_zeh_23     :   -0.000070 
+ 995 y_zeh_24     : y_zeh_24     :    0.000000 
+ 996 y_zeh_25     : y_zeh_25     :    0.000055 
+ 997 y_zeh_26     : y_zeh_26     :    0.000029 
+ 998 y_zeh_27     : y_zeh_27     :    0.001069 
+ 999 y_zeh_28     : y_zeh_28     :    0.004266 
+1000 y_zeh_29     : y_zeh_29     :   -0.005738 
+1001 y_zeh_30     : y_zeh_30     :   -0.001876 
+1002 y_zeh_31     : y_zeh_31     :   -0.000660 
+1003 y_zeh_32     : y_zeh_32     :    0.004008 
+1004 y_zgap05_1   : y_zgap05_1   :    0.054794 
+1005 y_zgap05_2   : y_zgap05_2   :    0.945206 
+1006 y_zgap10_1   : y_zgap10_1   :    0.030075 
+1007 y_zgap10_2   : y_zgap10_2   :    0.969925 
+1008 y_zgap30_1   : y_zgap30_1   :    0.014107 
+1009 y_zgap30_2   : y_zgap30_2   :    0.985893 
+1010 y_zgapc2_1   : y_zgapc2_1   :   -0.014185 
+1011 y_zgapc2_2   : y_zgapc2_2   :   -0.004390 
+1012 y_zgapc2_3   : y_zgapc2_3   :   -0.006090 
+1013 y_zgapc2_4   : y_zgapc2_4   :    0.001275 
+1014 y_zgapc2_5   : y_zgapc2_5   :   -0.042689 
+1015 y_zgapc2_6   : y_zgapc2_6   :    0.007760 
+1016 y_zgapc2_7   : y_zgapc2_7   :    0.019129 
+1017 y_zgapc2_8   : y_zgapc2_8   :   -0.002208 
+1018 y_zgapc2_9   : y_zgapc2_9   :    0.194385 
+1019 y_zgapc2_10  : y_zgapc2_10  :   -0.076401 
+1020 y_zgapc2_11  : y_zgapc2_11  :   -0.011325 
+1021 y_zgapc2_12  : y_zgapc2_12  :   -0.015552 
+1022 y_zgapc2_13  : y_zgapc2_13  :    0.023390 
+1023 y_zgapc2_14  : y_zgapc2_14  :    0.018008 
+1024 y_zlhp_1     : y_zlhp_1     :   -0.000202 
+1025 y_zlhp_2     : y_zlhp_2     :   -0.000065 
+1026 y_zlhp_3     : y_zlhp_3     :   -0.000172 
+1027 y_zlhp_4     : y_zlhp_4     :    0.000031 
+1028 y_zlhp_5     : y_zlhp_5     :   -0.001047 
+1029 y_zlhp_6     : y_zlhp_6     :    0.000260 
+1030 y_zlhp_7     : y_zlhp_7     :    0.000508 
+1031 y_zlhp_8     : y_zlhp_8     :   -0.000042 
+1032 y_zlhp_9     : y_zlhp_9     :    0.000322 
+1033 y_zlhp_10    : y_zlhp_10    :    0.000408 
+1034 y_zlhp_11    : y_zlhp_11    :   -0.005755 
+1035 y_zlhp_12    : y_zlhp_12    :    0.005817 
+1036 y_zlhp_13    : y_zlhp_13    :   -0.000203 
+1037 y_zlhp_14    : y_zlhp_14    :   -0.000272 
+1038 y_zlhp_15    : y_zlhp_15    :    0.685795 
+1039 y_zlhp_16    : y_zlhp_16    :   -0.685795 
+1040 y_zlhp_17    : y_zlhp_17    :   -0.685795 
+1041 y_zlhp_18    : y_zlhp_18    :    0.685795 
+1042 y_zlhp_19    : y_zlhp_19    :    0.000278 
+1043 y_zlhp_20    : y_zlhp_20    :    0.000278 
+1044 y_zpi10_1    : y_zpi10_1    :    0.030075 
+1045 y_zpi10_2    : y_zpi10_2    :    0.969925 
+1046 y_zpi10f_1   : y_zpi10f_1   :    0.030075 
+1047 y_zpi10f_2   : y_zpi10f_2   :    0.969925 
+1048 y_zpi5_1     : y_zpi5_1     :    0.081788 
+1049 y_zpi5_2     : y_zpi5_2     :    0.022187 
+1050 y_zpi5_3     : y_zpi5_3     :    0.025019 
+1051 y_zpi5_4     : y_zpi5_4     :   -0.000090 
+1052 y_zpi5_5     : y_zpi5_5     :   -0.145677 
+1053 y_zpi5_6     : y_zpi5_6     :   -0.031138 
+1054 y_zpi5_7     : y_zpi5_7     :   -0.029493 
+1055 y_zpi5_8     : y_zpi5_8     :   -0.027580 
+1056 y_zpi5_9     : y_zpi5_9     :    0.233887 
+1057 y_zpi5_10    : y_zpi5_10    :    0.871096 
+1058 y_zpi5_11    : y_zpi5_11    :    0.174192 
+1059 y_zpi5_12    : y_zpi5_12    :   -0.071840 
+1060 y_zpi5_13    : y_zpi5_13    :    0.040664 
+1061 y_zpi5_14    : y_zpi5_14    :    0.044945 
+1062 y_zpib5_1    : y_zpib5_1    :   21.917461 
+1063 y_zpib5_2    : y_zpib5_2    :  -21.917461 
+1064 y_zpib5_3    : y_zpib5_3    :    0.945206 
+1065 y_zpic30_1   : y_zpic30_1   :    0.014107 
+1066 y_zpic30_2   : y_zpic30_2   :    0.985893 
+1067 y_zpicxfe_1  : y_zpicxfe_1  :    0.380819 
+1068 y_zpicxfe_2  : y_zpicxfe_2  :    0.001132 
+1069 y_zpicxfe_3  : y_zpicxfe_3  :    0.001464 
+1070 y_zpicxfe_4  : y_zpicxfe_4  :    0.002257 
+1071 y_zpicxfe_5  : y_zpicxfe_5  :    0.046097 
+1072 y_zpicxfe_6  : y_zpicxfe_6  :    0.033877 
+1073 y_zpicxfe_7  : y_zpicxfe_7  :    0.022892 
+1074 y_zpicxfe_8  : y_zpicxfe_8  :    0.011211 
+1075 y_zpicxfe_9  : y_zpicxfe_9  :   -0.014016 
+1076 y_zpicxfe_10 : y_zpicxfe_10 :    0.001122 
+1077 y_zpicxfe_11 : y_zpicxfe_11 :    0.007601 
+1078 y_zpicxfe_12 : y_zpicxfe_12 :   -0.002993 
+1079 y_zpicxfe_13 : y_zpicxfe_13 :    0.047038 
+1080 y_zpicxfe_14 : y_zpicxfe_14 :   -0.027832 
+1081 y_zpicxfe_15 : y_zpicxfe_15 :   -0.005062 
+1082 y_zpicxfe_16 : y_zpicxfe_16 :   -0.002250 
+1083 y_zpicxfe_17 : y_zpicxfe_17 :    0.008285 
+1084 y_zpicxfe_18 : y_zpicxfe_18 :    0.500252 
+1085 y_zpicxfe_19 : y_zpicxfe_19 :   11.937795 
+1086 y_zpicxfe_20 : y_zpicxfe_20 :  -11.937795 
+1087 y_zpicxfe_21 : y_zpicxfe_21 :    0.000068 
+1088 y_zpicxfe_22 : y_zpicxfe_22 :   -0.000068 
+1089 y_zpicxfe_23 : y_zpicxfe_23 :   -0.114077 
+1090 y_zpicxfe_24 : y_zpicxfe_24 :   45.630770 
+1091 y_zpicxfe_25 : y_zpicxfe_25 :   -0.003838 
+1092 y_zpicxfe_26 : y_zpicxfe_26 :    0.003838 
+1093 y_zpicxfe_27 : y_zpicxfe_27 :   -0.000695 
+1094 y_zpicxfe_28 : y_zpicxfe_28 :    0.000695 
+1095 y_zpieci_1   : y_zpieci_1   :   -0.026023 
+1096 y_zpieci_2   : y_zpieci_2   :    0.003204 
+1097 y_zpieci_3   : y_zpieci_3   :    0.004027 
+1098 y_zpieci_4   : y_zpieci_4   :    0.006505 
+1099 y_zpieci_5   : y_zpieci_5   :    0.202430 
+1100 y_zpieci_6   : y_zpieci_6   :    0.196253 
+1101 y_zpieci_7   : y_zpieci_7   :    0.195838 
+1102 y_zpieci_8   : y_zpieci_8   :    0.024683 
+1103 y_zpieci_9   : y_zpieci_9   :   -0.032879 
+1104 y_zpieci_10  : y_zpieci_10  :    0.001359 
+1105 y_zpieci_11  : y_zpieci_11  :    0.022984 
+1106 y_zpieci_12  : y_zpieci_12  :   -0.008624 
+1107 y_zpieci_13  : y_zpieci_13  :    0.148709 
+1108 y_zpieci_14  : y_zpieci_14  :   -0.077727 
+1109 y_zpieci_15  : y_zpieci_15  :   -0.013775 
+1110 y_zpieci_16  : y_zpieci_16  :   -0.006485 
+1111 y_zpieci_17  : y_zpieci_17  :    0.017160 
+1112 y_zpieci_18  : y_zpieci_18  :    0.393083 
+1113 y_zpieci_19  : y_zpieci_19  :   -4.495412 
+1114 y_zpieci_20  : y_zpieci_20  :    4.495412 
+1115 y_zpieci_21  : y_zpieci_21  :    0.000155 
+1116 y_zpieci_22  : y_zpieci_22  :   -0.000155 
+1117 y_zpieci_23  : y_zpieci_23  :    0.380796 
+1118 y_zpieci_24  : y_zpieci_24  : -152.318314 
+1119 y_zpieci_25  : y_zpieci_25  :   -0.017244 
+1120 y_zpieci_26  : y_zpieci_26  :    0.017244 
+1121 y_zpieci_27  : y_zpieci_27  :   -0.004162 
+1122 y_zpieci_28  : y_zpieci_28  :    0.004162 
+1123 y_zrff10_1   : y_zrff10_1   :    0.030075 
+1124 y_zrff10_2   : y_zrff10_2   :    0.969925 
+1125 y_zrff30_1   : y_zrff30_1   :    0.014107 
+1126 y_zrff30_2   : y_zrff30_2   :    0.985893 
+1127 y_zrff5_1    : y_zrff5_1    :    0.054794 
+1128 y_zrff5_2    : y_zrff5_2    :    0.945206 
+1129 y_zyh_l_1    : y_zyh_l_1    :    0.000084 
+1130 y_zyh_l_2    : y_zyh_l_2    :    0.000702 
+1131 y_zyh_l_3    : y_zyh_l_3    :    0.000599 
+1132 y_zyh_l_4    : y_zyh_l_4    :    0.000469 
+1133 y_zyh_l_5    : y_zyh_l_5    :   -0.002112 
+1134 y_zyh_l_6    : y_zyh_l_6    :    0.000166 
+1135 y_zyh_l_7    : y_zyh_l_7    :   -0.000778 
+1136 y_zyh_l_8    : y_zyh_l_8    :    0.000291 
+1137 y_zyh_l_9    : y_zyh_l_9    :    0.000906 
+1138 y_zyh_l_10   : y_zyh_l_10   :    0.002687 
+1139 y_zyh_l_11   : y_zyh_l_11   :    0.000682 
+1140 y_zyh_l_12   : y_zyh_l_12   :   -0.001256 
+1141 y_zyh_l_13   : y_zyh_l_13   :   -0.001854 
+1142 y_zyh_l_14   : y_zyh_l_14   :    0.002434 
+1143 y_zyh_l_15   : y_zyh_l_15   :    0.004162 
+1144 y_zyh_l_16   : y_zyh_l_16   :    0.000750 
+1145 y_zyh_l_17   : y_zyh_l_17   :   -0.000192 
+1146 y_zyh_l_18   : y_zyh_l_18   :   -0.000360 
+1147 y_zyhp_l_1   : y_zyhp_l_1   :    0.000864 
+1148 y_zyhp_l_2   : y_zyhp_l_2   :    0.001044 
+1149 y_zyhp_l_3   : y_zyhp_l_3   :    0.000941 
+1150 y_zyhp_l_4   : y_zyhp_l_4   :    0.000459 
+1151 y_zyhp_l_5   : y_zyhp_l_5   :   -0.001544 
+1152 y_zyhp_l_6   : y_zyhp_l_6   :   -0.000641 
+1153 y_zyhp_l_7   : y_zyhp_l_7   :   -0.000877 
+1154 y_zyhp_l_8   : y_zyhp_l_8   :   -0.000041 
+1155 y_zyhp_l_9   : y_zyhp_l_9   :   -0.002037 
+1156 y_zyhp_l_10  : y_zyhp_l_10  :    0.003079 
+1157 y_zyhp_l_11  : y_zyhp_l_11  :    0.001534 
+1158 y_zyhp_l_12  : y_zyhp_l_12  :   -0.000979 
+1159 y_zyhp_l_13  : y_zyhp_l_13  :   -0.003308 
+1160 y_zyhp_l_14  : y_zyhp_l_14  :    0.003103 
+1161 y_zyhp_l_15  : y_zyhp_l_15  :    0.004221 
+1162 y_zyhp_l_16  : y_zyhp_l_16  :    0.000131 
+1163 y_zyhp_l_17  : y_zyhp_l_17  :    0.000053 
+1164 y_zyhp_l_18  : y_zyhp_l_18  :   -0.000835 
+1165 y_zyhp_l_19  : y_zyhp_l_19  :    0.002251 
+1166 y_zyhp_l_20  : y_zyhp_l_20  :    0.000201 
+1167 y_zyhp_l_21  : y_zyhp_l_21  :   -0.000427 
+1168 y_zyhp_l_22  : y_zyhp_l_22  :   -0.000252 
+1169 y_zyhpst_l_1 : y_zyhpst_l_1 :    0.000500 
+1170 y_zyhst_l_1  : y_zyhst_l_1  :    0.000500 
+1171 y_zyht_l_1   : y_zyht_l_1   :   -0.000335 
+1172 y_zyht_l_2   : y_zyht_l_2   :    0.000473 
+1173 y_zyht_l_3   : y_zyht_l_3   :    0.000280 
+1174 y_zyht_l_4   : y_zyht_l_4   :    0.000328 
+1175 y_zyht_l_5   : y_zyht_l_5   :   -0.002500 
+1176 y_zyht_l_6   : y_zyht_l_6   :    0.000886 
+1177 y_zyht_l_7   : y_zyht_l_7   :   -0.001215 
+1178 y_zyht_l_8   : y_zyht_l_8   :    0.000085 
+1179 y_zyht_l_9   : y_zyht_l_9   :    0.002173 
+1180 y_zyht_l_10  : y_zyht_l_10  :    0.003130 
+1181 y_zyht_l_11  : y_zyht_l_11  :    0.002114 
+1182 y_zyht_l_12  : y_zyht_l_12  :    0.000248 
+1183 y_zyht_l_13  : y_zyht_l_13  :   -0.000746 
+1184 y_zyht_l_14  : y_zyht_l_14  :    0.002744 
+1185 y_zyht_l_15  : y_zyht_l_15  :    0.002708 
+1186 y_zyht_l_16  : y_zyht_l_16  :    0.000679 
+1187 y_zyht_l_17  : y_zyht_l_17  :    0.000309 
+1188 y_zyht_l_18  : y_zyht_l_18  :   -0.000069 
+1189 y_zyht_l_19  : y_zyht_l_19  :    0.001838 
+1190 y_zyht_l_20  : y_zyht_l_20  :    0.000510 
+1191 y_zyht_l_21  : y_zyht_l_21  :    0.000095 
+1192 y_zyht_l_22  : y_zyht_l_22  :    0.000243 
+1193 y_zyhtst_l_1 : y_zyhtst_l_1 :    0.000500 
+1194 y_zynid_1    : y_zynid_1    :   -0.000102 
+1195 y_zynid_2    : y_zynid_2    :    0.000349 
+1196 y_zynid_3    : y_zynid_3    :    0.000252 
+1197 y_zynid_4    : y_zynid_4    :    0.000206 
+1198 y_zynid_5    : y_zynid_5    :    0.000353 
+1199 y_zynid_6    : y_zynid_6    :   -0.000912 
+1200 y_zynid_7    : y_zynid_7    :   -0.000833 
+1201 y_zynid_8    : y_zynid_8    :    0.000222 
+1202 y_zynid_9    : y_zynid_9    :    0.001170 
+1203 y_zynid_10   : y_zynid_10   :   -0.000705 
+1204 y_zynid_11   : y_zynid_11   :   -0.005099 
+1205 y_zynid_12   : y_zynid_12   :    0.001661 
+1206 y_zynid_13   : y_zynid_13   :    0.000635 
+1207 y_zynid_14   : y_zynid_14   :    0.001397 
+1208 y_zynid_15   : y_zynid_15   :    0.002519 
+1209 y_zynid_16   : y_zynid_16   :   -0.002519 
+1210 y_zynid_17   : y_zynid_17   :    0.012998 
+1211 y_zynid_18   : y_zynid_18   :   -0.012998 
+1212 y_zynid_19   : y_zynid_19   :   -0.003117 
+1213 y_zynid_20   : y_zynid_20   :    0.003117 
+1214 y_zynid_21   : y_zynid_21   :   -0.019373 
+1215 y_zynid_22   : y_zynid_22   :    0.019373 
+1216 y_zynid_23   : y_zynid_23   :    0.006974 
+1217 y_zynid_24   : y_zynid_24   :   -0.006974 
+1218 y_zynid_25   : y_zynid_25   :    0.002965 
+Inflation target  : infTar       :    2 
+SS Fed funds rate : FFRbar       :    3 %4 
+Trend GDP growth  : trendGrowth  :    1.8 %2.4 
+Natural unemp rate: ustar        :    4.2 %5.5 
+TR smoothing      : phir         :    0.85
+TR infl weight    : phipi        :    1.5
+%TR infl targ wt   : phipitar     :    0.5
+TR xgap2 wt       : phix         :    1
+
+MODEL OBSERVABLES
+Annual PCE inflation: 	    annualPCEinf:	    PCEinf
+Annual core inflation: 	    core:		        CorePCEinf
+Annual GDP growth: 	        annGDPgrowth:	    GDPgrowth
+Fed funds:			        fedFunds:	        FFR
+Unemployment rate: 	        urate: 		        Unemp
+
+RAW OBSERVABLES
+Annual PCE inflation rate:          PCEinf
+Annual core PCE inflation rate:     CorePCEinf 
+Civilian unemployment rate:         Unemp
+Annual real GDP growth:             GDPgrowth
+Fed funds rate:                     FFR
+
+
+MEASUREMENT EQUATIONS
+Annual PCE inflation mment eqn:         annualPCEinf{t} = PCEinflation{t} + infTar
+Annual core PCE inflation mment eqn:    core{t} = picx4{t} + infTar
+Fed funds measurement equation:         fedFunds{t} = rff{t} + FFRbar
+GDP growth measurement equation:        annGDPgrowth{t} = d4xgdp{t} + trendGrowth
+Unemployment measurement equation:      urate{t} = lur{t} + ustar
+
+
+
+
+ 
+MODEL EQUATIONS 
+Definition of PCE inflation: PCEinflation{t}  = (1/4)*(picnia{t}+ picnia{t-1}+ picniaLag{t-1}+ picniaLag2{t-1})
+Lag identity for picniaLag: picniaLag{t} = picnia{t-1}
+Lag identity for picniaLag2: picniaLag2{t} = picniaLag{t-1}
+Definition of annual GDP growth: d4xgdp{t} = 100*(xgdp_l{t} - xgdp_l_Lag3{t-1})
+Lag identity for xgdp_l_Lag: xgdp_l_Lag{t} = xgdp_l{t-1}
+Lag identity for xgdp_l_Lag2: xgdp_l_Lag2{t} = xgdp_l_Lag{t-1}
+Lag identity for xgdp_l_Lag3: xgdp_l_Lag3{t} = xgdp_l_Lag2{t-1}
+
+1 delrff     :         delrff{t} - rff{t} + rff{t-1}=0 
+2 dpadj      :         dpadj{t} - dpadj{t-1} - dpgap{t-1}=0 
+3 dpgap      :         dpgap{t} + pxp_l{t} - pxp_l{t-1} - y_dpgap_4*pbfir_l{t} - y_dpgap_6*pegfr_l{t} - y_dpgap_8*pegsr_l{t} - y_dpgap_2*phr_l{t} - y_dpgap_1*pipxnc{t} - y_dpgap_10*pxr_l{t} - y_dpgap_5*pbfir_l{t-1} - y_dpgap_7*pegfr_l{t-1} - y_dpgap_9*pegsr_l{t-1} - y_dpgap_3*phr_l{t-1} - y_dpgap_11*pxr_l{t-1}=0 
+4 ebfi_l     :         ebfi_l{t} - ebfi_l_aerr{t} - y_ebfi_l_3*AUX_ENDO_LAG_3_1{t-1} - y_ebfi_l_4*AUX_ENDO_LAG_3_2{t-1} - y_ebfi_l_7*AUX_ENDO_LAG_198_1{t-1} - y_ebfi_l_1*ebfi_l{t-1} - y_ebfi_l_8*hgpbfir{t-1} - y_ebfi_l_2*qebfi_l{t-1} - y_ebfi_l_6*xb_l{t-1} - y_ebfi_l_5*zebfi{t}=0 
+5 ebfin_l    :         ebfin_l{t} - ebfi_l{t} - pbfir_l{t} - pxp_l{t}=0 
+6 ec_l       :         ec_l{t} - ec_l{t-1} - y_ec_l_3*ech_l{t} - y_ec_l_1*eco_l{t} - y_ec_l_4*ech_l{t-1} - y_ec_l_2*eco_l{t-1} - y_ec_l_6*jkcd_l{t} - y_ec_l_8*jkcd_l{t-1} - y_ec_l_5*yhpcd_l{t} - y_ec_l_7*yhpcd_l{t-1}=0 
+7 ecd_l      :         ecd_l{t} - ecd_l_aerr{t} - zecd{t} - y_ecd_l_3*AUX_ENDO_LAG_6_1{t-1} - y_ecd_l_1*ecd_l{t-1} - y_ecd_l_2*qecd_l{t-1} - y_ecd_l_4*zgapc2{t}=0 
+8 ech_l      :         ech_l{t} - kh_l{t-1} - y_ech_l_4*AUX_ENDO_LAG_7_1{t-1} - y_ech_l_2*AUX_ENDO_LAG_83_1{t-1} - y_ech_l_5*AUX_ENDO_LAG_83_2{t-1} - y_ech_l_3*ech_l_aerr{t} - y_ech_l_1*ech_l{t-1}=0 
+9 ecnia_l    :         ecnia_l{t} - ecnia_l{t-1} - y_ecnia_l_3*ecd_l{t} - y_ecnia_l_5*ech_l{t} - y_ecnia_l_1*eco_l{t} - y_ecnia_l_4*ecd_l{t-1} - y_ecnia_l_6*ech_l{t-1} - y_ecnia_l_2*eco_l{t-1}=0 
+10 ecnian_l  :         ecnian_l{t} - ecnia_l{t} - pcnia_l{t}=0 
+11 eco_l     :         eco_l{t} - eco_l_aerr{t} - y_eco_l_3*AUX_ENDO_LAG_10_1{t-1} - y_eco_l_1*eco_l{t-1} - y_eco_l_2*qeco_l{t-1} - y_eco_l_5*yhl_l{t} - y_eco_l_6*yht_l{t} - y_eco_l_7*yhl_l{t-1} - y_eco_l_8*yht_l{t-1} - y_eco_l_4*zeco{t}=0 
+12 egfe_l    :         egfe_l{t} - egfe_l_aerr{t} - fiscal{t}/100 - y_egfe_l_3*AUX_ENDO_LAG_11_1{t-1} - y_egfe_l_4*AUX_ENDO_LAG_11_2{t-1} - y_egfe_l_5*egfet_l{t} - y_egfe_l_1*egfe_l{t-1} - y_egfe_l_2*egfet_l{t-1} - y_egfe_l_6*xgap2{t} - y_egfe_l_7*xgap2{t-1}=0 
+13 egfen_l   :         egfen_l{t} - egfe_l{t} - pegfr_l{t} - pxp_l{t}=0 
+14 egfet_l   :         egfet_l{t} - y_egfet_l_7*AUX_ENDO_LAG_65_1{t-1} - y_egfet_l_8*AUX_ENDO_LAG_65_2{t-1} - y_egfet_l_1*egfet_l{t-1} - y_egfet_l_5*hggdpt{t} - y_egfet_l_6*hggdpt{t-1} - y_egfet_l_2*pegfr_l{t-1} - y_egfet_l_3*pxp_l{t-1} - y_egfet_l_4*xgdptn_l{t-1}=0 
+15 egfl_l    :         egfl_l{t} - egfl_l_aerr{t} - fiscal{t}/100 - y_egfl_l_3*AUX_ENDO_LAG_14_1{t-1} - y_egfl_l_4*AUX_ENDO_LAG_14_2{t-1} - y_egfl_l_5*egflt_l{t} - y_egfl_l_1*egfl_l{t-1} - y_egfl_l_2*egflt_l{t-1} - y_egfl_l_6*xgap2{t} - y_egfl_l_7*xgap2{t-1}=0 
+16 egfln_l   :         egfln_l{t} - egfl_l{t} - pgfl_l{t}=0 
+17 egflt_l   :         egflt_l{t} - y_egflt_l_6*AUX_ENDO_LAG_65_1{t-1} - y_egflt_l_7*AUX_ENDO_LAG_65_2{t-1} - y_egflt_l_1*egflt_l{t-1} - y_egflt_l_4*hggdpt{t} - y_egflt_l_5*hggdpt{t-1} - y_egflt_l_2*pgfl_l{t-1} - y_egflt_l_3*xgdptn_l{t-1}=0 
+18 egse_l    :         egse_l{t} - egse_l_aerr{t} - y_egse_l_3*AUX_ENDO_LAG_17_1{t-1} - y_egse_l_4*AUX_ENDO_LAG_17_2{t-1} - y_egse_l_5*egset_l{t} - y_egse_l_1*egse_l{t-1} - y_egse_l_2*egset_l{t-1} - y_egse_l_6*xgap2{t} - y_egse_l_7*xgap2{t-1}=0 
+19 egsen_l   :         egsen_l{t} - egse_l{t} - pegsr_l{t} - pxp_l{t}=0 
+20 egset_l   :         egset_l{t} - y_egset_l_7*AUX_ENDO_LAG_65_1{t-1} - y_egset_l_8*AUX_ENDO_LAG_65_2{t-1} - y_egset_l_1*egset_l{t-1} - y_egset_l_5*hggdpt{t} - y_egset_l_6*hggdpt{t-1} - y_egset_l_2*pegsr_l{t-1} - y_egset_l_3*pxp_l{t-1} - y_egset_l_4*xgdptn_l{t-1}=0 
+21 egsl_l    :         egsl_l{t} - egsl_l_aerr{t} - y_egsl_l_3*AUX_ENDO_LAG_20_1{t-1} - y_egsl_l_4*AUX_ENDO_LAG_20_2{t-1} - y_egsl_l_5*egslt_l{t} - y_egsl_l_1*egsl_l{t-1} - y_egsl_l_2*egslt_l{t-1} - y_egsl_l_6*xgap2{t} - y_egsl_l_7*xgap2{t-1}=0 
+22 egsln_l   :         egsln_l{t} - egsl_l{t} - pgsl_l{t}=0 
+23 egslt_l   :         egslt_l{t} - y_egslt_l_6*AUX_ENDO_LAG_65_1{t-1} - y_egslt_l_7*AUX_ENDO_LAG_65_2{t-1} - y_egslt_l_1*egslt_l{t-1} - y_egslt_l_4*hggdpt{t} - y_egslt_l_5*hggdpt{t-1} - y_egslt_l_2*pgsl_l{t-1} - y_egslt_l_3*xgdptn_l{t-1}=0 
+24 eh_l      :         eh_l{t} - eh_l_aerr{t} - zeh{t} - y_eh_l_3*AUX_ENDO_LAG_23_1{t-1} - y_eh_l_4*AUX_ENDO_LAG_23_2{t-1} - y_eh_l_6*AUX_ENDO_LAG_173_1{t-1} - y_eh_l_7*d83{t} - y_eh_l_1*eh_l{t-1} - y_eh_l_2*qeh_l{t-1} - y_eh_l_5*rme{t-1}=0 
+25 ehn_l     :         ehn_l{t} - eh_l{t} - phr_l{t} - pxp_l{t}=0 
+26 em_l      :         em_l{t} - em_l{t-1} - y_em_l_2*emn_l{t} - y_em_l_5*emo_l{t} - y_em_l_1*emon_l{t} - y_em_l_9*emp_l{t} - y_em_l_7*empn_l{t} - y_em_l_4*emn_l{t-1} - y_em_l_6*emo_l{t-1} - y_em_l_3*emon_l{t-1} - y_em_l_10*emp_l{t-1} - y_em_l_8*empn_l{t-1}=0 
+27 emn_l     :         emn_l{t} - y_emn_l_2*emon_l{t} - y_emn_l_3*empn_l{t}=0 
+28 emo_l     :         emo_l{t} - emo_l_aerr{t} - y_emo_l_7*AUX_ENDO_LAG_206_1{t-1} - y_emo_l_9*AUX_EXO_LAG_393_0{t-1} - y_emo_l_3*AUX_EXO_LAG_427_0{t-1} - y_emo_l_8*ddockm{t} - y_emo_l_1*emo_l{t-1} - y_emo_l_2*pmo_l{t-1} - y_emo_l_5*xgap2{t} - y_emo_l_6*xgap2{t-1} - y_emo_l_4*xgdpn_l{t-1}=0 
+29 emon_l    :         emon_l{t} - emo_l{t} - pmo_l{t}=0 
+30 emp_l     :         emp_l{t} - emp_l_aerr{t} - xgdp_l{t} - y_emp_l_1*emptrt{t} - y_emp_l_2*pmp_l{t} - y_emp_l_3*pxb_l{t} - y_emp_l_4*pmp_l{t-1} - y_emp_l_5*pxb_l{t-1} - y_emp_l_6*xgap2{t-1}=0 
+31 empn_l    :         empn_l{t} - emp_l{t} - pmp_l{t}=0 
+32 ex_l      :         ex_l{t} - ex_l_aerr{t} - y_ex_l_9*AUX_ENDO_LAG_50_1{t-1} - y_ex_l_10*ddockx{t} - y_ex_l_1*ex_l{t-1} - y_ex_l_7*fxgap{t} - y_ex_l_5*fgdp_l{t-1} - y_ex_l_6*fpc_l{t-1} - y_ex_l_4*fpx_l{t-1} - y_ex_l_8*fxgap{t-1} - y_ex_l_3*pxp_l{t-1} - y_ex_l_2*pxr_l{t-1}=0 
+33 exn_l     :         exn_l{t} - ex_l{t} - pxp_l{t} - pxr_l{t}=0 
+34 fcbn_l    :         fcbn_l{t} - ybcbn_l_3*emn_l{t} - ybcbn_l_2*exn_l{t} - ybcbn_l_4*fynicn_l{t} - ybcbn_l_5*fyniln_l{t} - ybcbn_l_7*pxb_l{t} - ybcbn_l_6*ufcbr{t} - ybcbn_l_8*xbt_l{t}=0 
+35 fgdp_l    :         fgdp_l{t} - fgdpt_l{t} - ybgdp_l_2*fxgap{t}=0 
+36 fgdpt_l   :         fgdpt_l{t} - ybgdpt_l_5*AUX_ENDO_LAG_65_1{t-1} - ybgdpt_l_6*AUX_ENDO_LAG_65_2{t-1} - ybgdpt_l_1*fgdpt_l{t-1} - ybgdpt_l_3*hggdpt{t} - ybgdpt_l_4*hggdpt{t-1} - ybgdpt_l_2*xgdpt_l{t-1}=0 
+37 fnicn_l   :         fnicn_l{t} - ybnicn_l_4*fpc_l{t} - ybnicn_l_6*fpx_l{t} - ybnicn_l_1*fnicn_l{t-1} - ybnicn_l_5*fpc_l{t-1} - ybnicn_l_7*fpx_l{t-1} - ybnicn_l_8*rfnict{t} - ybnicn_l_2*xgdptn_l{t}=0 
+38 fniln_l   :         fniln_l{t} - ybniln_l_5*fcbn_l{t} - ybniln_l_10*fnirn_l{t} - ybniln_l_8*fpx_l{t} - ybniln_l_1*fniln_l{t-1} - ybniln_l_9*fpx_l{t-1} - ybniln_l_6*pgdp_l{t} - ybniln_l_7*pgdp_l{t-1} - ybniln_l_3*rfnict{t} - ybniln_l_4*xgdptn_l{t}=0 
+39 fnirn_l   :         fnirn_l{t} - xgdpn_l{t} - ybnirn_l_2*ufnir{t}=0 
+40 fpc_l     :         fpc_l{t} - fpc_l{t-1} - ybpc_l_2*fpic{t}=0 
+41 fpi10     :         fpi10{t} - ybpi10_2*AUX_ENDO_LAG_40_1{t-1} - ybpi10_3*AUX_ENDO_LAG_40_2{t-1} - ybpi10_4*AUX_ENDO_LAG_40_3{t-1} - ybpi10_5*fpitrg{t} - ybpi10_1*fpi10{t-1} - ybpi10_6*fxgap{t-1}=0 
+42 fpi10t_mps:         fpi10t_mps{t} - ybpi10t_2*fpi10{t} - ybpi10t_1*fpi10t_mps{t-1}=0 
+43 fpic      :         fpic{t} - ybpic_1*fpi10{t} - ybpic_2*fpic{t-1}=0 
+44 fpx_l     :         fpx_l{t} - fpc_l{t} - fpxr_l{t} + pcpi_l{t}=0 
+45 fpxr_l    :         fpxr_l{t} - fpxrr_l{t} - ybpxr_l_5*fnicn_l{t} - ybpxr_l_6*fniln_l{t} - ybpxr_l_4*fpi10t_mps{t} - ybpxr_l_3*frl10{t} - ybpxr_l_1*rg10{t} - ybpxr_l_7*xgdpn_l{t} - ybpxr_l_2*zpi10f{t}=0 
+46 fpxrr_l   :         fpxrr_l{t} - fpxrr_l_aerr{t} - ybpxrr_l_3*AUX_ENDO_LAG_45_1{t-1} - ybpxrr_l_2*AUX_EXO_LAG_399_0{t-1} - ybpxrr_l_4*fpxrrt{t} - ybpxrr_l_1*fpxrr_l{t-1}=0 
+47 frl10     :         frl10{t} - ybrl10_3*AUX_ENDO_LAG_46_1{t-1} - ybrl10_4*frs10{t} - ybrl10_5*fxgap{t} - ybrl10_1*frl10{t-1} - ybrl10_2*frs10{t-1} - ybrl10_6*fxgap{t-1}=0 
+48 frs10     :         frs10{t} - rfrs10{t} - ybrs10_5*AUX_ENDO_LAG_40_1{t-1} - ybrs10_6*AUX_ENDO_LAG_40_2{t-1} - ybrs10_1*dfmprr{t} - ybrs10_3*fpi10{t} - ybrs10_7*fpitrg{t} - ybrs10_8*fxgap{t} - ybrs10_4*fpi10{t-1} - ybrs10_2*frstar{t-1}=0 
+49 frstar    :         frstar{t} - ybrstar_5*AUX_ENDO_LAG_40_1{t-1} - ybrstar_6*AUX_ENDO_LAG_40_2{t-1} - ybrstar_3*fpi10{t} - ybrstar_2*frs10{t} - ybrstar_4*fpi10{t-1} - ybrstar_1*frstar{t-1}=0 
+50 ftcin_l   :         ftcin_l{t} - ynicpn_l{t} - ybtcin_l_2*uftcin{t}=0 
+51 fxgap     :         fxgap{t} - fxgap_aerr{t} - ybxgap_5*AUX_ENDO_LAG_40_1{t-1} - ybxgap_6*AUX_ENDO_LAG_40_2{t-1} - ybxgap_7*AUX_ENDO_LAG_40_3{t-1} - ybxgap_9*AUX_ENDO_LAG_40_4{t-1} - ybxgap_11*AUX_ENDO_LAG_40_5{t-1} - ybxgap_8*AUX_ENDO_LAG_47_1{t-1} - ybxgap_10*AUX_ENDO_LAG_47_2{t-1} - ybxgap_2*AUX_ENDO_LAG_50_1{t-1} - ybxgap_12*frstar{t} - ybxgap_4*fpi10{t-1} - ybxgap_3*frs10{t-1} - ybxgap_1*fxgap{t-1} - ybxgap_13*xgap2{t-1}=0 
+52 fynicn_l  :         fynicn_l{t} - fnicn_l{t-1} - ybynicn_l_2*rfynic{t}=0 
+53 fyniln_l  :         fyniln_l{t} - fniln_l{t-1} - ybyniln_l_2*rfynil{t}=0 
+54 gfdbtnp_l :         gfdbtnp_l{t} - ugfdbtp_l{t} - y_gfdbtnp_l_3*gfexpn_l{t} - y_gfdbtnp_l_4*gfrecn_l{t} - y_gfdbtnp_l_2*gfdbtnp_l{t-1}=0 
+55 gfdbtn_l  :         gfdbtn_l{t} - gfdbtnp_l{t} - ugfdbt_l{t}=0 
+56 ugfsrp    :         ugfsrp{t} - y_ugfsrp_1*ugfsrp{t-1}=0 
+57 uleg_l    :         uleg_l{t} - uleg_l{t-1} - y_uleg_l_3*adjlegrt{t} - y_uleg_l_1*leg_l{t-1} - y_uleg_l_2*lep_l{t-1}=0 
+58 gfexpn_l  :         gfexpn_l{t} - y_gfexpn_l_3*egfen_l{t} - y_gfexpn_l_2*egfln_l{t} - y_gfexpn_l_5*gfintn_l{t} - y_gfexpn_l_4*gtn_l{t}=0 
+59 gfintn_l  :         gfintn_l{t} - gfdbtn_l{t-1} - y_gfintn_l_2*rgfint{t}=0 
+60 gfrecn_l  :         gfrecn_l{t} - y_gfrecn_l_3*tcin_l{t} - y_gfrecn_l_2*tpn_l{t} - y_gfrecn_l_4*ugfsrp{t} - y_gfrecn_l_5*xgdpn_l{t}=0 
+61 gtn_l     :         gtn_l{t} - gtr_l{t} - pgdp_l{t}=0 
+62 gtr_l     :         gtr_l{t} - xgdpt_l{t} - y_gtr_l_2*gtrd{t} - y_gtr_l_3*gtrt{t}=0 
+63 gtrd      :         gtrd{t} - (7*fiscalav{t})/5000 - gtrd_aerr{t} - y_gtrd_3*AUX_ENDO_LAG_206_1{t-1} - y_gtrd_4*AUX_ENDO_LAG_206_2{t-1} - y_gtrd_5*AUX_ENDO_LAG_206_3{t-1} - y_gtrd_7*AUX_ENDO_LAG_206_4{t-1} + (7*y_gtrd_6*fiscalav{t-1})/5000 - y_gtrd_6*gtrd{t-1} - y_gtrd_1*xgap2{t} - y_gtrd_2*xgap2{t-1}=0 
+64 hgemp     :         hgemp{t} - y_hgemp_2*emp_l{t} - y_hgemp_3*emp_l{t-1} - y_hgemp_1*hgemp{t-1}=0 
+65 hggdp     :         hggdp{t} - y_hggdp_1*xgdp_l{t} - y_hggdp_2*xgdp_l{t-1}=0 
+66 hggdpt    :         hggdpt{t} - huxb{t} - hxbt{t}=0 
+67 hgpbfir   :         hgpbfir{t} - y_hgpbfir_1*hgpbfir{t-1} - y_hgpbfir_2*pbfir_l{t} - y_hgpbfir_4*pxb_l{t} - y_hgpbfir_3*pxp_l{t} - y_hgpbfir_5*pbfir_l{t-1} - y_hgpbfir_7*pxb_l{t-1} - y_hgpbfir_6*pxp_l{t-1}=0 
+68 hgpkir    :         hgpkir{t} - y_hgpkir_3*AUX_EXO_LAG_413_0{t-1} - y_hgpkir_1*hgpkir{t-1} - y_hgpkir_2*pkir{t}=0 
+69 hgynid    :         hgynid{t} - y_hgynid_3*pxb_l{t} - y_hgynid_6*pxb_l{t-1} - y_hgynid_2*tcin_l{t} - y_hgynid_5*tcin_l{t-1} - y_hgynid_1*ynicpn_l{t} - y_hgynid_4*ynicpn_l{t-1}=0 
+70 hks       :         hks{t} - hksr{t} - y_hks_1*kbfi_l{t} - y_hks_3*ki_l{t} - y_hks_2*kbfi_l{t-1} - y_hks_4*ki_l{t-1}=0 
+71 hlept     :         hlept{t} - y_hlept_3*AUX_EXO_LAG_410_0{t-1} - y_hlept_1*hqlfpr{t} - y_hlept_2*n16_l{t}=0 
+72 hlprdt    :         hlept{t} + hlprdt{t} + hqlww{t} - hxbt{t}=0 
+73 hmfpt     :         hmfpt{t} - hmfpt_aerr{t} - y_hmfpt_1*hmfpt{t-1}=0 
+74 hqlfpr    :         hqlfpr{t} - hqlfpr_aerr{t} - y_hqlfpr_1*hqlfpr{t-1}=0 
+75 hqlww     :         hqlww{t} - hqlww_aerr{t} - y_hqlww_1*hqlww{t-1}=0 
+76 huqpct    :         huqpct{t} - y_huqpct_1*huqpct{t-1}=0 
+77 huxb      :         huxb{t} - y_huxb_1*dglprd{t} - y_huxb_2*huxb{t-1}=0 
+78 hxbt      :         hxbt{t} - hmfpt{t} - hxbtr{t} - y_hxbt_4*AUX_EXO_LAG_409_0{t-1} - y_hxbt_5*hks{t} - y_hxbt_1*hlept{t} - y_hxbt_2*hqlww{t} - y_hxbt_3*lqualt_l{t}=0 
+79 hxbtr     :         hxbtr{t}=0 
+80 jccan_l   :         jccan_l{t} - xgdpn_l{t} - y_jccan_l_6*jrbfi{t} - y_jccan_l_2*jccan_l{t-1} - y_jccan_l_5*kbfi_l{t-1} - y_jccan_l_4*pkbfir{t-1} - y_jccan_l_7*pxp_l{t-1} - y_jccan_l_3*xgdpn_l{t-1}=0 
+81 jkcd_l    :         jkcd_l{t} - kcd_l{t-1} - y_jkcd_l_2*jrcd{t}=0 
+82 kbfi_l    :         kbfi_l{t} - y_kbfi_l_4*ebfi_l{t} - y_kbfi_l_5*jrbfi{t} - y_kbfi_l_6*kbfi_l{t-1} - y_kbfi_l_2*pbfir_l{t} - y_kbfi_l_3*pkbfir{t}=0 
+83 kcd_l     :         kcd_l{t} - y_kcd_l_2*ecd_l{t} - y_kcd_l_3*jrcd{t} - y_kcd_l_4*kcd_l{t-1}=0 
+84 kh_l      :         kh_l{t} - y_kh_l_2*eh_l{t} - y_kh_l_3*jrh{t} - y_kh_l_4*kh_l{t-1}=0 
+85 ki_l      :         ki_l{t} - ki_l_aerr{t} - y_ki_l_4*AUX_ENDO_LAG_84_1{t-1} - y_ki_l_5*AUX_ENDO_LAG_203_1{t-1} - y_ki_l_6*AUX_ENDO_LAG_203_2{t-1} - y_ki_l_1*ki_l{t-1} - y_ki_l_2*qkir_l{t} - y_ki_l_3*xfs_l{t-1}=0 
+86 ks_l      :         ks_l{t} - ks_l{t-1} - y_ks_l_1*hks{t}=0 
+87 leg_l     :         leg_l{t} + lprdt_l{t} - uleg_l{t} - y_leg_l_1*egfl_l{t} - y_leg_l_2*egsl_l{t}=0 
+88 leh_l     :         leh_l{t} - y_leh_l_3*leg_l{t} - y_leh_l_4*leo_l{t} - y_leh_l_2*lep_l{t}=0 
+89 leo_l     :         leo_l{t} - leo_l_aerr{t} - qlf_l{t} - y_leo_l_3*AUX_EXO_LAG_416_0{t-1} - y_leo_l_2*leo_l{t-1} - y_leo_l_1*qleor{t} - y_leo_l_4*qlf_l{t-1} - y_leo_l_5*xgap2{t-1}=0 
+90 lep_l     :         lep_l{t} - lhp_l{t} + lww_l{t}=0 
+91 leppot_l  :         leppot_l{t} - qlf_l{t} - y_leppot_l_4*adjlegrt{t} - y_leppot_l_2*lurnat{t} - y_leppot_l_3*qleor{t}=0 
+92 lf_l      :         lf_l{t} - n16_l{t} - y_lf_l_2*lfpr{t}=0 
+93 lfpr      :         lfpr{t} - hqlfpr{t} - lfpr_aerr{t} - y_lfpr_1*lfpr{t-1} - y_lfpr_3*lur{t-1} - y_lfpr_4*lurnat{t-1} - y_lfpr_2*qlfpr{t-1}=0 
+94 lhp_l     :         lhp_l{t} - lhp_l_aerr{t} - y_lhp_l_9*AUX_ENDO_LAG_71_1{t-1} - y_lhp_l_3*AUX_ENDO_LAG_93_1{t-1} - y_lhp_l_8*AUX_ENDO_LAG_200_1{t-1} - y_lhp_l_7*hlprdt{t-1} - y_lhp_l_1*lhp_l{t-1} - y_lhp_l_2*qlhp_l{t-1} - y_lhp_l_5*xbo_l{t} - y_lhp_l_6*xbo_l{t-1} - y_lhp_l_4*zlhp{t}=0 
+95 lprdt_l   :         leppot_l{t} + lprdt_l{t} + qlww_l{t} - xbt_l{t}=0 
+96 lur       :         lur{t} - y_lur_1*leh_l{t} - y_lur_2*lf_l{t}=0 
+97 lurnat    :         lurnat{t} - lurnat_aerr{t} - y_lurnat_1*lurnat{t-1}=0 
+98 lww_l     :         lww_l{t} - lww_l_aerr{t} - y_lww_l_6*hlept{t} - y_lww_l_2*hqlww{t} - y_lww_l_4*lhp_l{t} - y_lww_l_5*lhp_l{t-1} - y_lww_l_1*lww_l{t-1} - y_lww_l_3*qlww_l{t-1}=0 
+99 mei_l     :         mei_l{t} - mei_l{t-1}=0 
+100 mep_l    :         mep_l{t} - mep_l{t-1}=0 
+101 mfpt_l   :         mfpt_l{t} - mfpt_l_aerr{t} - mfpt_l{t-1} - y_mfpt_l_1*hmfpt{t}=0 
+102 pbfir_l  :         pbfir_l{t} - dpadj{t} - pbfir_l_aerr{t} + pxp_l{t} - pbfir_l{t-1} - pxp_l{t-1} - y_pbfir_l_1*pipxnc{t}=0 
+103 pcdr_l   :         pcdr_l{t} - y_pcdr_l_2*AUX_ENDO_LAG_102_1{t-1} - y_pcdr_l_1*pcdr_l{t-1}=0 
+104 pcer_l   :         pcer_l{t} - pcer_l_aerr{t} - pcer_l{t-1} - y_pcer_l_2*pcxfe_l{t} - y_pcer_l_1*pmp_l{t} - y_pcer_l_4*pcxfe_l{t-1} - y_pcer_l_3*pmp_l{t-1}=0 
+105 pcfr_l   :         pcfr_l{t} - pcfr_l_aerr{t} - y_pcfr_l_3*AUX_ENDO_LAG_104_1{t-1} - y_pcfr_l_4*AUX_ENDO_LAG_104_2{t-1} - y_pcfr_l_5*AUX_ENDO_LAG_104_3{t-1} - y_pcfr_l_2*AUX_EXO_LAG_411_0{t-1} - y_pcfr_l_6*pcfrt{t} - y_pcfr_l_1*pcfr_l{t-1}=0 
+106 pchr_l   :         pchr_l{t} - y_pchr_l_2*AUX_ENDO_LAG_105_1{t-1} - y_pchr_l_1*pchr_l{t-1}=0 
+107 pcnia_l  :         pcnia_l{t} - pcnia_l{t-1} - y_pcnia_l_1*picnia{t}=0 
+108 pcor_l   :         pcor_l{t} - pcor_l{t-1} - y_pcor_l_1*pcdr_l{t} - y_pcor_l_3*pchr_l{t} - y_pcor_l_2*pcdr_l{t-1} - y_pcor_l_4*pchr_l{t-1}=0 
+109 pcpi_l   :         pcpi_l{t} - pcnia_l{t} - y_pcpi_l_2*upcpi{t}=0 
+110 pcpix_l  :         pcpix_l{t} - pcxfe_l{t} - y_pcpix_l_2*upcpix{t}=0 
+111 pcxfe_l  :         pcxfe_l{t} - pcxfe_l{t-1} - y_pcxfe_l_1*picxfe{t}=0 
+112 pegfr_l  :         pegfr_l{t} - dpadj{t} - pegfr_l_aerr{t} + pxp_l{t} - pegfr_l{t-1} - pxp_l{t-1} - y_pegfr_l_1*pipxnc{t}=0 
+113 pegsr_l  :         pegsr_l{t} - dpadj{t} - pegsr_l_aerr{t} + pxp_l{t} - pegsr_l{t-1} - pxp_l{t-1} - y_pegsr_l_1*pipxnc{t}=0 
+114 pgdp_l   :         pgdp_l{t} + xgdp_l{t} - xgdpn_l{t}=0 
+115 pgfl_l   :         lprdt_l{t} + pgfl_l{t} - pl_l{t} - y_pgfl_l_1*upgfl{t}=0 
+116 pgsl_l   :         lprdt_l{t} + pgsl_l{t} - pl_l{t} - y_pgsl_l_1*upgsl{t}=0 
+117 phouse_l :         phouse_l{t} - phouse_l_aerr{t} - y_phouse_l_2*AUX_ENDO_LAG_116_1{t-1} - y_phouse_l_3*pchr_l{t-1} - y_phouse_l_4*pcnia_l{t-1} - y_phouse_l_1*phouse_l{t-1}=0 
+118 phr_l    :         phr_l{t} - dpadj{t} - phr_l_aerr{t} + pxp_l{t} - phr_l{t-1} - pxp_l{t-1} - y_phr_l_1*pipxnc{t}=0 
+119 pic4     :         pic4{t} - y_pic4_2*AUX_ENDO_LAG_106_3{t-1} - y_pic4_1*pcnia_l{t}=0 
+120 picnia   :         picnia{t} - picxfe{t} - y_picnia_1*pcer_l{t} - y_picnia_3*pcfr_l{t} - y_picnia_2*pcer_l{t-1} - y_picnia_4*pcfr_l{t-1}=0 
+121 picx4    :         picx4{t} - y_picx4_2*AUX_ENDO_LAG_110_3{t-1} - y_picx4_1*pcxfe_l{t}=0 
+122 picxfe   :         picxfe{t} - picxfe_aerr{t} - y_picxfe_5*pcnia_l{t-1} - y_picxfe_1*picxfe{t-1} - y_picxfe_3*ptr{t-1} - y_picxfe_4*qpcnia_l{t-1} - y_picxfe_2*zpicxfe{t}=0 
+123 pieci    :         pieci{t} - pieci_aerr{t} - y_pieci_2*AUX_ENDO_LAG_122_1{t-1} - y_pieci_3*AUX_ENDO_LAG_122_2{t-1} - y_pieci_4*AUX_ENDO_LAG_122_3{t-1} - y_pieci_7*hlprdt{t-1} - y_pieci_8*huqpct{t-1} - y_pieci_9*lur{t-1} - y_pieci_10*lurnat{t-1} - y_pieci_1*pieci{t-1} - y_pieci_12*pl_l{t-1} - y_pieci_6*ptr{t-1} - y_pieci_11*qpl_l{t-1} - y_pieci_5*zpieci{t}=0 
+124 pigdp    :         pigdp{t} - y_pigdp_1*pgdp_l{t} - y_pigdp_2*pgdp_l{t-1}=0 
+125 pipl     :         pipl{t} - pieci{t}=0 
+126 pipxnc   :         pipxnc{t} - picnia{t} - y_pipxnc_7*AUX_ENDO_LAG_75_1{t-1} - y_pipxnc_6*AUX_ENDO_LAG_119_1{t-1} - y_pipxnc_5*AUX_ENDO_LAG_125_1{t-1} - y_pipxnc_8*fpxr_l{t} - y_pipxnc_9*fpxr_l{t-1} - y_pipxnc_1*huqpct{t} - y_pipxnc_4*huqpct{t-1} - y_pipxnc_3*picnia{t-1} - y_pipxnc_2*pipxnc{t-1} - y_pipxnc_11*pxnc_l{t-1} - y_pipxnc_10*qpxnc_l{t-1}=0 
+127 pkbfir   :         pkbfir{t} - y_pkbfir_2*pbfir_l{t} - y_pkbfir_1*upkbfir{t}=0 
+128 pl_l     :         pl_l{t} - pl_l{t-1} - y_pl_l_1*pipl{t}=0 
+129 pmo_l    :         pmo_l{t} - pmo_l_aerr{t} - y_pmo_l_6*fpc_l{t} - y_pmo_l_7*fpx_l{t} - y_pmo_l_3*fpc_l{t-1} - y_pmo_l_4*fpx_l{t-1} - y_pmo_l_8*pxb_l{t} - y_pmo_l_1*pmo_l{t-1} - y_pmo_l_5*pxb_l{t-1} - y_pmo_l_2*qpmo_l{t}=0 
+130 pmp_l    :         pmp_l{t} - poil_l{t} - y_pmp_l_2*upmp{t}=0 
+131 poil_l   :         poil_l{t} - poilr_l{t} - pxb_l{t}=0 
+132 poilr_l  :         poilr_l{t} - poilr_l_aerr{t} - y_poilr_l_3*AUX_ENDO_LAG_131_1{t-1} - y_poilr_l_2*AUX_EXO_LAG_414_0{t-1} - y_poilr_l_4*poilrt{t} - y_poilr_l_1*poilr_l{t-1}=0 
+133 ptr      :         ptr{t} - y_ptr_3*AUX_EXO_LAG_412_0{t-1} - y_ptr_2*picxfe{t-1} - y_ptr_1*ptr{t-1}=0 
+134 pxb_l    :         pxb_l{t} - pgdp_l{t} - y_pxb_l_2*upxb{t}=0 
+135 pxnc_l   :         pxnc_l{t} - pxnc_l{t-1} - y_pxnc_l_1*pipxnc{t}=0 
+136 pxp_l    :         pxp_l{t} - pxp_l{t-1} - y_pxp_l_1*pcnia_l{t} - y_pxp_l_3*pxnc_l{t} - y_pxp_l_2*pcnia_l{t-1} - y_pxp_l_4*pxnc_l{t-1}=0 
+137 pxr_l    :         pxp_l{t} - dpadj{t} + pxr_l{t} - pxr_l_aerr{t} - pxp_l{t-1} - pxr_l{t-1} - y_pxr_l_1*pipxnc{t}=0 
+138 qebfi_l  :         qebfi_l{t} - xb_l{t} - y_qebfi_l_4*hgpbfir{t} - y_qebfi_l_3*hxbt{t} - y_qebfi_l_5*jrbfi{t} - y_qebfi_l_2*vbfi{t}=0 
+139 qec_l    :         qec_l{t} - y_qec_l_4*wpo_l{t} - y_qec_l_5*wps_l{t} - y_qec_l_1*zyh_l{t} - y_qec_l_3*zyhp_l{t} - y_qec_l_2*zyht_l{t}=0 
+140 qecd_l   :         qecd_l{t} - qec_l{t} - y_qecd_l_5*AUX_ENDO_LAG_65_1{t-1} - y_qecd_l_6*AUX_ENDO_LAG_65_2{t-1} - y_qecd_l_7*AUX_ENDO_LAG_65_3{t-1} - y_qecd_l_8*AUX_ENDO_LAG_65_4{t-1} - y_qecd_l_9*AUX_ENDO_LAG_65_5{t-1} - y_qecd_l_10*AUX_ENDO_LAG_65_6{t-1} - y_qecd_l_3*hggdpt{t} - y_qecd_l_11*hgpcdr{t} - y_qecd_l_4*hggdpt{t-1} - y_qecd_l_2*jrcd{t} - y_qecd_l_12*pcdr_l{t} - y_qecd_l_13*rccd{t}=0 
+141 qeco_l   :         pcor_l{t} - qec_l{t} + qeco_l{t}=0 
+142 qeh_l    :         phr_l{t} - pcnia_l{t} + pxp_l{t} - qec_l{t} + qeh_l{t} - y_qeh_l_5*AUX_ENDO_LAG_65_1{t-1} - y_qeh_l_6*AUX_ENDO_LAG_65_2{t-1} - y_qeh_l_7*AUX_ENDO_LAG_65_3{t-1} - y_qeh_l_8*AUX_ENDO_LAG_65_4{t-1} - y_qeh_l_9*AUX_ENDO_LAG_65_5{t-1} - y_qeh_l_10*AUX_ENDO_LAG_65_6{t-1} - y_qeh_l_11*AUX_ENDO_LAG_65_7{t-1} - y_qeh_l_12*AUX_ENDO_LAG_65_8{t-1} - y_qeh_l_13*AUX_ENDO_LAG_65_9{t-1} - y_qeh_l_14*AUX_ENDO_LAG_65_10{t-1} - y_qeh_l_15*AUX_ENDO_LAG_65_11{t-1} - y_qeh_l_16*AUX_ENDO_LAG_65_12{t-1} - y_qeh_l_17*AUX_ENDO_LAG_65_13{t-1} - y_qeh_l_18*AUX_ENDO_LAG_65_14{t-1} - y_qeh_l_3*hggdpt{t} - y_qeh_l_4*hggdpt{t-1} - y_qeh_l_2*jrh{t} - y_qeh_l_19*rcch{t}=0 
+143 qkir_l   :         qkir_l{t} - qkir_l{t-1} - y_qkir_l_1*dglprd{t}=0 
+144 qlf_l    :         qlf_l{t} - n16_l{t} - y_qlf_l_2*qlfpr{t}=0 
+145 qlfpr    :         qlfpr{t} - hqlfpr{t} - qlfpr{t-1}=0 
+146 qlhp_l   :         lprdt_l{t} + qlhp_l{t} - xbo_l{t}=0 
+147 qlww_l   :         qlww_l{t} - qlww_l{t-1} - y_qlww_l_1*hqlww{t-1}=0 
+148 qpcnia_l :         qpcnia_l{t} - qpxp_l{t} - uqpct_l{t}=0 
+149 qpl_l    :         qpl_l{t} - pxb_l{t} - pl_l{t} + qpxb_l{t}=0 
+150 qpmo_l   :         qpmo_l{t} - qpmo_l{t-1}=0 
+151 qpxb_l   :         lprdt_l{t} - pl_l{t} - pwstar_l{t} + qpxb_l{t}=0 
+152 qpxnc_l  :         qpxnc_l{t} - pxnc_l{t} - y_qpxnc_l_4*pcnia_l{t} - y_qpxnc_l_2*pxp_l{t} - y_qpxnc_l_3*qpcnia_l{t} - y_qpxnc_l_1*qpxp_l{t}=0 
+153 qpxp_l   :         qpxp_l{t} - pxp_l{t} - y_qpxp_l_2*pxb_l{t} - y_qpxp_l_1*qpxb_l{t}=0 
+154 qynidn_l :         qynidn_l{t} - y_qynidn_l_1*d79a{t} - y_qynidn_l_3*tcin_l{t} - y_qynidn_l_2*ynicpn_l{t}=0 
+155 rbbb     :         rbbb{t} - rbbbp{t} - rg10{t}=0 
+156 rbbbp    :         rbbbp{t} - rbbbp_aerr{t} - y_rbbbp_2*rbbbp{t-1} - y_rbbbp_1*zgap10{t} - y_rbbbp_3*zgap10{t-1}=0 
+157 rbfi     :         rbfi{t} - y_rbfi_3*rbbb{t} - y_rbfi_6*req{t} - y_rbfi_2*rg5{t} - y_rbfi_4*rg10{t} - y_rbfi_1*trfcim{t} - y_rbfi_5*zpib5{t}=0 
+158 rcar     :         rcar{t} - rcar_aerr{t} - y_rcar_1*d79a{t} - y_rcar_4*rg5{t} - y_rcar_3*rcar{t-1} - y_rcar_5*rg5{t-1} - y_rcar_2*t_mps47{t}=0 
+159 rccd     :         rccd{t} - rcar{t} + zpi5{t} - y_rccd_1*jrcd{t}=0 
+160 rcch     :         rcch{t} + zpi10{t} - y_rcch_1*jrh{t} - y_rcch_3*rme{t} - y_rcch_2*trfpm{t} - y_rcch_4*trspp{t}=0 
+161 rcgain   :         rcgain{t} - picx4{t} - rcgain_aerr{t} - y_rcgain_3*picx4{t-1} - y_rcgain_2*rcgain{t-1} - y_rcgain_1*xgap2{t}=0 
+162 req      :         req{t} - reqp{t} - rg30{t} + zpic30{t}=0 
+163 reqp     :         reqp{t} - reqp_aerr{t} - y_reqp_1*rbbbp{t} - y_reqp_3*rbbbp{t-1} - y_reqp_2*reqp{t-1}=0 
+164 rfynic   :         rfynic{t} - rfynic_aerr{t} - y_rfynic_3*AUX_ENDO_LAG_163_1{t-1} - y_rfynic_4*rfynil{t} - y_rfynic_1*rfynic{t-1} - y_rfynic_2*rfynil{t-1}=0 
+165 rfynil   :         rfynil{t} - rfynil_aerr{t} - y_rfynil_5*AUX_ENDO_LAG_164_1{t-1} - y_rfynil_8*reqp{t} - y_rfynil_6*rg10{t} - y_rfynil_7*rtb{t} - y_rfynil_4*reqp{t-1} - y_rfynil_1*rfynil{t-1} - y_rfynil_2*rg10{t-1} - y_rfynil_3*rtb{t-1}=0 
+166 rg10     :         rg10{t} - rg10p{t} - zrff10{t}=0 
+167 rg10p    :         rg10p{t} - rg10p_aerr{t} - y_rg10p_5*AUX_EXO_LAG_390_0{t-1} - y_rg10p_2*d8095{t} - y_rg10p_3*rg10p{t-1} - y_rg10p_1*zgap10{t} - y_rg10p_4*zgap10{t-1}=0 
+168 rg30     :         rg30{t} - rg30p{t} - zrff30{t}=0 
+169 rg30p    :         rg30p{t} - rg30p_aerr{t} - y_rg30p_5*AUX_EXO_LAG_390_0{t-1} - y_rg30p_2*d8095{t} - y_rg30p_3*rg30p{t-1} - y_rg30p_1*zgap30{t} - y_rg30p_4*zgap30{t-1}=0 
+170 rg5      :         rg5{t} - rg5p{t} - zrff5{t}=0 
+171 rg5p     :         rg5p{t} - rg5p_aerr{t} - y_rg5p_2*rg5p{t-1} - y_rg5p_1*zgap05{t} - y_rg5p_3*zgap05{t-1}=0 
+172 rgfint   :         rgfint{t} - rgfint_aerr{t} - y_rgfint_3*AUX_ENDO_LAG_54_1{t-1} - y_rgfint_4*gfdbtn_l{t-1} - y_rgfint_1*rgfint{t-1} - y_rgfint_2*rgw{t-1}=0 
+173 rgw      :         rgw{t} - y_rgw_2*rg5{t} - y_rgw_3*rg10{t} - y_rgw_4*rg30{t} - y_rgw_1*rtb{t}=0 
+174 rme      :         rme{t} - rme_aerr{t} - y_rme_4*d87{t} - y_rme_2*rg10{t} - y_rme_3*rg10{t-1} - y_rme_1*rme{t-1}=0 
+175 rrff     :         rrff{t} - rff{t} - y_rrff_3*AUX_ENDO_LAG_121_1{t-1} - y_rrff_4*AUX_ENDO_LAG_121_2{t-1} - y_rrff_1*picxfe{t} - y_rrff_2*picxfe{t-1}=0 
+176 rrtr     :         rrtr{t} - y_rrtr_2*rrff{t} - y_rrtr_1*rrtr{t-1}=0 
+177 rspnia   :         rspnia{t} - y_rspnia_2*ydn_l{t} - y_rspnia_1*yhsn_l{t}=0 
+178 rstar    :         rstar{t} - rstar{t-1}=0 
+179 rtb      :         rtb{t} - y_rtb_2*AUX_ENDO_LAG_178_1{t-1} - y_rtb_3*rff{t} - y_rtb_4*rff{t-1} - y_rtb_1*rtb{t-1}=0 
+180 rtbfi_l  :         pxb_l{t} - pxp_l{t} + rtbfi_l{t} - y_rtbfi_l_4*hgpbfir{t} - y_rtbfi_l_3*jrbfi{t} - y_rtbfi_l_9*pkbfir{t} - y_rtbfi_l_2*rbfi{t} - y_rtbfi_l_7*tapddp{t} - y_rtbfi_l_8*tdpv{t} - y_rtbfi_l_6*trfcim{t} - y_rtbfi_l_5*tritc{t}=0 
+181 rtinv    :         rtinv{t} - y_rtinv_6*AUX_EXO_LAG_413_0{t-1} - y_rtinv_2*hgpkir{t} - y_rtinv_4*pkir{t} - y_rtinv_7*pxb_l{t} - y_rtinv_3*pxp_l{t} - y_rtinv_5*pxp_l{t-1} - y_rtinv_1*rbfi{t}=0 
+182 rtr      :         rtr{t} - rrtr{t} - ptr{t}=0 
+183 tcin_l   :         tcin_l{t} - ynicpn_l{t} - y_tcin_l_2*trci{t}=0 
+184 tpn_l    :         tpn_l{t} - y_tpn_l_4*gtn_l{t} - y_tpn_l_2*trp{t} - y_tpn_l_3*ypn_l{t}=0 
+185 trci     :         trci{t} - trcit{t} - trci_aerr{t} - y_trci_3*AUX_EXO_LAG_422_0{t-1} - y_trci_2*trci{t-1} - y_trci_1*xgap2{t} - y_trci_4*xgap2{t-1}=0 
+186 trp      :         trp{t} - trpt{t} - trp_aerr{t} - y_trp_3*AUX_ENDO_LAG_185_1{t-1} - y_trp_4*AUX_ENDO_LAG_186_1{t-1} - y_trp_1*trp{t-1} - y_trp_2*trpt{t-1} - y_trp_5*xgap2{t}=0 
+187 trpt     :         trpt{t} - trpts{t}=0 
+188 trptd    :         trptd{t} - trpt{t-1} - y_trptd_4*AUX_ENDO_LAG_54_1{t-1} - y_trptd_5*AUX_ENDO_LAG_211_1{t-1} - y_trptd_3*AUX_EXO_LAG_401_0{t-1} - y_trptd_6*AUX_EXO_LAG_401_1{t-1} - y_trptd_1*gfdbtnp_l{t-1} - y_trptd_2*xgdpn_l{t-1}=0 
+189 trpts    :         trpts{t} - trpt{t-1} - y_trpts_4*AUX_EXO_LAG_402_0{t-1} - y_trpts_2*gfexpn_l{t-1} - y_trpts_1*gfrecn_l{t-1} - y_trpts_5*xgap2{t-1} - y_trpts_3*xgdpn_l{t-1}=0 
+190 tryh     :         tryh{t} - y_tryh_1*tpn_l{t} - y_tryh_2*yhln_l{t} - y_tryh_3*yhptn_l{t}=0 
+191 uqpct_l  :         uqpct_l{t} - huqpct{t} - uqpct_l{t-1}=0 
+192 uxbt_l   :         uxbt_l{t} - uxbt_l{t-1} - y_uxbt_l_1*huxb{t}=0 
+193 uynicpnr :         uynicpnr{t} - y_uynicpnr_1*uynicpnr{t-1}=0 
+194 vbfi     :         vbfi{t} - y_vbfi_3*pbfir_l{t} - y_vbfi_2*pkbfir{t} - y_vbfi_4*rtbfi_l{t} - y_vbfi_1*uvbfi{t}=0 
+195 wpo_l    :         pcnia_l{t} + wpo_l{t} - wpon_l{t}=0 
+196 wpon_l   :         wpon_l{t} - y_wpon_l_11*ecd_l{t} - y_wpon_l_7*ecnian_l{t} - y_wpon_l_12*jkcd_l{t} - y_wpon_l_9*pcdr_l{t} - y_wpon_l_10*pcnia_l{t} - y_wpon_l_4*phouse_l{t} - y_wpon_l_5*phouse_l{t-1} - y_wpon_l_3*rcgain{t} - y_wpon_l_2*wpon_l{t-1} - y_wpon_l_6*ydn_l{t} - y_wpon_l_8*yhibn_l{t}=0 
+197 wps_l    :         pcnia_l{t} + wps_l{t} - wpsn_l{t}=0 
+198 wpsn_l   :         wpsn_l{t} - y_wpsn_l_3*req{t} - y_wpsn_l_2*tcin_l{t} - y_wpsn_l_1*ynicpn_l{t} - y_wpsn_l_4*zdivgr{t}=0 
+199 xb_l     :         xb_l{t} - y_xb_l_3*pxb_l{t} - y_xb_l_2*xbn_l{t}=0 
+200 xbn_l    :         xbn_l{t} - y_xbn_l_6*pgdp_l{t} - y_xbn_l_2*pxb_l{t} - y_xbn_l_3*xbo_l{t} - y_xbn_l_5*xgdo_l{t} - y_xbn_l_4*xgdpn_l{t}=0 
+201 xbo_l    :         xbo_l{t} - xbt_l{t} - y_xbo_l_1*xgap2{t}=0 
+202 xbt_l    :         xbt_l{t} - mfpt_l{t} - xbtr_l{t} - y_xbt_l_4*ks_l{t} - y_xbt_l_1*leppot_l{t} - y_xbt_l_3*lqualt_l{t} - y_xbt_l_2*qlww_l{t}=0 
+203 xbtr_l   :         xbtr_l{t} - y_xbtr_l_1*xbtr_l{t-1}=0 
+204 xfs_l    :         xfs_l{t} - xfs_l{t-1} - y_xfs_l_5*ebfi_l{t} - y_xfs_l_1*ecnia_l{t} - y_xfs_l_7*egfe_l{t} - y_xfs_l_9*egfl_l{t} - y_xfs_l_11*egse_l{t} - y_xfs_l_13*egsl_l{t} - y_xfs_l_3*eh_l{t} - y_xfs_l_17*emo_l{t} - y_xfs_l_19*emp_l{t} - y_xfs_l_15*ex_l{t} - y_xfs_l_6*ebfi_l{t-1} - y_xfs_l_2*ecnia_l{t-1} - y_xfs_l_8*egfe_l{t-1} - y_xfs_l_10*egfl_l{t-1} - y_xfs_l_12*egse_l{t-1} - y_xfs_l_14*egsl_l{t-1} - y_xfs_l_4*eh_l{t-1} - y_xfs_l_18*emo_l{t-1} - y_xfs_l_20*emp_l{t-1} - y_xfs_l_16*ex_l{t-1}=0 
+205 xfsn_l   :         xfsn_l{t} - y_xfsn_l_5*ki_l{t} - y_xfsn_l_6*ki_l{t-1} - y_xfsn_l_3*pkir{t} - y_xfsn_l_4*pxp_l{t} - y_xfsn_l_2*xgdpn_l{t}=0 
+206 xgap     :         xgap{t} - y_xgap_1*xbo_l{t} - y_xgap_2*xbt_l{t}=0 
+207 xgap2    :         xgap2{t} - y_xgap2_1*xgdo_l{t} - y_xgap2_2*xgdpt_l{t}=0 
+208 xgdi_l   :         xgdi_l{t} - mei_l{t} - xgdo_l{t}=0 
+209 xgdin_l  :         xgdin_l{t} - xgdi_l{t} - pgdp_l{t}=0 
+210 xgdo_l   :         mep_l{t} + xgdo_l{t} - xgdp_l{t}=0 
+211 xgdp_l   :         xgdp_l{t} - xgdp_l{t-1} - y_xgdp_l_5*AUX_ENDO_LAG_84_1{t-1} - y_xgdp_l_3*ki_l{t} - y_xgdp_l_4*ki_l{t-1} - y_xgdp_l_1*xfs_l{t} - y_xgdp_l_2*xfs_l{t-1}=0 
+212 xgdpn_l  :         xgdpn_l{t} - y_xgdpn_l_3*egfln_l{t} - y_xgdpn_l_4*egsln_l{t} - y_xgdpn_l_5*emn_l{t} - y_xgdpn_l_8*ki_l{t} - y_xgdpn_l_9*ki_l{t-1} - y_xgdpn_l_6*pkir{t} - y_xgdpn_l_7*pxp_l{t} - y_xgdpn_l_2*xpn_l{t}=0 
+213 xgdpt_l  :         xgdpt_l{t} - xbt_l{t} - uxbt_l{t}=0 
+214 xgdptn_l :         xgdptn_l{t} - xgdpt_l{t} - pgdp_l{t}=0 
+215 xp_l     :         xp_l{t} - xp_l{t-1} - y_xp_l_5*ebfi_l{t} - y_xp_l_1*ecnia_l{t} - y_xp_l_7*egfe_l{t} - y_xp_l_9*egse_l{t} - y_xp_l_3*eh_l{t} - y_xp_l_11*ex_l{t} - y_xp_l_6*ebfi_l{t-1} - y_xp_l_2*ecnia_l{t-1} - y_xp_l_8*egfe_l{t-1} - y_xp_l_10*egse_l{t-1} - y_xp_l_4*eh_l{t-1} - y_xp_l_12*ex_l{t-1}=0 
+216 xpn_l    :         xpn_l{t} - xp_l{t} - pxp_l{t}=0 
+217 ydn_l    :         ydn_l{t} - y_ydn_l_4*tpn_l{t} - y_ydn_l_2*uyd{t} - y_ydn_l_3*ypn_l{t}=0 
+218 yh_l     :         yh_l{t} - y_yh_l_2*yhl_l{t} - y_yh_l_4*yhp_l{t} - y_yh_l_3*yht_l{t}=0 
+219 yhgap    :         yhgap{t} - y_yhgap_1*yhshr_l{t} - y_yhgap_2*zyhst_l{t}=0 
+220 yhibn_l  :         yhibn_l{t} - xgdpn_l{t} - y_yhibn_l_2*uyhibn{t}=0 
+221 yhl_l    :         pcnia_l{t} + yhl_l{t} - yhln_l{t} - y_yhl_l_2*tryh{t}=0 
+222 yhln_l   :         yhln_l{t} - yniln_l{t} - y_yhln_l_2*uyhln{t}=0 
+223 yhp_l    :         pcnia_l{t} + yhp_l{t} - y_yhp_l_2*tryh{t} - y_yhp_l_3*yhptn_l{t} - y_yhp_l_4*yhpntn_l{t}=0 
+224 yhpcd_l  :         yhpcd_l{t} - kcd_l{t-1}=0 
+225 yhpgap   :         yhpgap{t} - y_yhpgap_1*yhpshr_l{t} - y_yhpgap_2*zyhpst_l{t}=0 
+226 yhpntn_l :         yhpntn_l{t} - y_yhpntn_l_10*gfdbtn_l{t} - y_yhpntn_l_3*pcdr_l{t} - y_yhpntn_l_2*pcnia_l{t} - y_yhpntn_l_7*tcin_l{t} - y_yhpntn_l_5*yhibn_l{t} - y_yhpntn_l_4*yhpcd_l{t} - y_yhpntn_l_8*ynidn_l{t} - y_yhpntn_l_6*ynicpn_l{t} - y_yhpntn_l_9*zpi10{t}=0 
+227 yhpshr_l :         yh_l{t} - yhp_l{t} + yhpshr_l{t}=0 
+228 yhptn_l  :         yhptn_l{t} - y_yhptn_l_4*gfintn_l{t} - y_yhptn_l_2*uyhptn{t} - y_yhptn_l_6*yhibn_l{t} - y_yhptn_l_5*ynidn_l{t} - y_yhptn_l_3*ynirn_l{t}=0 
+229 yhshr_l  :         yhshr_l{t} - y_yhshr_l_3*xgdp_l{t} - y_yhshr_l_2*yh_l{t}=0 
+230 yhsn_l   :         yhsn_l{t} - y_yhsn_l_6*ecnian_l{t} - y_yhsn_l_5*tpn_l{t} - y_yhsn_l_8*uyhsn{t} - y_yhsn_l_9*xgdptn_l{t} - y_yhsn_l_7*yhibn_l{t} - y_yhsn_l_2*yhln_l{t} - y_yhsn_l_4*yhptn_l{t} - y_yhsn_l_3*yhtn_l{t}=0 
+231 yht_l    :         pcnia_l{t} + yht_l{t} - yhtn_l{t}=0 
+232 yhtgap   :         yhtgap{t} - y_yhtgap_1*yhtshr_l{t} - y_yhtgap_2*zyhtst_l{t}=0 
+233 yhtn_l   :         yhtn_l{t} - gtn_l{t} - y_yhtn_l_2*uyhtn{t}=0 
+234 yhtshr_l :         yh_l{t} - yht_l{t} + yhtshr_l{t}=0 
+235 ykbfin_l :         ykbfin_l{t} - rtbfi_l{t} - pxb_l{t} - y_ykbfin_l_2*kbfi_l{t} - y_ykbfin_l_3*kbfi_l{t-1}=0 
+236 ykin_l   :         ykin_l{t} - pxb_l{t} - y_ykin_l_3*ki_l{t} - y_ykin_l_4*ki_l{t-1} - y_ykin_l_2*rtinv{t}=0 
+237 ynicpn_l :         ynicpn_l{t} - y_ynicpn_l_5*uynicpnr{t} - y_ynicpn_l_6*xgdpn_l{t} - y_ynicpn_l_2*ynin_l{t} - y_ynicpn_l_3*yniln_l{t} - y_ynicpn_l_4*ynirn_l{t}=0 
+238 ynidn_l  :         ynidn_l{t} - pxb_l{t} - ynidn_l_aerr{t} - zynid{t} - y_ynidn_l_8*AUX_ENDO_LAG_133_1{t-1} - y_ynidn_l_6*AUX_ENDO_LAG_237_1{t-1} - y_ynidn_l_3*AUX_EXO_LAG_449_0{t-1} - y_ynidn_l_7*AUX_EXO_LAG_449_1{t-1} - y_ynidn_l_4*pxb_l{t-1} - y_ynidn_l_5*qynidn_l{t-1} - y_ynidn_l_1*ymsdn{t} - y_ynidn_l_2*ynidn_l{t-1}=0 
+239 yniln_l  :         yniln_l{t} - y_yniln_l_6*egfl_l{t} - y_yniln_l_8*egsl_l{t} - y_yniln_l_4*lhp_l{t} - y_yniln_l_5*pgfl_l{t} - y_yniln_l_7*pgsl_l{t} - y_yniln_l_3*pl_l{t} - y_yniln_l_2*uyl{t}=0 
+240 ynin_l   :         ynin_l{t} - y_ynin_l_4*fynicn_l{t} - y_ynin_l_5*fyniln_l{t} - y_ynin_l_6*jccan_l{t} - y_ynin_l_2*uyni{t} - y_ynin_l_3*xgdin_l{t}=0 
+241 ynirn_l  :         ynirn_l{t} - xgdpn_l{t} - y_ynirn_l_4*rbbb{t} - y_ynirn_l_5*rbbb{t-1} - y_ynirn_l_3*xgdpn_l{t-1} - y_ynirn_l_1*ynirn_l_aerr{t} - y_ynirn_l_2*ynirn_l{t-1}=0 
+242 ypn_l    :         ypn_l{t} - y_ypn_l_2*uyp{t} - y_ypn_l_3*yhln_l{t} - y_ypn_l_5*yhptn_l{t} - y_ypn_l_4*yhtn_l{t}=0 
+243 zdivgr   :         zdivgr{t} - y_zdivgr_1*hgynid{t+1} - y_zdivgr_2*zdivgr{t+1}=0 
+244 zebfi    :         zebfi{t} - y_zebfi_2*AUX_ENDO_LAG_119_1{t-1} - y_zebfi_3*AUX_ENDO_LAG_119_2{t-1} - y_zebfi_4*AUX_ENDO_LAG_119_3{t-1} - y_zebfi_16*AUX_ENDO_LAG_137_1{t-1} - y_zebfi_17*AUX_ENDO_LAG_137_2{t-1} - y_zebfi_18*AUX_ENDO_LAG_137_3{t-1} - y_zebfi_19*AUX_ENDO_LAG_137_4{t-1} - y_zebfi_12*AUX_ENDO_LAG_205_1{t-1} - y_zebfi_13*AUX_ENDO_LAG_205_2{t-1} - y_zebfi_14*AUX_ENDO_LAG_205_3{t-1} - y_zebfi_6*AUX_ENDO_LAG_271_1{t-1} - y_zebfi_7*AUX_ENDO_LAG_271_2{t-1} - y_zebfi_8*AUX_ENDO_LAG_271_3{t-1} - y_zebfi_21*hgpbfir{t-1} - y_zebfi_20*hxbt{t-1} - y_zebfi_1*picnia{t-1} - y_zebfi_10*ptr{t-1} - y_zebfi_15*qebfi_l{t-1} - y_zebfi_5*rff{t-1} - y_zebfi_9*rtr{t-1} - y_zebfi_11*xgap{t-1}=0 
+245 zecd     :         zecd{t} - y_zecd_2*AUX_ENDO_LAG_119_1{t-1} - y_zecd_3*AUX_ENDO_LAG_119_2{t-1} - y_zecd_4*AUX_ENDO_LAG_119_3{t-1} - y_zecd_30*AUX_ENDO_LAG_139_1{t-1} - y_zecd_31*AUX_ENDO_LAG_139_2{t-1} - y_zecd_32*AUX_ENDO_LAG_139_3{t-1} - y_zecd_33*AUX_ENDO_LAG_139_4{t-1} - y_zecd_10*AUX_ENDO_LAG_206_1{t-1} - y_zecd_11*AUX_ENDO_LAG_206_2{t-1} - y_zecd_12*AUX_ENDO_LAG_206_3{t-1} - y_zecd_16*AUX_ENDO_LAG_218_1{t-1} - y_zecd_17*AUX_ENDO_LAG_218_2{t-1} - y_zecd_18*AUX_ENDO_LAG_218_3{t-1} - y_zecd_24*AUX_ENDO_LAG_224_1{t-1} - y_zecd_25*AUX_ENDO_LAG_224_2{t-1} - y_zecd_26*AUX_ENDO_LAG_224_3{t-1} - y_zecd_20*AUX_ENDO_LAG_231_1{t-1} - y_zecd_21*AUX_ENDO_LAG_231_2{t-1} - y_zecd_22*AUX_ENDO_LAG_231_3{t-1} - y_zecd_6*AUX_ENDO_LAG_271_1{t-1} - y_zecd_7*AUX_ENDO_LAG_271_2{t-1} - y_zecd_8*AUX_ENDO_LAG_271_3{t-1} - y_zecd_28*AUX_EXO_LAG_404_0{t-1} - y_zecd_27*hggdpt{t-1} - y_zecd_1*picnia{t-1} - y_zecd_13*ptr{t-1} - y_zecd_29*qecd_l{t-1} - y_zecd_5*rff{t-1} - y_zecd_14*rtr{t-1} - y_zecd_9*xgap2{t-1} - y_zecd_15*yhgap{t-1} - y_zecd_23*yhpgap{t-1} - y_zecd_19*yhtgap{t-1}=0 
+246 zeco     :         zeco{t} - y_zeco_2*AUX_ENDO_LAG_119_1{t-1} - y_zeco_3*AUX_ENDO_LAG_119_2{t-1} - y_zeco_4*AUX_ENDO_LAG_119_3{t-1} - y_zeco_29*AUX_ENDO_LAG_140_1{t-1} - y_zeco_30*AUX_ENDO_LAG_140_2{t-1} - y_zeco_31*AUX_ENDO_LAG_140_3{t-1} - y_zeco_32*AUX_ENDO_LAG_140_4{t-1} - y_zeco_10*AUX_ENDO_LAG_206_1{t-1} - y_zeco_11*AUX_ENDO_LAG_206_2{t-1} - y_zeco_12*AUX_ENDO_LAG_206_3{t-1} - y_zeco_16*AUX_ENDO_LAG_218_1{t-1} - y_zeco_17*AUX_ENDO_LAG_218_2{t-1} - y_zeco_18*AUX_ENDO_LAG_218_3{t-1} - y_zeco_24*AUX_ENDO_LAG_224_1{t-1} - y_zeco_25*AUX_ENDO_LAG_224_2{t-1} - y_zeco_26*AUX_ENDO_LAG_224_3{t-1} - y_zeco_20*AUX_ENDO_LAG_231_1{t-1} - y_zeco_21*AUX_ENDO_LAG_231_2{t-1} - y_zeco_22*AUX_ENDO_LAG_231_3{t-1} - y_zeco_6*AUX_ENDO_LAG_271_1{t-1} - y_zeco_7*AUX_ENDO_LAG_271_2{t-1} - y_zeco_8*AUX_ENDO_LAG_271_3{t-1} - y_zeco_27*hggdpt{t-1} - y_zeco_1*picnia{t-1} - y_zeco_13*ptr{t-1} - y_zeco_28*qeco_l{t-1} - y_zeco_5*rff{t-1} - y_zeco_14*rtr{t-1} - y_zeco_9*xgap2{t-1} - y_zeco_15*yhgap{t-1} - y_zeco_23*yhpgap{t-1} - y_zeco_19*yhtgap{t-1}=0 
+247 zeh      :         zeh{t} - y_zeh_2*AUX_ENDO_LAG_119_1{t-1} - y_zeh_3*AUX_ENDO_LAG_119_2{t-1} - y_zeh_4*AUX_ENDO_LAG_119_3{t-1} - y_zeh_29*AUX_ENDO_LAG_141_1{t-1} - y_zeh_30*AUX_ENDO_LAG_141_2{t-1} - y_zeh_31*AUX_ENDO_LAG_141_3{t-1} - y_zeh_32*AUX_ENDO_LAG_141_4{t-1} - y_zeh_10*AUX_ENDO_LAG_206_1{t-1} - y_zeh_11*AUX_ENDO_LAG_206_2{t-1} - y_zeh_12*AUX_ENDO_LAG_206_3{t-1} - y_zeh_16*AUX_ENDO_LAG_218_1{t-1} - y_zeh_17*AUX_ENDO_LAG_218_2{t-1} - y_zeh_18*AUX_ENDO_LAG_218_3{t-1} - y_zeh_24*AUX_ENDO_LAG_224_1{t-1} - y_zeh_25*AUX_ENDO_LAG_224_2{t-1} - y_zeh_26*AUX_ENDO_LAG_224_3{t-1} - y_zeh_20*AUX_ENDO_LAG_231_1{t-1} - y_zeh_21*AUX_ENDO_LAG_231_2{t-1} - y_zeh_22*AUX_ENDO_LAG_231_3{t-1} - y_zeh_6*AUX_ENDO_LAG_271_1{t-1} - y_zeh_7*AUX_ENDO_LAG_271_2{t-1} - y_zeh_8*AUX_ENDO_LAG_271_3{t-1} - y_zeh_27*hggdpt{t-1} - y_zeh_1*picnia{t-1} - y_zeh_13*ptr{t-1} - y_zeh_28*qeh_l{t-1} - y_zeh_5*rff{t-1} - y_zeh_14*rtr{t-1} - y_zeh_9*xgap2{t-1} - y_zeh_15*yhgap{t-1} - y_zeh_23*yhpgap{t-1} - y_zeh_19*yhtgap{t-1}=0 
+248 zgap05   :         zgap05{t} - y_zgap05_1*xgap{t} - y_zgap05_2*zgap05{t+1}=0 
+249 zgap10   :         zgap10{t} - y_zgap10_1*xgap{t} - y_zgap10_2*zgap10{t+1}=0 
+250 zgap30   :         zgap30{t} - y_zgap30_1*xgap{t} - y_zgap30_2*zgap30{t+1}=0 
+251 zgapc2   :         zgapc2{t} - y_zgapc2_2*AUX_ENDO_LAG_119_1{t-1} - y_zgapc2_3*AUX_ENDO_LAG_119_2{t-1} - y_zgapc2_4*AUX_ENDO_LAG_119_3{t-1} - y_zgapc2_10*AUX_ENDO_LAG_206_1{t-1} - y_zgapc2_11*AUX_ENDO_LAG_206_2{t-1} - y_zgapc2_12*AUX_ENDO_LAG_206_3{t-1} - y_zgapc2_6*AUX_ENDO_LAG_271_1{t-1} - y_zgapc2_7*AUX_ENDO_LAG_271_2{t-1} - y_zgapc2_8*AUX_ENDO_LAG_271_3{t-1} - y_zgapc2_1*picnia{t-1} - y_zgapc2_13*ptr{t-1} - y_zgapc2_5*rff{t-1} - y_zgapc2_14*rtr{t-1} - y_zgapc2_9*xgap2{t-1}=0 
+252 zlhp     :         zlhp{t} - y_zlhp_18*AUX_ENDO_LAG_94_1{t-1} - y_zlhp_2*AUX_ENDO_LAG_119_1{t-1} - y_zlhp_3*AUX_ENDO_LAG_119_2{t-1} - y_zlhp_4*AUX_ENDO_LAG_119_3{t-1} - y_zlhp_16*AUX_ENDO_LAG_200_1{t-1} - y_zlhp_12*AUX_ENDO_LAG_205_1{t-1} - y_zlhp_13*AUX_ENDO_LAG_205_2{t-1} - y_zlhp_14*AUX_ENDO_LAG_205_3{t-1} - y_zlhp_6*AUX_ENDO_LAG_271_1{t-1} - y_zlhp_7*AUX_ENDO_LAG_271_2{t-1} - y_zlhp_8*AUX_ENDO_LAG_271_3{t-1} - y_zlhp_19*hlept{t-1} - y_zlhp_20*hqlww{t-1} - y_zlhp_17*lprdt_l{t-1} - y_zlhp_1*picnia{t-1} - y_zlhp_10*ptr{t-1} - y_zlhp_5*rff{t-1} - y_zlhp_9*rtr{t-1} - y_zlhp_15*xbo_l{t-1} - y_zlhp_11*xgap{t-1}=0 
+253 zpi10    :         zpi10{t} - y_zpi10_1*picnia{t} - y_zpi10_2*zpi10{t+1}=0 
+254 zpi10f   :         zpi10f{t} - y_zpi10f_1*picnia{t} - y_zpi10f_2*zpi10f{t+1}=0 
+255 zpi5     :         zpi5{t} - y_zpi5_2*AUX_ENDO_LAG_119_1{t-1} - y_zpi5_3*AUX_ENDO_LAG_119_2{t-1} - y_zpi5_4*AUX_ENDO_LAG_119_3{t-1} - y_zpi5_12*AUX_ENDO_LAG_205_1{t-1} - y_zpi5_13*AUX_ENDO_LAG_205_2{t-1} - y_zpi5_14*AUX_ENDO_LAG_205_3{t-1} - y_zpi5_6*AUX_ENDO_LAG_271_1{t-1} - y_zpi5_7*AUX_ENDO_LAG_271_2{t-1} - y_zpi5_8*AUX_ENDO_LAG_271_3{t-1} - y_zpi5_1*picnia{t-1} - y_zpi5_10*ptr{t-1} - y_zpi5_5*rff{t-1} - y_zpi5_9*rtr{t-1} - y_zpi5_11*xgap{t-1}=0 
+256 zpib5    :         zpib5{t} - y_zpib5_1*pxb_l{t} - y_zpib5_2*pxb_l{t-1} - y_zpib5_3*zpib5{t+1}=0 
+257 zpic30   :         zpic30{t} - y_zpic30_1*picnia{t} - y_zpic30_2*zpic30{t+1}=0 
+258 zpic58   :         zpic58{t} - AUX_ENDO_LEAD_4044{t+1}=0 
+259 zpicxfe  :         zpicxfe{t} - y_zpicxfe_27*AUX_ENDO_LAG_95_1{t-1} - y_zpicxfe_28*AUX_ENDO_LAG_96_1{t-1} - y_zpicxfe_2*AUX_ENDO_LAG_121_1{t-1} - y_zpicxfe_3*AUX_ENDO_LAG_121_2{t-1} - y_zpicxfe_4*AUX_ENDO_LAG_121_3{t-1} - y_zpicxfe_6*AUX_ENDO_LAG_122_1{t-1} - y_zpicxfe_7*AUX_ENDO_LAG_122_2{t-1} - y_zpicxfe_8*AUX_ENDO_LAG_122_3{t-1} - y_zpicxfe_14*AUX_ENDO_LAG_206_1{t-1} - y_zpicxfe_15*AUX_ENDO_LAG_206_2{t-1} - y_zpicxfe_16*AUX_ENDO_LAG_206_3{t-1} - y_zpicxfe_10*AUX_ENDO_LAG_271_1{t-1} - y_zpicxfe_11*AUX_ENDO_LAG_271_2{t-1} - y_zpicxfe_12*AUX_ENDO_LAG_271_3{t-1} - y_zpicxfe_23*hlprdt{t-1} - y_zpicxfe_24*huqpct{t-1} - y_zpicxfe_25*lur{t-1} - y_zpicxfe_26*lurnat{t-1} - y_zpicxfe_20*pcnia_l{t-1} - y_zpicxfe_1*picxfe{t-1} - y_zpicxfe_5*pieci{t-1} - y_zpicxfe_22*pl_l{t-1} - y_zpicxfe_18*ptr{t-1} - y_zpicxfe_19*qpcnia_l{t-1} - y_zpicxfe_21*qpl_l{t-1} - y_zpicxfe_9*rff{t-1} - y_zpicxfe_17*rtr{t-1} - y_zpicxfe_13*xgap2{t-1}=0 
+260 zpieci   :         zpieci{t} - y_zpieci_27*AUX_ENDO_LAG_95_1{t-1} - y_zpieci_28*AUX_ENDO_LAG_96_1{t-1} - y_zpieci_2*AUX_ENDO_LAG_121_1{t-1} - y_zpieci_3*AUX_ENDO_LAG_121_2{t-1} - y_zpieci_4*AUX_ENDO_LAG_121_3{t-1} - y_zpieci_6*AUX_ENDO_LAG_122_1{t-1} - y_zpieci_7*AUX_ENDO_LAG_122_2{t-1} - y_zpieci_8*AUX_ENDO_LAG_122_3{t-1} - y_zpieci_14*AUX_ENDO_LAG_206_1{t-1} - y_zpieci_15*AUX_ENDO_LAG_206_2{t-1} - y_zpieci_16*AUX_ENDO_LAG_206_3{t-1} - y_zpieci_10*AUX_ENDO_LAG_271_1{t-1} - y_zpieci_11*AUX_ENDO_LAG_271_2{t-1} - y_zpieci_12*AUX_ENDO_LAG_271_3{t-1} - y_zpieci_23*hlprdt{t-1} - y_zpieci_24*huqpct{t-1} - y_zpieci_25*lur{t-1} - y_zpieci_26*lurnat{t-1} - y_zpieci_20*pcnia_l{t-1} - y_zpieci_1*picxfe{t-1} - y_zpieci_5*pieci{t-1} - y_zpieci_22*pl_l{t-1} - y_zpieci_18*ptr{t-1} - y_zpieci_19*qpcnia_l{t-1} - y_zpieci_21*qpl_l{t-1} - y_zpieci_9*rff{t-1} - y_zpieci_17*rtr{t-1} - y_zpieci_13*xgap2{t-1}=0 
+261 zrff10   :         zrff10{t} - y_zrff10_1*rff{t} - y_zrff10_2*zrff10{t+1}=0 
+262 zrff30   :         zrff30{t} - y_zrff30_1*rff{t} - y_zrff30_2*zrff30{t+1}=0 
+263 zrff5    :         zrff5{t} - y_zrff5_1*rff{t} - y_zrff5_2*zrff5{t+1}=0 
+264 zyh_l    :         zyh_l{t} - xgdpt_l{t} - zyhst_l{t} - y_zyh_l_3*AUX_ENDO_LAG_119_1{t-1} - y_zyh_l_4*AUX_ENDO_LAG_119_2{t-1} - y_zyh_l_11*AUX_ENDO_LAG_206_1{t-1} - y_zyh_l_12*AUX_ENDO_LAG_206_2{t-1} - y_zyh_l_17*AUX_ENDO_LAG_218_1{t-1} - y_zyh_l_18*AUX_ENDO_LAG_218_2{t-1} - y_zyh_l_7*AUX_ENDO_LAG_271_1{t-1} - y_zyh_l_8*AUX_ENDO_LAG_271_2{t-1} - y_zyh_l_1*picnia{t} - y_zyh_l_13*ptr{t} - y_zyh_l_2*picnia{t-1} - y_zyh_l_5*rff{t} - y_zyh_l_14*rtr{t} - y_zyh_l_6*rff{t-1} - y_zyh_l_9*xgap2{t} - y_zyh_l_10*xgap2{t-1} - y_zyh_l_15*yhgap{t} - y_zyh_l_16*yhgap{t-1}=0 
+265 zyhp_l   :         zyhp_l{t} - xgdpt_l{t} - zyhst_l{t} - zyhpst_l{t} - y_zyhp_l_3*AUX_ENDO_LAG_119_1{t-1} - y_zyhp_l_4*AUX_ENDO_LAG_119_2{t-1} - y_zyhp_l_11*AUX_ENDO_LAG_206_1{t-1} - y_zyhp_l_12*AUX_ENDO_LAG_206_2{t-1} - y_zyhp_l_17*AUX_ENDO_LAG_218_1{t-1} - y_zyhp_l_18*AUX_ENDO_LAG_218_2{t-1} - y_zyhp_l_21*AUX_ENDO_LAG_224_1{t-1} - y_zyhp_l_22*AUX_ENDO_LAG_224_2{t-1} - y_zyhp_l_7*AUX_ENDO_LAG_271_1{t-1} - y_zyhp_l_8*AUX_ENDO_LAG_271_2{t-1} - y_zyhp_l_1*picnia{t} - y_zyhp_l_13*ptr{t} - y_zyhp_l_2*picnia{t-1} - y_zyhp_l_5*rff{t} - y_zyhp_l_14*rtr{t} - y_zyhp_l_6*rff{t-1} - y_zyhp_l_9*xgap2{t} - y_zyhp_l_10*xgap2{t-1} - y_zyhp_l_15*yhgap{t} - y_zyhp_l_19*yhpgap{t} - y_zyhp_l_16*yhgap{t-1} - y_zyhp_l_20*yhpgap{t-1}=0 
+266 zyhpst_l :         zyhpst_l{t} - zyhpst_l{t-1} - y_zyhpst_l_1*yhpgap{t-1}=0 
+267 zyhst_l  :         zyhst_l{t} - zyhst_l{t-1} - y_zyhst_l_1*yhgap{t-1}=0 
+268 zyht_l   :         zyht_l{t} - xgdpt_l{t} - zyhst_l{t} - zyhtst_l{t} - y_zyht_l_3*AUX_ENDO_LAG_119_1{t-1} - y_zyht_l_4*AUX_ENDO_LAG_119_2{t-1} - y_zyht_l_11*AUX_ENDO_LAG_206_1{t-1} - y_zyht_l_12*AUX_ENDO_LAG_206_2{t-1} - y_zyht_l_17*AUX_ENDO_LAG_218_1{t-1} - y_zyht_l_18*AUX_ENDO_LAG_218_2{t-1} - y_zyht_l_21*AUX_ENDO_LAG_231_1{t-1} - y_zyht_l_22*AUX_ENDO_LAG_231_2{t-1} - y_zyht_l_7*AUX_ENDO_LAG_271_1{t-1} - y_zyht_l_8*AUX_ENDO_LAG_271_2{t-1} - y_zyht_l_1*picnia{t} - y_zyht_l_13*ptr{t} - y_zyht_l_2*picnia{t-1} - y_zyht_l_5*rff{t} - y_zyht_l_14*rtr{t} - y_zyht_l_6*rff{t-1} - y_zyht_l_9*xgap2{t} - y_zyht_l_10*xgap2{t-1} - y_zyht_l_15*yhgap{t} - y_zyht_l_19*yhtgap{t} - y_zyht_l_16*yhgap{t-1} - y_zyht_l_20*yhtgap{t-1}=0 
+269 zyhtst_l :         zyhtst_l{t} - zyhtst_l{t-1} - y_zyhtst_l_1*yhtgap{t-1}=0 
+270 zynid    :         zynid{t} - y_zynid_2*AUX_ENDO_LAG_119_1{t-1} - y_zynid_3*AUX_ENDO_LAG_119_2{t-1} - y_zynid_4*AUX_ENDO_LAG_119_3{t-1} - y_zynid_18*AUX_ENDO_LAG_133_1{t-1} - y_zynid_20*AUX_ENDO_LAG_133_2{t-1} - y_zynid_22*AUX_ENDO_LAG_133_3{t-1} - y_zynid_24*AUX_ENDO_LAG_133_4{t-1} - y_zynid_17*AUX_ENDO_LAG_153_1{t-1} - y_zynid_19*AUX_ENDO_LAG_153_2{t-1} - y_zynid_21*AUX_ENDO_LAG_153_3{t-1} - y_zynid_23*AUX_ENDO_LAG_153_4{t-1} - y_zynid_12*AUX_ENDO_LAG_205_1{t-1} - y_zynid_13*AUX_ENDO_LAG_205_2{t-1} - y_zynid_14*AUX_ENDO_LAG_205_3{t-1} - y_zynid_6*AUX_ENDO_LAG_271_1{t-1} - y_zynid_7*AUX_ENDO_LAG_271_2{t-1} - y_zynid_8*AUX_ENDO_LAG_271_3{t-1} - y_zynid_25*hggdpt{t-1} - y_zynid_1*picnia{t-1} - y_zynid_10*ptr{t-1} - y_zynid_16*pxb_l{t-1} - y_zynid_15*qynidn_l{t-1} - y_zynid_5*rff{t-1} - y_zynid_9*rtr{t-1} - y_zynid_11*xgap{t-1}=0 
+271 ugap     :         lurnat{t} - lur{t} + ugap{t}=0 
+272 rff      :         rff{t} = rule{t} + e0{t}
+rInstr       :         rInstr{t} = rff{t}
+%273 rule     :         rule{t} =  phir*rfflag{t} + (1-phir)*(rstar{t} + phipi*picx4{t} + phipitar*pitarg{t} + phix*xgap2{t})
+273 rule     :         rule{t} =  phir*rfflag{t} + (1-phir)*(phipi*picx4{t} + phix*xgap2{t})
+%273 rule     :         rule{t} =  (phir/phir)*(phipi*picx4{t} + phix*xgap2{t})
+rfflag       :         rfflag{t} = rff{t-1}
+274 fiscal   :         fiscal{t} - fiscal_aerr{t} - (97*fiscal{t-1})/100=0 
+275 fiscalav :         fiscalav{t} - fiscal{t} - (9*fiscalav{t-1})/10=0 
+% 276-336 were processes for mon pol news shocks
+337          :         AUX_ENDO_LEAD_4864{t} - pic4{t+1}=0 
+338          :         AUX_ENDO_LEAD_4868{t} - AUX_ENDO_LEAD_4864{t+1}=0 
+339          :         AUX_ENDO_LEAD_4872{t} - AUX_ENDO_LEAD_4868{t+1}=0 
+340          :         AUX_ENDO_LEAD_4876{t} - AUX_ENDO_LEAD_4872{t+1}=0 
+341          :         AUX_ENDO_LEAD_4880{t} - AUX_ENDO_LEAD_4876{t+1}=0 
+342          :         AUX_ENDO_LEAD_4884{t} - AUX_ENDO_LEAD_4880{t+1}=0 
+343          :         AUX_ENDO_LEAD_4044{t} - AUX_ENDO_LEAD_4884{t+1}=0 
+344          :         AUX_ENDO_LAG_3_1{t} - ebfi_l{t-1}=0 
+345          :         AUX_ENDO_LAG_3_2{t} - AUX_ENDO_LAG_3_1{t-1}=0 
+346          :         AUX_ENDO_LAG_198_1{t} - xb_l{t-1}=0 
+347          :         AUX_ENDO_LAG_6_1{t} - ecd_l{t-1}=0 
+348          :         AUX_ENDO_LAG_83_1{t} - kh_l{t-1}=0 
+349          :         AUX_ENDO_LAG_7_1{t} - ech_l{t-1}=0 
+350          :         AUX_ENDO_LAG_83_2{t} - AUX_ENDO_LAG_83_1{t-1}=0 
+351          :         AUX_ENDO_LAG_10_1{t} - eco_l{t-1}=0 
+352          :         AUX_ENDO_LAG_11_1{t} - egfe_l{t-1}=0 
+353          :         AUX_ENDO_LAG_11_2{t} - AUX_ENDO_LAG_11_1{t-1}=0 
+354          :         AUX_ENDO_LAG_65_1{t} - hggdpt{t-1}=0 
+355          :         AUX_ENDO_LAG_65_2{t} - AUX_ENDO_LAG_65_1{t-1}=0 
+356          :         AUX_ENDO_LAG_14_1{t} - egfl_l{t-1}=0 
+357          :         AUX_ENDO_LAG_14_2{t} - AUX_ENDO_LAG_14_1{t-1}=0 
+358          :         AUX_ENDO_LAG_17_1{t} - egse_l{t-1}=0 
+359          :         AUX_ENDO_LAG_17_2{t} - AUX_ENDO_LAG_17_1{t-1}=0 
+360          :         AUX_ENDO_LAG_20_1{t} - egsl_l{t-1}=0 
+361          :         AUX_ENDO_LAG_20_2{t} - AUX_ENDO_LAG_20_1{t-1}=0 
+362          :         AUX_ENDO_LAG_23_1{t} - eh_l{t-1}=0 
+363          :         AUX_ENDO_LAG_23_2{t} - AUX_ENDO_LAG_23_1{t-1}=0 
+364          :         AUX_ENDO_LAG_173_1{t} - rme{t-1}=0 
+365          :         AUX_ENDO_LAG_206_1{t} - xgap2{t-1}=0 
+366          :         AUX_ENDO_LAG_50_1{t} - fxgap{t-1}=0 
+367          :         AUX_ENDO_LAG_40_1{t} - fpi10{t-1}=0 
+368          :         AUX_ENDO_LAG_40_2{t} - AUX_ENDO_LAG_40_1{t-1}=0 
+369          :         AUX_ENDO_LAG_40_3{t} - AUX_ENDO_LAG_40_2{t-1}=0 
+370          :         AUX_ENDO_LAG_45_1{t} - fpxrr_l{t-1}=0 
+371          :         AUX_ENDO_LAG_46_1{t} - frl10{t-1}=0 
+372          :         AUX_ENDO_LAG_47_1{t} - frs10{t-1}=0 
+373          :         AUX_ENDO_LAG_40_4{t} - AUX_ENDO_LAG_40_3{t-1}=0 
+374          :         AUX_ENDO_LAG_47_2{t} - AUX_ENDO_LAG_47_1{t-1}=0 
+375          :         AUX_ENDO_LAG_40_5{t} - AUX_ENDO_LAG_40_4{t-1}=0 
+376          :         AUX_ENDO_LAG_206_2{t} - AUX_ENDO_LAG_206_1{t-1}=0 
+377          :         AUX_ENDO_LAG_206_3{t} - AUX_ENDO_LAG_206_2{t-1}=0 
+378          :         AUX_ENDO_LAG_206_4{t} - AUX_ENDO_LAG_206_3{t-1}=0 
+379          :         AUX_ENDO_LAG_84_1{t} - ki_l{t-1}=0 
+380          :         AUX_ENDO_LAG_203_1{t} - xfs_l{t-1}=0 
+381          :         AUX_ENDO_LAG_203_2{t} - AUX_ENDO_LAG_203_1{t-1}=0 
+382          :         AUX_ENDO_LAG_93_1{t} - lhp_l{t-1}=0 
+383          :         AUX_ENDO_LAG_200_1{t} - xbo_l{t-1}=0 
+384          :         AUX_ENDO_LAG_71_1{t} - hlprdt{t-1}=0 
+385          :         AUX_ENDO_LAG_102_1{t} - pcdr_l{t-1}=0 
+386          :         AUX_ENDO_LAG_104_1{t} - pcfr_l{t-1}=0 
+387          :         AUX_ENDO_LAG_104_2{t} - AUX_ENDO_LAG_104_1{t-1}=0 
+388          :         AUX_ENDO_LAG_104_3{t} - AUX_ENDO_LAG_104_2{t-1}=0 
+389          :         AUX_ENDO_LAG_105_1{t} - pchr_l{t-1}=0 
+390          :         AUX_ENDO_LAG_116_1{t} - phouse_l{t-1}=0 
+391          :         AUX_ENDO_LAG_106_1{t} - pcnia_l{t-1}=0 
+392          :         AUX_ENDO_LAG_106_2{t} - AUX_ENDO_LAG_106_1{t-1}=0 
+393          :         AUX_ENDO_LAG_106_3{t} - AUX_ENDO_LAG_106_2{t-1}=0 
+394          :         AUX_ENDO_LAG_110_1{t} - pcxfe_l{t-1}=0 
+395          :         AUX_ENDO_LAG_110_2{t} - AUX_ENDO_LAG_110_1{t-1}=0 
+396          :         AUX_ENDO_LAG_110_3{t} - AUX_ENDO_LAG_110_2{t-1}=0 
+397          :         AUX_ENDO_LAG_122_1{t} - pieci{t-1}=0 
+398          :         AUX_ENDO_LAG_122_2{t} - AUX_ENDO_LAG_122_1{t-1}=0 
+399          :         AUX_ENDO_LAG_122_3{t} - AUX_ENDO_LAG_122_2{t-1}=0 
+400          :         AUX_ENDO_LAG_125_1{t} - pipxnc{t-1}=0 
+401          :         AUX_ENDO_LAG_119_1{t} - picnia{t-1}=0 
+402          :         AUX_ENDO_LAG_75_1{t} - huqpct{t-1}=0 
+403          :         AUX_ENDO_LAG_131_1{t} - poilr_l{t-1}=0 
+404          :         AUX_ENDO_LAG_65_3{t} - AUX_ENDO_LAG_65_2{t-1}=0 
+405          :         AUX_ENDO_LAG_65_4{t} - AUX_ENDO_LAG_65_3{t-1}=0 
+406          :         AUX_ENDO_LAG_65_5{t} - AUX_ENDO_LAG_65_4{t-1}=0 
+407          :         AUX_ENDO_LAG_65_6{t} - AUX_ENDO_LAG_65_5{t-1}=0 
+408          :         AUX_ENDO_LAG_65_7{t} - AUX_ENDO_LAG_65_6{t-1}=0 
+409          :         AUX_ENDO_LAG_65_8{t} - AUX_ENDO_LAG_65_7{t-1}=0 
+410          :         AUX_ENDO_LAG_65_9{t} - AUX_ENDO_LAG_65_8{t-1}=0 
+411          :         AUX_ENDO_LAG_65_10{t} - AUX_ENDO_LAG_65_9{t-1}=0 
+412          :         AUX_ENDO_LAG_65_11{t} - AUX_ENDO_LAG_65_10{t-1}=0 
+413          :         AUX_ENDO_LAG_65_12{t} - AUX_ENDO_LAG_65_11{t-1}=0 
+414          :         AUX_ENDO_LAG_65_13{t} - AUX_ENDO_LAG_65_12{t-1}=0 
+415          :         AUX_ENDO_LAG_65_14{t} - AUX_ENDO_LAG_65_13{t-1}=0 
+416          :         AUX_ENDO_LAG_163_1{t} - rfynic{t-1}=0 
+417          :         AUX_ENDO_LAG_164_1{t} - rfynil{t-1}=0 
+418          :         AUX_ENDO_LAG_54_1{t} - gfdbtn_l{t-1}=0 
+419          :         AUX_ENDO_LAG_121_1{t} - picxfe{t-1}=0 
+420          :         AUX_ENDO_LAG_121_2{t} - AUX_ENDO_LAG_121_1{t-1}=0 
+421          :         AUX_ENDO_LAG_178_1{t} - rtb{t-1}=0 
+422          :         AUX_ENDO_LAG_185_1{t} - trp{t-1}=0 
+423          :         AUX_ENDO_LAG_186_1{t} - trpt{t-1}=0 
+424          :         AUX_ENDO_LAG_211_1{t} - xgdpn_l{t-1}=0 
+425          :         AUX_ENDO_LAG_237_1{t} - ynidn_l{t-1}=0 
+426          :         AUX_ENDO_LAG_133_1{t} - pxb_l{t-1}=0 
+427          :         AUX_ENDO_LAG_119_2{t} - AUX_ENDO_LAG_119_1{t-1}=0 
+428          :         AUX_ENDO_LAG_119_3{t} - AUX_ENDO_LAG_119_2{t-1}=0 
+429          :         AUX_ENDO_LAG_271_1{t} - rff{t-1}=0 
+430          :         AUX_ENDO_LAG_271_2{t} - AUX_ENDO_LAG_271_1{t-1}=0 
+431          :         AUX_ENDO_LAG_271_3{t} - AUX_ENDO_LAG_271_2{t-1}=0 
+432          :         AUX_ENDO_LAG_205_1{t} - xgap{t-1}=0 
+433          :         AUX_ENDO_LAG_205_2{t} - AUX_ENDO_LAG_205_1{t-1}=0 
+434          :         AUX_ENDO_LAG_205_3{t} - AUX_ENDO_LAG_205_2{t-1}=0 
+435          :         AUX_ENDO_LAG_137_1{t} - qebfi_l{t-1}=0 
+436          :         AUX_ENDO_LAG_137_2{t} - AUX_ENDO_LAG_137_1{t-1}=0 
+437          :         AUX_ENDO_LAG_137_3{t} - AUX_ENDO_LAG_137_2{t-1}=0 
+438          :         AUX_ENDO_LAG_137_4{t} - AUX_ENDO_LAG_137_3{t-1}=0 
+439          :         AUX_ENDO_LAG_218_1{t} - yhgap{t-1}=0 
+440          :         AUX_ENDO_LAG_218_2{t} - AUX_ENDO_LAG_218_1{t-1}=0 
+441          :         AUX_ENDO_LAG_218_3{t} - AUX_ENDO_LAG_218_2{t-1}=0 
+442          :         AUX_ENDO_LAG_231_1{t} - yhtgap{t-1}=0 
+443          :         AUX_ENDO_LAG_231_2{t} - AUX_ENDO_LAG_231_1{t-1}=0 
+444          :         AUX_ENDO_LAG_231_3{t} - AUX_ENDO_LAG_231_2{t-1}=0 
+445          :         AUX_ENDO_LAG_224_1{t} - yhpgap{t-1}=0 
+446          :         AUX_ENDO_LAG_224_2{t} - AUX_ENDO_LAG_224_1{t-1}=0 
+447          :         AUX_ENDO_LAG_224_3{t} - AUX_ENDO_LAG_224_2{t-1}=0 
+448          :         AUX_ENDO_LAG_139_1{t} - qecd_l{t-1}=0 
+449          :         AUX_ENDO_LAG_139_2{t} - AUX_ENDO_LAG_139_1{t-1}=0 
+450          :         AUX_ENDO_LAG_139_3{t} - AUX_ENDO_LAG_139_2{t-1}=0 
+451          :         AUX_ENDO_LAG_139_4{t} - AUX_ENDO_LAG_139_3{t-1}=0 
+452          :         AUX_ENDO_LAG_140_1{t} - qeco_l{t-1}=0 
+453          :         AUX_ENDO_LAG_140_2{t} - AUX_ENDO_LAG_140_1{t-1}=0 
+454          :         AUX_ENDO_LAG_140_3{t} - AUX_ENDO_LAG_140_2{t-1}=0 
+455          :         AUX_ENDO_LAG_140_4{t} - AUX_ENDO_LAG_140_3{t-1}=0 
+456          :         AUX_ENDO_LAG_141_1{t} - qeh_l{t-1}=0 
+457          :         AUX_ENDO_LAG_141_2{t} - AUX_ENDO_LAG_141_1{t-1}=0 
+458          :         AUX_ENDO_LAG_141_3{t} - AUX_ENDO_LAG_141_2{t-1}=0 
+459          :         AUX_ENDO_LAG_141_4{t} - AUX_ENDO_LAG_141_3{t-1}=0 
+460          :         AUX_ENDO_LAG_94_1{t} - lprdt_l{t-1}=0 
+461          :         AUX_ENDO_LAG_121_3{t} - AUX_ENDO_LAG_121_2{t-1}=0 
+462          :         AUX_ENDO_LAG_95_1{t} - lur{t-1}=0 
+463          :         AUX_ENDO_LAG_96_1{t} - lurnat{t-1}=0 
+464          :         AUX_ENDO_LAG_153_1{t} - qynidn_l{t-1}=0 
+465          :         AUX_ENDO_LAG_153_2{t} - AUX_ENDO_LAG_153_1{t-1}=0 
+466          :         AUX_ENDO_LAG_133_2{t} - AUX_ENDO_LAG_133_1{t-1}=0 
+467          :         AUX_ENDO_LAG_153_3{t} - AUX_ENDO_LAG_153_2{t-1}=0 
+468          :         AUX_ENDO_LAG_133_3{t} - AUX_ENDO_LAG_133_2{t-1}=0 
+469          :         AUX_ENDO_LAG_153_4{t} - AUX_ENDO_LAG_153_3{t-1}=0 
+470          :         AUX_ENDO_LAG_133_4{t} - AUX_ENDO_LAG_133_3{t-1}=0 
+471          :         AUX_EXO_LAG_393_0{t} - ddockm{t}=0 
+472          :         AUX_EXO_LAG_427_0{t} - uemot{t}=0 
+473          :         AUX_EXO_LAG_399_0{t} - fpxrrt{t}=0 
+474          :         AUX_EXO_LAG_413_0{t} - pkir{t}=0 
+475          :         AUX_EXO_LAG_410_0{t} - n16_l{t}=0 
+476          :         AUX_EXO_LAG_409_0{t} - lqualt_l{t}=0 
+477          :         AUX_EXO_LAG_416_0{t} - qleor{t}=0 
+478          :         AUX_EXO_LAG_411_0{t} - pcfrt{t}=0 
+479          :         AUX_EXO_LAG_414_0{t} - poilrt{t}=0 
+480          :         AUX_EXO_LAG_412_0{t} - pitarg{t}=0 
+481          :         AUX_EXO_LAG_390_0{t} - d8095{t}=0 
+482          :         AUX_EXO_LAG_422_0{t} - trcit{t}=0 
+483          :         AUX_EXO_LAG_401_0{t} - gfdrt{t}=0 
+484          :         AUX_EXO_LAG_401_1{t} - AUX_EXO_LAG_401_0{t-1}=0 
+485          :         AUX_EXO_LAG_402_0{t} - gfsrt{t}=0 
+486          :         AUX_EXO_LAG_449_0{t} - ymsdn{t}=0 
+487          :         AUX_EXO_LAG_449_1{t} - AUX_EXO_LAG_449_0{t-1}=0 
+488          :         AUX_EXO_LAG_404_0{t} - hgpcdr{t}=0 
