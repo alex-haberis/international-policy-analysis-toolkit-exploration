@@ -1,0 +1,67 @@
+METADATA
+Name:		COMPASSv38addOns
+Description:	A version of COMPASS with additional reporting variables for OPPs
+Author:		Jack Page
+
+MODEL VARIABLES
+Add: 	Lag of GDP growth 1: 			dlngdpLag1
+Add: 	Lag of GDP growth 2: 			dlngdpLag2
+Add: 	Annual GDP growth definition: 		d4lngdp
+Add: 	Change in Bank Rate: 			dr
+Add: 	Dummy for instrument: 			rDummy
+Add:    Annualised Bank Rate:			rAnn
+Add: 	Annualised change in policy rate: 	DrAnn
+Add: 	Annual change in real rate: 		DrrAnn
+Add: 	First lag of real rate: 		rrlag1
+Add: 	Second lag of real rate: 		rrlag2
+Add: 	First lag of piv: 			pivlag1
+Add: 	Second lag of piv: 			pivlag2
+Add: 	Annual piv inflation: 			pivannual
+Add: 	Change in change in Bank Rate: 		ddr
+
+SHOCKS
+Add: 	Annual GDP growth approximation error: 	d4lngdpWedge
+
+MODEL EQUATIONS
+Add: 	Lag of GDP growth 1: 			dlngdpLag1{t} = dlngdp{t-1}
+Add: 	Lag of GDP growth 2: 			dlngdpLag2{t} = dlngdpLag1{t-1}
+Add: 	Annual GDP growth definition: 		d4lngdp{t} = dlngdp{t} + dlngdpLag1{t} + dlngdpLag2{t} + dlngdpLag2{t-1} + sigmad4lngdpWedge*d4lngdpWedge{t}
+Add: 	Change in Bank Rate: 			dr{t} = rDummy{t} - rDummy{t-1}
+Add: 	Dummy for instrument: 			rDummy{t} = r{t}
+Add: 	Annualised change in policy rate: 	DrAnn{t} = 4 * (rDummy{t} - rDummy{t-1})
+Add: 	Annualised Bank Rate: 			rAnn{t} = 4 * r{t}
+Add: 	First lag of piv: 			pivlag1{t} = piv{t-1}
+Add: 	Second lag of piv: 			pivlag2{t} = pivlag1{t-1}
+Add: 	Annual piv inflation: 			pivannual{t} = piv{t} + piv{t-1} + pivlag1{t-1} + pivlag2{t-1}
+Add: 	Annual change in real rate: 		DrrAnn{t} = rr{t} + rrlag1{t} + rrlag2{t} + rrlag2{t-1}
+Add: 	First lag of rr: 			rrlag1{t} = rr{t-1}
+Add: 	Second lag of rr: 			rrlag2{t} = rrlag1{t-1}
+Add: 	Change in change in Bank Rate: 		ddr{t} = dr{t} - dr{t-1}
+
+MODEL OBSERVABLES
+Add: 	Annual CPI in true units: 		picAnnObs: 	picannualPlus2
+Add: 	Observable output gap: 			ygapobs: 	adhocygap
+Add: 	Annual GDPKP growth: 			d4lngdpObs: 	ytypctGDP
+
+RAW OBSERVABLES
+Add: 	Picannual with trend: 			picannualPlus2
+Add: 	FT output gap: 				adhocygap
+Add: 	Annual GDP growth: 			ytypctGDP
+
+MEASUREMENT ERRORS
+Add:	Annual CPI log approx error:		mepicannual
+Add:	Output gap measurement error:		meygap
+
+MEASUREMENT EQUATIONS
+Add:	Annual inflation measurement equation:	picAnnObs{t} = picannual{t} + 2 + mepicannual{t}
+Add:	Observed OG measurement equation:	ygapobs{t} = ygap{t} + meygap{t}
+Add:	Annual GDP growth rate:			d4lngdpObs{t} = d4lngdp{t} + 400 * (log(gammaz_ss) + log(gammah_ss))
+
+PARAMETERS
+Add: Std dev of annual GDP growth shock:	sigmad4lngdpWedge: 	1
+
+
+
+
+
+

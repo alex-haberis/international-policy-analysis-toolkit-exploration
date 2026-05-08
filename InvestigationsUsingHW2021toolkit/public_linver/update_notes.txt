@@ -1,0 +1,7 @@
+June 2024: Revisions to stochloop.m in the matlab folder and
+stochloop_octave.m in the octave folder which correct an error that
+resulted in the nonlinear part of the pair of asymmetric monetary
+policy rules (AAIT, ADUR) being omitted in some circumstances.
+
+
+August 2022: Initial public release of the LINVER package.

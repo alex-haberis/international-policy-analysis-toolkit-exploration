@@ -1,0 +1,18 @@
+Starting Dynare (version 4.5.6).
+Starting preprocessing of the model file ...
+Substitution of endo leads >= 2: added 7 auxiliary variables and equations.
+Substitution of endo lags >= 2: added 127 auxiliary variables and equations.
+Substitution of exo lags: added 18 auxiliary variables and equations.
+Found 439 equation(s).
+Evaluating expressions...done
+Computing static model derivatives:
+ - order 1
+Computing dynamic model derivatives:
+ - order 1
+Processing outputs ...
+done
+Preprocessing completed.
+
+All endogenous are constant or non stationary, not displaying correlations and auto-correlations
+
+Total computing time : 0h00m11s

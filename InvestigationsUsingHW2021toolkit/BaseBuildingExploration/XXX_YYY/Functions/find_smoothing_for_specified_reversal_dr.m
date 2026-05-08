@@ -1,0 +1,39 @@
+function optimalSmoothing_dr = find_smoothing_for_specified_reversal_dr_kate(...
+    currentBaseRunData, Model, ODinfo, baselineMaxCut, ...
+    baselineRestrictionQuarters)
+
+% Function to specify inputs to smoothing minimisation.
+SmoothingMnems = {'dr'};
+SmoothingInitWeights = [0.001];
+NoRvslMnem         = {'rgawqe'};
+
+% Specify whether a 'reversal' is a move up or down in Bank Rate:
+% 'true' if reversals are downward moves, 'false' if they are upward moves
+RvslsAreNegative = true;
+
+% Specify the maximum reversal size for a chosen number of quarters
+% (13 quarters = forecast horizon)
+RvslLimits = [ones(1,baselineRestrictionQuarters)*(baselineMaxCut)]; 
+
+% How many reversals (moves up or down in Bank Rate, depending on what a
+% reversal is classed as above) are we prepared to tolerate within the
+% reversal horizon?
+nRvslsLimit = 10; 
+
+nSignificantDigits = 2;       
+
+[objWeights] = minimise_smoothing_weight_to_allow_specified_reversal_kate(Model, ...
+                                      currentBaseRunData, ...
+                                      ODinfo, ...
+                                      SmoothingMnems, ...
+                                      SmoothingInitWeights, ...
+                                      NoRvslMnem, ...
+                                      RvslLimits, ...
+                                      RvslsAreNegative, ...
+                                      nRvslsLimit, ...
+                                      nSignificantDigits, ...
+                                      'RvslLimits');                           
+
+optimalSmoothing_dr = objWeights(2,1);
+
+end

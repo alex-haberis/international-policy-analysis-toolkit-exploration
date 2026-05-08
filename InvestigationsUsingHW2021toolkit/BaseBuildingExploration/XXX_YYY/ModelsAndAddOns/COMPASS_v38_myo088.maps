@@ -1,0 +1,1039 @@
+%====================================================================================================================================================================================
+METADATA
+Name:           COMPASS version 38, with energy                                             
+Description:    Nov 2023 version of COMPASS modified to incorporate CES energy, re-estimated    
+Author:         J Chan, J Fischer and D Kanngiesser, MPOD                                                                     
+%====================================================================================================================================================================================
+                                                                
+%====================================================================================================================================================================================
+MODEL VARIABLES
+
+Total consumption:                                              c
+Flexible price total consumption:                               cflex
+Consumption of optimising households:                           copt
+Flexible price consumption of optimising households:            coptflex
+Consumption of rule of thumb households:                        crot
+Flexible price consumption of rule of thumb households:         crotflex
+Total government spending:                                      g
+Business investment:                                            i
+Flexible price business investment:                             iflex
+Residual component of total final expenditure:                  io
+Capital stock:                                                  k
+Flexible price capital:                                         kflex
+Total hours worked:                                             l
+Flexible price total hours worked:                              lflex
+Non energy imports:                                             mz
+Flex price non energy imports:                                  mzflex
+Marginal cost of value added production:                        mcv
+Flexible price marginal cost of value added production:         mcvflex
+
+Marginal cost of final output production:                       mcz
+Flexible price Marginal cost of final output production:        mczflex
+
+Marginal cost of final nonenergy output production:             mczz
+Flexible price Marginal cost of final nonenergy output producti:mczzflex
+
+Marginal cost of import production:                             mcm
+Marginal cost of export production:                             mcx
+Real money balances:                                            mon
+Flexible price real money balances:                             monflex
+Relative productivity trend:                                    omegaf
+Consumer price inflation:                                       pic
+Flexible price consumer price inflation:                        picflex
+Export price inflation in foreign currency:                     piexp
+Flexible price export price inflation:                          piexflex
+Import price inflation:                                         pim
+Flexible price import price inflation:                          pimflex
+Value added price inflation:                                    piv
+Flexible price value added inflation:                           pivflex
+Nominal wage inflation:                                         piw
+Final output inflation:                                         piz
+Flexible price final output price inflation:                    pizflex
+Price of exports in foreign currency (relative to final output):pexp
+Flexible price relative export price:                           pexflex
+Price of imports (relative to final output):                    pm
+Flexible price relative import price:                           pmflex
+Price of value added (relative to final output):                pv
+Flexible price relative value added price:                      pvflex
+Real exchange rate:                                             q
+Flexible price real exchange rate:                              qflex
+Nominal interest rate:                                          r
+Flexible price interest rate:                                   rflex
+Rental rate of capital:                                         rk
+Flexible price user cost of capital:                            rkflex
+Tobin's Q:                                                      tq
+Flexible price tobins Q:                                        tqflex
+Value added:                                                    v
+Flexible price value added:                                     vflex
+Real wage (relative to final output price):                     w
+Flexible price wage:                                            wflex
+Export volumes:                                                 x
+Flexible price exports:                                         xflex
+Total final nonenergy expenditure:                              zz
+Flexible price total final nonenergy expenditure:               zzflex
+Total final expenditure:                                        z
+Flexible price total final expenditure:                         zflex
+Annual consumer price inflation:                                picannual
+Lag 1 of Quarterly CPI inflation:                               picl1
+Lag 2 of Quarterly CPI inflation:                               picl2
+Flexible price output gap:                                      ygap
+Flexible price hours gap:                                       lgap
+
+Annual wage inflation:                                          piwannual
+Lag 1 of Quarterly wage inflation:                              piwl1
+Lag 2 of Quarterly wage inflation:                              piwl2
+
+Annual nonenergy inflation:                                     pizannual
+Lag 1 of Quarterly nonenergy inflation:                         pizl1
+Lag 2 of Quarterly nonenergy inflation:                         pizl2
+
+Taylor rule interest rate:                                      rule
+Real interest rate:                                             rr
+Flex Price Real interest rate:    	                            rrflex
+Flex Price Real interest rate MA4:    	                        rrflexma4
+
+Flex Price Real interest rate lag1:                             rrflexlag
+Flex Price Real interest rate lag2:                             rrflexlag2
+
+Desired export price markup:                                    mux
+Desired final output price markup:                              muz
+Desired import price markup:                                    mum
+Desired value added price markup:                               muv
+Desired wage markup:                                            muw
+
+Hours trend growth:                                             gammaL
+Labour augmenting productivity trend growth:                    gammaz
+World stochastic trend:                                         gammavf
+
+Price of world exports (relative to world final output):        pxf
+Production function measure of trend output:                    vtrend
+Production function output gap definition:                      ytrendgap
+
+Marginal rate of substitution:                                  mrs
+Shadow residual component of total final expenditure shock: 	setaio
+Aggregate British investment:                                   abi
+
+TFP:                                                            epstfp
+World consumption preference forcing process:                   epscf
+World demand forcing process:                                   epszf
+World monetary policy forcing process:                          epsrf
+World preference for UK exports forcing process:                epskappaf
+Exchange rate risk premium forcing process:                     epsbf
+Consumption preference forcing process:                         epsc
+Monetary policy forcing process:                                epsr
+Investment adjustment cost forcing process:                     epsi
+Labour augmenting productivity growth forcing process:          epslap
+Import preference forcing process:                              epsm
+Government spending forcing process:                            epsg
+Labour supply forcing process:                                  epsl
+Residual component of total final expenditure forcing process:	epsio
+Risk premium shock forcing process:                             epsb
+
+World trade:                                                    zf
+World nominal interest rate:                                    rf
+Flexible price world interest rate:                             rfflex
+World GDP:                                                      vf
+Flexible price world output:                                    vfflex
+World CPI inflation:                                            picf
+Flexible price world CPI inflation:                             picfflex
+World export price inflation:                                   pixf
+World marginal cost:                                            mcvf
+Flexible price world marginal cost:                             mcvfflex
+World markup:                                                   muvf
+Annual world CPI inflation:                                     picfannual
+Lagged world CPI inflation:                                     picfl1
+Second lag of world CPI inflation:                              picfl2
+
+World GDP growth:                                               dlnvf
+World trade growth:                                             dlnyf
+Wage Growth:                                                    dlnw
+Demeaned business investment growth:                            dlni
+Demeaned export price inflation in domestic currency:           dlnpx
+Demeaned export volumes growth:                                 dlnx
+Demeaned GDP growth:                                            dlngdp
+Demeaned import volumes growth:                                 dlnm
+Demeaned labour productivity growth:                            dlnlabprod
+Demeaned nominal exchange rate growth:                          dlne
+Demeaned nominal wage inflation:                                dlnwnom
+Demeaned real capital stock:                                    dlnk
+Demeaned residual component of total final expenditure:         dlnio
+Demeaned total consumption growth:                              dlnc
+Demeaned total government spending growth:                      dlng
+Demeaned total hours worked growth:                             dlnl
+
+Demeaned real potential GDP growth:                             dlngdpstar
+
+Temporary final output price markup:                            muztemp         
+One quarter lagged temporary final output price markup:         muztempl1       
+Two quarter lagged temporary final output price markup:         muztempl2       
+Annual temporary final output price markup:                     muztempann  
+
+Relative price of consumption:                                  pc
+Flexible price relative price of consumption:                   pcflex
+
+Relative price of energy:                                       pe
+Flex price relative price of energy:                            peflex
+Marginal cost energy:                                           mce
+
+
+Consumption of energy:                                          ce
+Flex price consumption of energy:                               ceflex
+Consumption of non energy final output:                         cz
+Flex price consumption of non energy output:                    czflex
+Demand for energy in production:                                ez
+Flex price demand for energy in production:                     ezflex
+Direct contribution of energy prices to annual inflation:    	enprcontrann
+Direct contribution of energy prices to quarterly inflation: 	enprcontr
+Energy endowment:                                               ye
+Energy imports:                                                 me
+Flex price energy imports:                                      meflex
+Energy price inflation:                                         pie
+1st lag of energy price inflation:                              piel
+2nd lag of energy price inflation:                              piel2
+Flexprice Energy price inflation:                               pieflex
+
+
+Annual Energy price inflation:                                  pieannual
+
+World energy price:                                             pef
+Shock based measure of energy shock impact:                     etapeimpact
+Inflation based measure of energy shock:                        etapecont
+Annual shock based contribution:                                etapecontann
+Lag of inflation based shock measure:                           etapecontl1
+Second lag of inflation based shock measure:                    etapecontl2
+
+New Variable Firm Energy price Definition 1:                    pieFirm         
+New Variable Firm Energy price Definition 2:                    peFirm          
+New Variable Energy price contr to firm price inflation:        enprcontrF    
+New Variable Energy price contr to firm price inflation, ann:   enprcontrFann 
+New Variable 1st lag of firm energy price inflation:            pieFirml        
+New Variable 2nd lag of firm energy price inflation:            pieFirml2       
+
+New Variable Definition of encontF:                             encontF      % annual energy inflation faced by firms
+New Variable Definition of encontHH:                            encontHH     % annual energy inflation faced by HHs
+
+New Variable Firm energy price Wedge Shock Process:             epspeFirm       
+New Variable FlexP Firm Energy price Definition 1:              peFirmflex      
+
+Inflation rate in the Taylor rule:                              pitaylor
+
+Variable version of etab:                                       varetab 
+Variable version of etamuz:                                     varetamuz 
+Variable version of etar:                                       varetar 
+Variable version of etape:                                      varetape 
+Variable version of etag:                                       varetag 
+Variable version of etabf:                                      varetabf 
+Variable version of etamum:                                     varetamum 
+Variable version of etamux:                                     varetamux 
+Variable version of etamuw:                                     varetamuw 
+Variable version of etacf:                                      varetacf 
+Variable version of etarf:                                      varetarf 
+Variable version of etamuvf:                                    varetamuvf 
+Variable version of etamuzf:                                    varetazf 
+Variable version of etapxf:                                     varetapxf 
+Variable version of etakappaf:                                  varetakappaf 
+Variable version of etatfp:                                     varetatfp 
+Variable version of etac:                                       varetac
+Variable version of etalap:                                     varetalap 
+Variable version of etanonL:                                    varetanonL 
+Variable version of etam:                                       varetam 
+Variable version of etai:                                       varetai 
+Variable version of etal:                                       varetal 
+Variable version of etaomegaf:                                  varetaomegaf 
+Variable version of etaio:                                      varetaio 
+Variable version of etamuv:                                     varetamuv 
+Variable version of etamuztemp:                                 varetamuztemp 
+
+%====================================================================================================================================================================================
+SHOCKS
+Consumption preference shock:                           etac		% 1
+Exchange rate risk premium shock:                       etabf		% 2	
+Export price markup shock:                              etamux		% 3	
+Final output price markup shock:                        etamuz		% 4	
+Government spending shock:                              etag		% 5	
+Hours growth shock:                                     etanonL		% 6	
+Import preference shock:                                etam		% 7	
+Import price markup shock:                              etamum		% 8	
+Investment adjustment cost shock:                       etai		% 9	
+Labour augmenting productivity growth shock:            etalap		% 10	
+Labour supply shock:                                    etal		% 11
+Monetary policy shock:                                  etar		% 12	
+Relative productivity shock:                            etaomegaf	% 13	
+Residual component of total final expenditure shock:	etaio		% 14	
+Risk premium shock:                                     etab		% 15	
+TFP shock:                                              etatfp		% 16	
+Value added price markup shock:                         etamuv		% 17	
+Wage markup shock:                                      etamuw		% 18	
+World consumption preference shock:                     etacf		% 19	
+World export price shock:                               etapxf		% 20	
+World markup shock:                                     etamuvf		% 21	
+World mon pol shock:                                    etarf		% 22	
+World preferences for UK exports shock:                 etakappaf	% 23	
+World trade shock:                                      etazf		% 24
+Temporary final output markup shock:                    etamuztemp  % 25    
+Energy price shocks:                                    etape		% 26	
+
+Firm Energy price shocks:                               etapeFirm	% don't need	
+%Energy endowment shock:                                etaye		%
+
+%====================================================================================================================================================================================
+MODEL OBSERVABLES
+CPISA inflation:                          dlncpisa:  100*diff(log(cpisa))         -inftrend
+Export price inflation:                   dlnpxdef:  100*diff(log(pxdef))         -inftrend - pxdeftrendnew
+Import price inflation:                   dlnpmdef:  100*diff(log(pmdef))         -inftrend - pmdeftrendnew
+Nominal wage inflation:                   dlnaweagg: 100*diff(log(aweagg)) -ztrend-inftrend - aweaggtrendnew
+
+Real GDP growth:                          dlngdpkp:  100*diff(log(gdpkp))  -ztrend   - gdpkptrendnew     - gdpkpC19trend
+Real total consumption growth:            dlnckp:    100*diff(log(ckp))    -ztrend   - ckptrendnew       - ckpC19trend
+Real business investment growth:          dlnikkp:   100*diff(log(ikkp))   -ztrend   - ikkptrendnew      - ikkpC19trend
+Total hours worked growth:                dlnhrs:    100*diff(log(hrs))              - hrstrendnew       - hrsC19trend
+Real export volumes growth:               dlnxkp:    100*diff(log(xkp))    -ztrend   - xkptrendnew       - xkpC19trend
+Real import volumes growth:               dlnmkp:    100*diff(log(mkp))    -ztrend   - mkptrendnew       - mkpC19trend
+
+Nominal exchange rate growth:             dlneer:    100*diff(log(eer))
+Nominal interest rate:                    robs:      100*log((1+rgawqe/100)^(1/4)) -ztrend -inftrend - rtrendnew
+Real total government expenditure growth: dlngonskp: 100*diff(log(gonskp))         -ztrend           - gonskptrendnew   - gonskpC19trend 
+
+Direct contribution of energy to QoQ CPI: encontqoqobs:    encontqoq - enconttrend
+
+World real demand growth:                 dlnyfkp:   100*diff(log(yf))             -ztrend     - yftrendnew     - yfC19trend
+World real GDP growth:                    dlngdpfkp: 100*diff(log(gdpfkp))         -ztrend     - gdpfkptrendnew - gdpfkpC19trend
+World CPI inflation:                      dlncpif:   100*diff(log(cpif))           -cpiftrend  - inftrendf
+World export price inflation:             dlnpxfdef: 100*diff(log(pxfdef))         -inftrendf  - pixftrendnew
+World nominal interest rate:              robsf:     100*log((1+rgaf/100)^(1/4))   -inftrendf  
+
+%====================================================================================================================================================================================
+MEASUREMENT ERRORS
+%nope
+
+%====================================================================================================================================================================================
+RAW OBSERVABLES
+Real total consumption:                                         ckp     
+Real business investment:                                       ikkp    
+Real total government expenditure:                              gonskp  
+Real export volumes:                                            xkp     
+Real import volumes:                                            mkp     
+CPISA:                                                          cpisa   
+Import price deflator:                                          pmdef   
+Export price deflator:                                          pxdef   
+Sterling ERI:                                                   eer     
+Total hours worked:                                             hrs     
+Whole economy average weekly earnings:                          aweagg  
+Real GDP:                                                       gdpkp   
+Real world GDP:                                                 gdpfkp  
+World CPI:                                                      cpif    
+World interest rate:                                            rgaf    
+World export price:                                             pxfdef  
+World demand:                                                   yf      
+Policy interest rate (incl shadow impact of outstanding QE):    rgawqe  
+Direct Energy contribution to CPI qoq:                          encontqoq  
+
+
+TIME VARYING TRENDS
+%Export price inflation trend:                   pxdeftrend		%1
+%Government spending growth trend:               gonskptrend    %2
+%Import price inflation trend:                   pmdeftrend		%3
+Inflation trend (difference from 2 per cent):	inftrend		%4
+Productivity trend:                             ztrend			%5
+%Trend equilibrium real interest rate trend:     rtrend			%6
+World CPI inflation trend:                      cpiftrend		%7
+%World export price inflation trend:             pixftrend		%8
+%World GDP growth trend:                         gdpfkptrend	%9
+World inflation trend:                          inftrendf		%10
+%World nominal interest rate trend:              robsftrend		%11
+%World trade growth trend:                       dlnyftrend		%12
+
+New pxdeftrend:                                 pxdeftrendnew		% 13
+New pmdeftrend:                                 pmdeftrendnew		% 14
+New aweaggtrend:                                aweaggtrendnew	    % 15
+New gdpkptrend:                                 gdpkptrendnew	    % 16
+New hrstrend:                                   hrstrendnew	        % 17
+New ckptrend:                                   ckptrendnew	        % 18
+New ikkptrend:	                                ikkptrendnew	    % 19
+New xkptrend:	                                xkptrendnew	        % 20
+New mkptrend:	                                mkptrendnew	        % 21
+New gonskptrend:	                            gonskptrendnew      % 22
+New gdpfkptrend:	                            gdpfkptrendnew	    % 23
+New yftrend:                                    yftrendnew	        % 24 
+New rtrend:                                     rtrendnew           % 25
+New pixftrend:                                  pixftrendnew        % 26
+
+New enconttrend:                                enconttrend
+
+New gdpkp covid trend:                          gdpkpC19trend	
+New ckp covid trend:                            ckpC19trend	
+New ikkp covid trend:                           ikkpC19trend	
+New xkp covid trend:                            xkpC19trend	
+New mkp covid trend:                            mkpC19trend	
+New hrs covid trend:                            hrsC19trend	
+New gonskp covid trend:                         gonskpC19trend	
+
+New world gdpkp covid trend:                    gdpfkpC19trend	
+New yfkp covid trend:                           yfC19trend
+
+%====================================================================================================================================================================================
+PARAMETERS
+
+% --------------------------------
+% Energy parameters
+% --------------------------------
+Energy firm CES elasticity:                                     epsilone:    0.400000000000000     
+Energy HH CES elasticity:                                       epsilonce:    0.200000000000000 
+Share of non energy in consumption:                             alphacz:    0.950000000000000    
+Share of non energy in output:                                  alphazz:    0.965000000000000   
+Degree of energy non self sufficiency:                          gammae:    0.005000000000000 
+
+% --------------------------------
+% FG mitigation and Myopia/cognitive discounting
+% --------------------------------
+Household myopic discounting factor:                            mHH:    0.88        % set to ~1 in baseline, set 0.88 in BR version for FG experiments
+Firm      myopic discounting factor:                            mFirm:    0.88
+
+% --------------------------------
+% Household parameters
+% --------------------------------
+Household discount factor:                                      beta:    1.000785404655849        %
+%Household discount factor (effective prod-adjusted):           betatilde:      0.9994       % beta=betatilde*gammaz_ss
+Endogenous discount factor term:                                betaFactor:    0.010000000000000 
+Coefficient of relative risk aversion:                          epsilonc:    1.242951163309170       % v37: 1.007911414
+Labour supply elasticity:                                       epsilonl:    2.000000000000000 
+Habit formation parameter:                                      psic:    0.345730039822577       % v37: 0.151111219
+Steady state labour share:                                      labshare:    0.617300000000000        % v37: 0.6145
+Share of optimising households:                                 omegao:    0.832391031000000 
+Share of rule of thumb wage setters:                            omegaw:    0.416035060254499       % v37: 0.4
+Nominal wage adjustment cost:                                   phiw:    0.870850585732453       % v37: 0.9
+Indexation of nominal wages:                                    xiw:    0.075250655597610       % v37: 0.3
+
+% --------------------------------
+% Firm parameters
+% --------------------------------
+Steady state value added share:                                 valaddshare:    0.740500000000000         % v37: 0.768084
+Value added elasticity:                                         epsilonv:    0.750000000000000           % v37: 1.25
+Capital depreciation rate:                                      deltak:    0.022500000000000         % v37: 0.015
+Investment adjustment cost:                                     psii:    6.700048762900293        % v37: 6.415307755
+Non energy import adjustment cost:                              psim:    0.863472447635158        % v37: 9.01713484
+Energy import adjustment cost:                                  psien:    100.010817237906949       % 
+Valadd adjustment cost:                                         psiv:    10.871701136380443       % 
+Labour adjustment cost:                                         psil:    7.298565458480590        %
+Import price adjustment cost:                                   phim:    0.500402956016605        % v37: 0.68
+Export price adjustment cost:                                   phix:    0.277813545303720        % v37: 0.701675498
+Final output price adjustment cost:                             phiz:    0.827984768486185        % v37: 0.7
+Value added price adjustment cost:                              phiv:    0.641766186263568        % v37: 0.718592087
+Energy price adjustment cost:                                   phie:    0.587311871833125        % v37: 0.75
+Indexation of import prices:                                    xim:    0.071613706534899        % v37: 0.140907125
+Indexation of export prices:                                    xix:    0.084237013203646        % v37: 0.137836701
+Indexation of final output prices:                              xiz:    0.106290667180417        % v37: 0.162395758
+Indexation of value added prices:                               xiv:    0.132049341523387        % v37: 0.208598807
+Indexation of energy prices:                                    xie:    0.096163986571361        % v37: 0.2
+Share of rule of thumb importers:                               omegam:    0.119334825809715        % v37: 0.2
+Share of rule of thumb value added firms:                       omegav:    0.178832611539573        % v37: 0.2
+Share of rule of thumb exporters:                               omegax:    0.117578422056893        % v37: 0.2
+Share of rule of thumb final output firms:                      omegaz:    0.236072833937363        % v37: 0.2
+Share of rule of thumb energy firms:                            omegae:    0.180438909318553        %
+Steady state labour supply:                                     l_ss:    1.000000000000000 
+World steady state markup:                                      muvf_ss:    1.100000000000000 
+Final output price markup:                                      muz_ss:    1.005000000000000 
+
+% --------------------------------
+% Monetary Policy parameters
+% --------------------------------
+Inflation target:                                               pistar:    1.004963000000000 
+Monetary policy rule inflation response:                        thetapi:    1.499525782197535        % v37: 1.658443985
+Monetary policy rule output gap response:                       thetay:    0.245403444422703        % v37: 0.291607777
+Monetary policy rule interest rate smoothing:                   thetar:    0.910000000000000        % v37: 0.92
+Monetary policy rule energy inflation response:                 thetaE:    0.237624032939400        % 1=mean full response, CB reacts to full CPI; 
+                                                                                              % 0=means no response, CB reacts only to 'core-CPI'
+                                                                                              % a value of ~0.25 thus means CB mainly reacts to 'core'
+% --------------------------------
+% World/Trade/Open economy parameters
+% --------------------------------
+Price elasticity of world demand for UK exports:                epsilonf:    0.245007102880323        % v37: 0.348429667
+World labour supply elasticity:                                 epsilonlf:    2.000000000000000        % v37: 0.461810196
+%Foreing import price cost share:                               epsilonm:       1             % irrelevant
+Relative weight of world trade in export demand:                phizf:    0.736580000000000    % irrelevant
+
+World CRRA:                                                     epsiloncf:    1.042382690017084        % v37: 1.706302297
+World labour share:                                             labsharef:    0.650000000000000           % keep for now, update in future
+World habit parameter:                                          psicf:    0.897084763881852        % v37: 0.801479396
+
+World indexation parameter:                                     xivf:    0.142603151378485        % v37: 0.662801129
+World Calvo parameter:                                          phivf:    0.906001668103469        % v37: 0.903558633
+
+World mon pol rule inflation coefficient:                       thetapif:    1.490065019171585        % v37: 1.7
+World mon pol rule output coefficient:                          thetavf:    0.246371657853578        % v37: 0.3
+World mon pol rule interest rate smoothing:                     thetarf:    0.898030360558587        % v37: 0.92
+
+% --------------------------------
+% Shares and Trend Growth parameters
+% --------------------------------
+%                                                                               2009-2022             % 2016-2022  % Compass-v37
+
+Steady state share of goverment in final output:                omegagz_ss:    0.174400000000000                 % 0.1654     % 0.16507
+Steady state share of residual GDP component in final output:	omegaioz_ss:    0.037900000000000                 % 0.0445     % 0.036506
+Steady state share of business investment in final output:      omegaiz_ss:    0.071800000000000                 % 0.0737     % 0.084462
+Steady state share of export volumnes in final output:          omegaxz_ss:    0.225700000000000                 % 0.2354     % 0.200277
+
+Consumption Trend:                                              gammac_ss:    1.000895000000000 
+Trend government spending growth relative to final output:      gammag_ss:    0.997726000000000      %
+Population growth trend:                                        gammah_ss:    1.002616000000000      %
+Trend investment growth relative to final output growth:        gammai_ss:    1.002333000000000      %
+Trend export growth relative to final output growth:            gammax_ss:    1.005136000000000      %      % gammax_ss=gammam_ss
+Trend productivity growth:                                      gammaz_ss:    1.001398000000000      %
+Trend import growth relative to final output growth:            gammam_ss:    1.004585000000000      %      % gammax_ss=gammam_ss
+Trade growth trend:                                             gammayf_ss:    1.007985000000000      %1.00125
+Foreign GDP growth trend:                                       gammagdpf_ss:    1.005188000000000      %1.00125
+
+% --------------------------------
+% Shock parameters
+% --------------------------------
+Persistence of risk premium forcing process:                    rhob:    0.917016497200315        % v37: 0.8725262569	
+Persistence of UIP shock forcing process:                       rhobf:    0.871314845172774        % v37: 0.75            
+Persistence of Consumption preference forcing process:          rhoc:    0.722163168959328        % v37: 0.7             
+Persistence of world consumption preference forcing process:    rhocf:    0.753325041733011        % v37: 0               
+Persistence of lagged residual component of TFE MA(1):          rhoetaio:    0.036900000000000        % v37: 0.0369199894	
+Persistence of government spending forcing process:             rhog:    0.897695294047672        % v37: 0.9173334547	
+Persistence of investment adjustment forcing process:           rhoi:    0.269442934758843        % v37: 0.5867490889	
+Persistence of other investment forcing process:                rhoio:    0.831236957459927        % v37: 0.8003007615	
+Persistence of export preference forcing process:               rhokappaf:    0.867182209452453        % v37: 0.7992639666	
+Persistence of labour supply forcing process:                   rhol:    0.723562607207461        % v37: 0.8059755053	
+Persistence of LAP growth forcing process:                      rholap:    0.000000000000000        % v37: 0               
+Persistence of import preference forcing process:               rhom:    0.765437060693604        % v37: 0.4010058569	
+Persistence of import markup forcing process:                   rhomum:    0.900000000000000        % v37: 0               
+Persistence of value added markup forcing process:              rhomuv:    0.000000000000000        % v37: 0               
+Persistence of World markup:                                    rhomuvf:    0.507140015108669        % v37: 0              
+Persistence of wage markup forcing process:                     rhomuw:    0.018596943987917        % v37: 0.2390547635	
+Persistence of export markup forcing process:                   rhomux:    0.811710361953508        % v37: 0.1839570289	
+Persistence of final output markup forcing process:             rhomuz:    0.900000000000000        % v37: 0.5036520926	
+Persistence of relative productivity process:                   rhoomegaf:    0.948626273625996        % v37: 0.9524329294	
+Persistence of world export price forcing process:              rhopxf:    0.900000000000000        % v37: 0.8608527875	
+Persistence of world monetary policy forcing process:           rhorf:    0.376688335130599        % v37: 0 
+Persistence of domestic monetary policy forcing process:        rhorr:    0.000000000000000              % v37: 0            % might want to allow for this too in future
+Persistence of TFP forcing process:                             rhotfp:    0.710696236810020        % v37: 0.9             
+Persistence of world output forcing process:                    rhozf:    0.885606646204100        % v37: 0.9138668267	
+Persistence of energy price forcing process:                    rhope:    0.425895614961868        % v37: 0.85         % pre-2023 0.98            
+Persistence of firm energy price forcing process:               rhopeFirm:    0.980000000000000        % v37: 0.98         % don't need this         
+
+St dev of risk premium shock:                                   sigmab:    0.663146614284865        % v37: 0.4755630387	
+St dev of UIP shock:                                            sigmabf:    0.874449082912111        % v37: 1.0061333793	
+St dev of consumption preference shock:                         sigmac:    0.046240208156411        % v37: 0.05	
+St dev of world consumption preference shock:                   sigmacf:    0.296812274431140        % v37: 0.26544067	
+St dev of government spending shock:                            sigmag:    3.110348621532344        % v37: 2.8626944366	
+St dev of investment adjustment shock:                          sigmai:    3.423702057798764        % v37: 2.2090680292	
+St dev of other investment shock:                               sigmaio:    38.402657055054107       % v37: 14.502483978	
+St dev of export preference shock:                              sigmakappaf:    4.240874294822931        % v37: 2.1743107293	
+St dev of labour supply shock:                                  sigmal:    0.620073686353480        % v37: 0.7405716411	
+St dev of LAP growth shock:                                     sigmalap:    0.139621112807344        % v37: 0.3584483244	
+St dev of import preference shock:                              sigmam:    2.697899295010879        % v37: 2.7288121426	
+St dev of import markup shock:                                  sigmamum:    2.392265771055414        % v37: 0.8835542807	
+St dev of value added markup shock:                             sigmamuv:    0.048400449107862        % v37: 0.05	
+St dev of World markup shock:                                   sigmamuvf:    0.175778740093121        % v37: 0.1992897092	
+St dev of wage markup shock:                                    sigmamuw:    0.843437993899831        % v37: 0.7788535261	
+St dev of export markup shock:                                  sigmamux:    5.724643330447838        % v37: 5.871656303	
+St dev of final output markup shock:                            sigmamuz:    0.094720790533422        % v37: 0.1377244399	
+St dev of non stationary labour supply shock:                   sigmanonL:    0.143929376262753        % v37: 0.16	
+St dev of relative productivity:                                sigmaomegaf:    1.800234870175609        % v37: 2.353007044	
+St dev of world export price shock:                             sigmapxf:    3.180665734522737        % v37: 2.6864254856	
+St dev of monetary policy shock:                                sigmar:    0.113263926466603        % v37: 0.1163620954	
+St dev of world mon pol shock:                                  sigmarf:    0.068040206003793        % v37: 0.0895751943	
+St dev of TFP shock:                                            sigmatfp:    0.389114101358773        % v37: 0.05	
+St dev of world output shock:                                   sigmazf:    3.236031701593358        % v37: 3.3045350224
+St dev of world energy price:                                   sigmape:    37.065981146960063       % v37: 25	
+St dev of world energy price for firms:                         sigmapeFirm:    1.000000000000000        % v37: 25	          % don't need this
+St dev of temporary final output price markup shock:            sigmamuztemp:    0.302448863415137        % v37: 0.2
+
+% don't need this
+%St dev of energy endowment:                                    sigmaye:        % v37: 1	
+%Persistence of energy endowment forcing process:               rhoye:          0.8             
+
+
+
+%====================================================================================================================================================================================
+MODEL EQUATIONS
+
+% -------------------------------------------------------------------------
+% Households (7)
+% -------------------------------------------------------------------------
+
+%1 --- % with myopia to fix FG
+Euler condition for optimising households	:                           copt{t}     = mHH* 1/(1+psic+epsilonbeta*(1-psic)/epsilonc)*copt{t+1}    +psic/(1+psic+epsilonbeta*(1-psic)/epsilonc)*copt{t-1}    -((1-psic)/(epsilonc*(1+psic)+epsilonbeta*(1-psic)))*(r{t}    -(mHH*piz{t+1}     + mHH*pc{t+1}-pc{t})        +epsb{t}-mHH*gammaz{t+1}-epsc{t}+mHH*epsc{t+1})
+Flexible price Euler condition for optimising households	:           coptflex{t} = mHH* 1/(1+psic+epsilonbeta*(1-psic)/epsilonc)*coptflex{t+1}+psic/(1+psic+epsilonbeta*(1-psic)/epsilonc)*coptflex{t-1}-((1-psic)/(epsilonc*(1+psic)+epsilonbeta*(1-psic)))*(rflex{t}-(mHH*pizflex{t+1} + mHH*pcflex{t+1}-pcflex{t})+epsb{t}-mHH*gammaz{t+1}-epsc{t}+mHH*epsc{t+1})
+
+%2 ---
+Consumption of rule of thumb households	:                               crot{t}     = (w_ss*l_ss/(pc_ss*c_ss))*(w{t}+l{t}-pc{t})
+Flexible price Consumption of rule of thumb households	:               crotflex{t} = (w_ss*l_ss/(pc_ss*c_ss))*(wflex{t}+lflex{t}-pcflex{t})
+
+%3 ---
+Money demand	:	                                                    mon{t}      = 1/(1-psic)*(copt{t}    -psic*copt{t-1})     -1/(epsilonc*r_ss)*(r{t}+epsb{t})     +pc{t}/epsilonc          % old/wrong: mon{t}      = 1/(1-psic)*(copt{t}-psic*copt{t-1})-1/(epsilonc*r_ss)*r{t}
+Flexible price money demand	:                                           monflex{t}  = 1/(1-psic)*(coptflex{t}-psic*coptflex{t-1}) -1/(epsilonc*r_ss)*(rflex{t}+epsb{t}) +pcflex{t}/epsilonc      % old/wrong: monflex{t}  = 1/(1-psic)*(coptflex{t}-psic*coptflex{t-1})-1/(epsilonc*r_ss)*rflex{t}
+
+%4 --- % with myopia to fix FG
+UIP condition	:	                                                    q{t}        = mHH*q{t+1}    +r{t}     -rf{t}    -mHH*piz{t+1}     +mHH*picf{t+1}    -epsbf{t}
+Flexible price UIP condition	:                                       qflex{t}    = mHH*qflex{t+1}+rflex{t} -rfflex{t}-mHH*pizflex{t+1} +mHH*picfflex{t+1}-epsbf{t}
+
+%5 ---
+Total consumption	:	                                                c{t}        = omegao*copt{t}    +(1-omegao)*crot{t}
+Flexible price consumption	:                                           cflex{t}    = omegao*coptflex{t}+(1-omegao)*crotflex{t}
+
+%6 ---
+Resource constraint	:	                                                z{t}        = alphacz*c_ss/z_ss*cz{t}     +i_ss/z_ss*i{t}     +g_ss/z_ss*g{t} +x_ss/z_ss*x{t}     +io_ss/z_ss*io{t}
+Flexible price resource constraint	:                                   zflex{t}    = alphacz*c_ss/z_ss*czflex{t} +i_ss/z_ss*iflex{t} +g_ss/z_ss*g{t} +x_ss/z_ss*xflex{t} +io_ss/z_ss*io{t}
+
+%7 ---
+CPI inflation	:                                                       pic{t}      = piz{t}     + pc{t}-pc{t-1}
+Flexible CPI inflation	:                                               picflex{t}  = pizflex{t} + pcflex{t}-pcflex{t-1}
+
+% -------------------------------------------------------------------------
+% Investment and Capital Accumulation (4)
+% -------------------------------------------------------------------------
+
+%8 ---
+Residual component of TFE rule	:	                                    io{t}       = io{t-1}-gammaz{t}+(rhoio-1)*io{t-1}+epsio{t}
+
+%9 --- % with myopia to fix FG
+Investment Euler equation	:                                           i{t}        = 1/(1+beta*gammah_ss)*(i{t-1}-gammaz{t})+beta*gammah_ss/(1+beta*gammah_ss)    *mHH*(i{t+1}    +gammaz{t+1})+1/((1+beta*gammah_ss)*(gammah_ss*gammaz_ss*gammai_ss)^2)*(1/psii*tq{t}+epsi{t})
+Flexible price investment Euler equation	:                           iflex{t}    = 1/(1+beta*gammah_ss)*(iflex{t-1}-gammaz{t})+beta*gammah_ss/(1+beta*gammah_ss)*mHH*(iflex{t+1}+gammaz{t+1})+1/((1+beta*gammah_ss)*(gammah_ss*gammaz_ss*gammai_ss)^2)*(1/psii*tqflex{t}+epsi{t})
+
+%10 --- % with myopia to fix FG
+Tobin's Q	:	                                                        tq{t}       = (1-deltak)/(rk_ss+(1-deltak))*mHH*tq{t+1}    -(r{t}    -mHH*piz{t+1}    +epsb{t})+rk_ss/(rk_ss+(1-deltak))*mHH*rk{t+1}     % old/wrong: tq{t} = (1-deltak)/(rk_ss+(1-deltak))*tq{t+1}-(r{t}-pic{t+1}+epsb{t})+rk_ss/(rk_ss+(1-deltak))*rk{t+1}
+Flexible price Tobin's Q	:                                           tqflex{t}   = (1-deltak)/(rk_ss+(1-deltak))*mHH*tqflex{t+1}-(rflex{t}-mHH*pizflex{t+1}+epsb{t})+rk_ss/(rk_ss+(1-deltak))*mHH*rkflex{t+1}
+
+%11 ---
+Capital accumulation:                                                   k{t}        = (1-deltak)/(gammaz_ss*gammai_ss*gammah_ss)*(k{t-1}-gammaz{t})+(i_ss/(gammah_ss*k_ss))*(i{t}+epsi{t})
+Flexible price capital accumulation	:                                   kflex{t}    = (1-deltak)/(gammaz_ss*gammai_ss*gammah_ss)*(kflex{t-1}-gammaz{t})+(i_ss/(gammah_ss*k_ss))*(iflex{t}+epsi{t})
+
+% -------------------------------------------------------------------------
+% Labour Packers and Unions (4)
+% -------------------------------------------------------------------------
+
+%12 ---
+Marginal rate of substitution	:	                                    mrs{t}        = epsl{t}+epsilonl*l{t}    +epsilonc/(1-psic)*(  omegao*(copt{t}    - psic*copt{t-1})     + (1-omegao)*(crot{t}    - psic*crot{t-1})     )+pc{t}
+Flexible price wage	:                                                   wflex{t}      = epsl{t}+epsilonl*lflex{t}+epsilonc/(1-psic)*(  omegao*(coptflex{t}- psic*coptflex{t-1}) + (1-omegao)*(crotflex{t}- psic*crotflex{t-1}) )+pcflex{t}     % mrs{t}=wflex{t}
+
+%13 ---
+Real Wage	:	                                                        w{t}          = piw{t}-piz{t}-(gammaz{t}-gammaL{t})+w{t-1}
+
+%14 ---
+Wage Phillips curve	:	                                                piw{t}        = (((1-phiw)*(1-omegaw-phiw*beta*gammah_ss*(1-omegaw)))/(phiw*(1+xiw*beta*gammah_ss)+(1-phiw)*omegaw))*(mrs{t}- w{t} )+((xiw*(phiw+(1-phiw)*omegaw))/(phiw*(1+xiw*beta*gammah_ss)+(1-phiw)*omegaw))*piw{t-1}+((beta*gammah_ss*phiw)/(phiw*(1+xiw*beta*gammah_ss)+(1-phiw)*omegaw))*mHH*piw{t+1}+muw{t}
+
+% -------------------------------------------------------------------------
+% Final Output Firms (7)
+% -------------------------------------------------------------------------
+
+% i have written down both: final nonenergy and final output firms demand schedules here
+
+%15 ---
+Final output production function	:                                   z{t}          = (alphazz^(1/epsilone))*((alphazz)^((epsilone-1)/epsilone))*zz{t}    +((1-alphazz)^(1/epsilone))*((1-alphazz)^((epsilone-1)/epsilone))*(ez{t})
+Flexible price final output production function	:                       zflex{t}      = (alphazz^(1/epsilone))*((alphazz)^((epsilone-1)/epsilone))*zzflex{t}+((1-alphazz)^(1/epsilone))*((1-alphazz)^((epsilone-1)/epsilone))*(ezflex{t})
+
+%16 ---
+Final nonenergy output production function	:                           zz{t}         = (alphav^(1/epsilonv))*(omegavz_ss^((epsilonv-1)/epsilonv))*v{t}+((1-alphav)^(1/epsilonv))*((m_ss/z_ss)^((epsilonv-1)/epsilonv))*(mz{t})
+Flexible price final nonenergy output production function	:           zzflex{t}     = (alphav^(1/epsilonv))*(omegavz_ss^((epsilonv-1)/epsilonv))*vflex{t}+((1-alphav)^(1/epsilonv))*((m_ss/z_ss)^((epsilonv-1)/epsilonv))*(mzflex{t})
+
+%17 --- %Import demand with myopia
+Import demand	:                                                       mz{t}         = psim*(mz{t-1}    -gammaz{t})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2)  +psim*(1+beta*gammah_ss))  + psim*beta*gammah_ss*mFirm*(mz{t+1}    +gammaz{t+1})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2) +psim*(1+beta*gammah_ss))+(mczz{t}    -pm{t}    +zz{t}/epsilonv)    /(1/epsilonv+psim*(1+beta*gammah_ss)*(gammah_ss*gammaz_ss)^2)-epsm{t}
+Flexible price import demand	:                                       mzflex{t}     = psim*(mzflex{t-1}-gammaz{t})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2)  +psim*(1+beta*gammah_ss))  + psim*beta*gammah_ss*mFirm*(mzflex{t+1}+gammaz{t+1})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2) +psim*(1+beta*gammah_ss))+(mczzflex{t}-pmflex{t}+zzflex{t}/epsilonv)/(1/epsilonv+psim*(1+beta*gammah_ss)*(gammah_ss*gammaz_ss)^2)-epsm{t}
+
+%18 --- %Value added demand, with myopia and adj costs:                 
+Value added demand	:                                                   v{t}          = psiv*(v{t-1}    -gammaz{t})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2)   +psiv*(1+beta*gammah_ss))  + psiv*beta*gammah_ss*mFirm*(v{t+1}    +gammaz{t+1})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2)  +psiv*(1+beta*gammah_ss))+(mczz{t}    -pv{t}    +zz{t}/epsilonv)    /(1/epsilonv+psiv*(1+beta*gammah_ss)*(gammah_ss*gammaz_ss)^2)
+Flexible priceValue added demand	:                                   vflex{t}      = psiv*(vflex{t-1}-gammaz{t})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2)   +psiv*(1+beta*gammah_ss))  + psiv*beta*gammah_ss*mFirm*(vflex{t+1}+gammaz{t+1})/(1/(epsilonv*(gammah_ss*gammaz_ss)^2)  +psiv*(1+beta*gammah_ss))+(mczzflex{t}-pvflex{t}+zzflex{t}/epsilonv)/(1/epsilonv+psiv*(1+beta*gammah_ss)*(gammah_ss*gammaz_ss)^2)
+
+%19 --- %Demand for energy for production, with adj cost and myopia
+Energy demand	:                                                       ez{t}         = psien*(ez{t-1}    -gammaz{t})/(1/(epsilone*(gammah_ss*gammaz_ss)^2) +psien*(1+beta*gammah_ss)) + psien*beta*gammah_ss*mFirm*(ez{t+1}    +gammaz{t+1})/(1/(epsilone*(gammah_ss*gammaz_ss)^2) +psien*(1+beta*gammah_ss))+(mcz{t}    -peFirm{t}    +z{t}/epsilone)    /(1/epsilone+psien*(1+beta*gammah_ss)*(gammah_ss*gammaz_ss)^2)
+Flexible price Energy demand	:                                       ezflex{t}     = psien*(ezflex{t-1}-gammaz{t})/(1/(epsilone*(gammah_ss*gammaz_ss)^2) +psien*(1+beta*gammah_ss)) + psien*beta*gammah_ss*mFirm*(ezflex{t+1}+gammaz{t+1})/(1/(epsilone*(gammah_ss*gammaz_ss)^2) +psien*(1+beta*gammah_ss))+(mczflex{t}-peFirmflex{t}+zflex{t}/epsilone)/(1/epsilone+psien*(1+beta*gammah_ss)*(gammah_ss*gammaz_ss)^2)
+
+%20 ---
+Final output marg cost equation	:	                                    mcz{t}        = alphazz*mczz{t}     +(1-alphazz)*peFirm{t}
+Flexible price Final output marg cost equation	:	                    mczflex{t}    = alphazz*mczzflex{t} +(1-alphazz)*peFirmflex{t}
+Flexible price marginal cost of final output production	:               mczflex{t}    = 0
+
+%21 --- % with myopia
+Final output Phillips curve	:                                           piz{t}        = (((1-phiz)*(1-omegaz-phiz*beta*gammah_ss*(1-omegaz)))/(phiz*(1+xiz*beta*gammah_ss)+(1-phiz)*omegaz))*mcz{t}+((xiz*(phiz+(1-phiz)*omegaz))/(phiz*(1+xiz*beta*gammah_ss)+(1-phiz)*omegaz))*piz{t-1}+((beta*gammah_ss*phiz)/(phiz*(1+xiz*beta*gammah_ss)+(1-phiz)*omegaz))*mFirm*piz{t+1}+muz{t}+muztemp{t}
+Flexible price final output inflation	:                               pizflex{t}    = 0
+
+% -------------------------------------------------------------------------
+% Value-added Firms (5)
+% -------------------------------------------------------------------------
+
+%22 ---
+Value added production function	:	                                    v{t}       = (1-alphal)*(k{t-1}    -gammaz{t})+alphal*l{t}+epstfp{t}
+Flexible price value added production function	:                       vflex{t}   = (1-alphal)*(kflex{t-1}-gammaz{t})+alphal*lflex{t}+epstfp{t}
+
+%23 ---
+Labour demand:                                                          l{t}        = psil*(l{t-1}    -gammaL{t})/(1 +psil*(1+beta*gammah_ss))  + psil*beta*gammah_ss*mFirm*(l{t+1}    +gammaL{t+1})/(1+psil*(1+beta*gammah_ss))+(v{t}+pv{t}+mcv{t}-w{t})    /(1+psil*(1+beta*gammah_ss)) 
+Flexible price labour demand:                                           lflex{t}    = psil*(lflex{t-1}-gammaL{t})/(1 +psil*(1+beta*gammah_ss))  + psil*beta*gammah_ss*mFirm*(lflex{t+1}+gammaL{t+1})/(1+psil*(1+beta*gammah_ss))+(vflex{t}+pvflex{t}+mcvflex{t}-wflex{t})/(1+psil*(1+beta*gammah_ss))
+
+%24 ---
+Capital services demand:                                                k{t-1}     = v{t}    +pv{t}    +mcv{t}-rk{t}+gammaz{t}
+Flexible price capial services demand	:                               kflex{t-1} = vflex{t}+pvflex{t}+mcvflex{t}-rkflex{t}+gammaz{t}
+Flexible price marginal cost of value added production	:               mcvflex{t} = 0
+
+%25 ---
+Value added price	:	                                                pv{t}      = piv{t}-piz{t}+pv{t-1}
+
+%26 --- % with firm myopia
+Value added Phillips curve	:	                                        piv{t}     = (((1-phiv)*(1-omegav-phiv*beta*gammah_ss*(1-omegav)))/(phiv*(1+xiv*beta*gammah_ss)+(1-phiv)*omegav))*mcv{t}+((xiv*(phiv+(1-phiv)*omegav))/(phiv*(1+xiv*beta*gammah_ss)+(1-phiv)*omegav))*piv{t-1}+((beta*gammah_ss*phiv)/(phiv*(1+xiv*beta*gammah_ss)+(1-phiv)*omegav))*mFirm*piv{t+1}+muv{t}
+Flexible price value added price inflation	:                           pivflex{t} = 0
+
+% -------------------------------------------------------------------------
+% Non-energy Import Firms (4)
+% -------------------------------------------------------------------------
+
+%27 ---
+Marginal cost of import production	:	                                mcm{t} = (pxf{t}-q{t}-pm{t})                   %epsilonm = 1, so it does not matter it seems
+Flexible price import price	:                                           0      = (      -qflex{t}-pmflex{t}) 
+
+%28 ---
+World export price definition	:	                                    pxf{t} = pixf{t}+pxf{t-1}-picf{t}
+
+%29 ---
+Import price	:                                                       pm{t}  = pim{t}-piz{t}+pm{t-1}
+
+%30 --- % with firm myopia
+Nonenergy Import Price Phillips curve	:                               pim{t}      = (((1-phim)*(1-omegam-phim*beta*gammah_ss*(1-omegam)))/(phim*(1+xim*beta*gammah_ss)+(1-phim)*omegam))*mcm{t}+((xim*(phim+(1-phim)*omegam))/(phim*(1+xim*beta*gammah_ss)+(1-phim)*omegam))*pim{t-1}+((beta*gammah_ss*phim)/(phim*(1+xim*beta*gammah_ss)+(1-phim)*omegam))*mFirm*pim{t+1}+mum{t}
+Flexible price import price inflation	:                               pimflex{t}  = 0
+
+% -------------------------------------------------------------------------
+% Energy Import Firms (3)
+% -------------------------------------------------------------------------
+
+%31 ---
+% the world energy price feeds into the domestic energy price, affected by real exchange rate q
+Marginal cost of energy import production	:	                        mce{t}     = pef{t}-q{t}-pe{t}         % with price stickiness  
+
+%Flex price energy price	:                                           q{t}+pe{t} = qflex{t}+peflex{t}             
+Flex price energy price	:                                               0          = pef{t}-qflex{t}-peflex{t}
+
+%Flex price energy price	:                                           mce{t}     = pef{t}-qflex{t}-peflex{t}
+
+%32 --- energy shock
+World energy price:                                                     pef{t}     = rhope*pef{t-1}+sigmape*etape{t}                                                                                                                                                                                                                                                        
+%World energy price:                                                     pef{t}    = rhope*pef{t-1}+(1-rhope^2)^0.5*sigmape*etape{t}                                                                                                                                                                                                                                                        
+
+%33 --- % energy inflation equation
+Energy Import Price Phillips curve	:                                   pie{t}     = (((1-phie)*(1-omegae-phie*beta*gammah_ss*(1-omegae)))/(phie*(1+xie*beta*gammah_ss)+(1-phie)*omegae))*mce{t}+((xie*(phie+(1-phie)*omegae))/(phie*(1+xie*beta*gammah_ss)+(1-phie)*omegae))*pie{t-1}+((beta*gammah_ss*phie)/(phie*(1+xie*beta*gammah_ss)+(1-phie)*omegae))*mFirm*pie{t+1}
+Flexible price energy import price inflation	:                       pieflex{t} = 0
+% slower energy pass through 
+% could even consider doing rotemberg and have slower energy pass through also under 'flexible' prices
+
+% old, 
+%%31 ---
+%% the world energy price feeds into the domestic energy price, affected by real exchange rate q
+%Energy price	:                                                       pe{t}      = pef{t}-q{t}
+%Flex price energy price	:                                           peflex{t}  = pef{t}-qflex{t}
+%%32 --- energy shock
+%World energy price:                                                    pef{t}     = rhope*pef{t-1}+(1-rhope^2)^0.5*sigmape*etape{t}                                                                                                                                                                                                                                                        
+
+% -------------------------------------------------------------------------
+% Export Firms (3)
+% -------------------------------------------------------------------------
+
+%34 ---
+Export price	:                                                       pexp{t}      = piexp{t}-picf{t}+pexp{t-1}
+Flexible price export price	:                                           pexflex{t}   = qflex{t}
+
+%35 --- % with firm myopia
+Export Phillips curve	:                                               piexp{t}     = (((1-phix)*(1-omegax-phix*beta*gammah_ss*(1-omegax)))/(phix*(1+xix*beta*gammah_ss)+(1-phix)*omegax))*mcx{t}+((xix*(phix+(1-phix)*omegax))/(phix*(1+xix*beta*gammah_ss)+(1-phix)*omegax))*piexp{t-1}+((beta*gammah_ss*phix)/(phix*(1+xix*beta*gammah_ss)+(1-phix)*omegax))*mFirm*piexp{t+1}+mux{t}
+Flexible price export price inflation	:                               piexflex{t}  = 0
+
+%36 ---
+Marginal cost of export production	:                                   mcx{t}       = q{t}-pexp{t}
+
+% -------------------------------------------------------------------------
+% Retailers (3)
+% -------------------------------------------------------------------------
+
+%37 ---
+Demand for non energy consumption	:                                   cz{t}        = c{t}     + epsilonce*(pc{t})
+Flex price demand for non energy consumption	:                       czflex{t}    = cflex{t} + epsilonce*(pcflex{t})
+
+%38 ---
+Demand for energy consumption	:                                       ce{t}        = c{t}     + epsilonce*(pc{t}-pe{t})
+Flex price demand for energy consumption	:                           ceflex{t}    = cflex{t} + epsilonce*(pcflex{t}-peflex{t})
+
+%39 ---
+Relative price of consumption	:	                                    pc{t}        = (1-alphacz)*pe{t}
+Flexible price relative price of consumption	:                       pcflex{t}    = (1-alphacz)*peflex{t}
+
+% -------------------------------------------------------------------------
+% Government and Monetary Policy (4+)
+% -------------------------------------------------------------------------
+
+%40 ---
+Government spending rule	:                                           g{t}         = g{t-1}-gammaz{t}+(rhog-1)*g{t-1}+epsg{t}
+
+%41 ---
+Nominal interest rate	:	                                            r{t}         = rule{t}+epsr{t}
+%Taylor rule (core, old):	                                            rule{t}      = (1-thetar)*(0.25*thetapi*(picannual{t}-(1-thetaE)*etapecontann{t}-muztempann{t})    +thetay*ygap{t})+thetar*r{t-1}
+Taylor rule	:	                                                    rule{t}      = (1-thetar)*(0.25*thetapi*(picannual{t}                           -muztempann{t}  )  +thetay*ygap{t})+thetar*r{t-1}
+
+Inflation in the Taylor rule:                                           pitaylor{t}  = picannual{t}-(1-thetaE)*etapecontann{t}-muztempann{t}
+
+%43-45 ---
+Annual CPI inflation definition:                                        picannual{t} = pic{t}+picl1{t}+picl2{t}+picl2{t-1}
+Lagged CPI inflation	:                                               picl1{t}     = pic{t-1}
+Second lag of CPI inflation	:	                                        picl2{t}     = picl1{t-1}
+
+Annual wage inflation definition:                                       piwannual{t} = piw{t}+piwl1{t}+piwl2{t}+piwl2{t-1}
+Lagged wage inflation	:                                               piwl1{t}     = piw{t-1}
+Second lag of wage inflation	:	                                    piwl2{t}     = piwl1{t-1}
+
+Annual z inflation definition:                                          pizannual{t} = piz{t}+pizl1{t}+pizl2{t}+pizl2{t-1}
+Lagged z inflation	:                                                   pizl1{t}     = piz{t-1}
+Second lag of z inflation	:	                                        pizl2{t}     = pizl1{t-1}
+
+%Real interest rate definition	:	                                    rr{t}        = r{t}-pic{t+1}
+Real interest rate definition	:	                                    rr{t}        = r{t}-(mHH*piz{t+1}     + mHH*pc{t+1}-pc{t})
+
+Flex Price Real interest rate definition	:	                        rrflex{t}    = rflex{t}-(mHH*pizflex{t+1}     + mHH*pcflex{t+1}-pcflex{t})
+
+Flex Price Real interest rate smoothed MA4:    	                        rrflexma4{t} = (rrflex{t}+rrflex{t-1}+rrflexlag{t-1}+rrflexlag2{t-1})/4
+Flex Price Real interest rate lag1:                                     rrflexlag{t} = rrflex{t-1}
+Flex Price Real interest rate lag2:                                     rrflexlag2{t} = rrflexlag{t-1}
+
+%46 ---
+Output gap definition	:	                                            ygap{t}      = v{t}-vflex{t}
+Labour market gap definition	:                                       lgap{t}      = l{t}-lflex{t}
+
+% -------------------------------------------------------------------------
+% World Block (6+)
+% -------------------------------------------------------------------------
+
+%47 ---
+World Euler equation	:	                                            vf{t}         = (1/(1+psicf))*mHH*vf{t+1}    +(psicf/(1+psicf))*vf{t-1}    -((1-psicf)/(epsiloncf*(1+psicf)))*(rf{t}    -mHH*picf{t+1}    -mHH*gammavf{t+1})+(1-rhocf)*epscf{t}
+Flexible price world Euler equation	:                                   vfflex{t}     = (1/(1+psicf))*mHH*vfflex{t+1}+(psicf/(1+psicf))*vfflex{t-1}-((1-psicf)/(epsiloncf*(1+psicf)))*(rfflex{t}-mHH*picfflex{t+1}-mHH*gammavf{t+1})+(1-rhocf)*epscf{t}
+
+%48 ---
+World marginal cost	:	                                                mcvf{t}       = ((epsilonlf+1-alphalf)/alphalf+epsiloncf/(1-psicf))*vf{t}    -(epsiloncf*psicf/(1-psicf))*vf{t-1}
+Flexible price world marginal cost	:                                   mcvfflex{t}   = ((epsilonlf+1-alphalf)/alphalf+epsiloncf/(1-psicf))*vfflex{t}-(epsiloncf*psicf/(1-psicf))*vfflex{t-1}
+
+%49 ---
+World Phillips curve	:	                                            picf{t}       = ((1-phivf)*(1-phivf*beta*gammah_ss)/(phivf*(1+xivf*beta*gammah_ss)))*mcvf{t}+(xivf/(1+xivf*beta*gammah_ss))*picf{t-1}+(beta*gammah_ss/(1+xivf*beta*gammah_ss))*mHH*picf{t+1}+muvf{t}
+Flexible price world CPI inflation	:                                   picfflex{t}   = 0
+Flexible price world mc	:                                               mcvfflex{t}   = 0
+
+%50 ---
+Rule for world trade	:	                                            zf{t}         = vf{t}+phizf*epszf{t}
+
+%51 ---
+Export demand	:                                                       x{t}          = vf{t}    +phizf*epszf{t}+epskappaf{t}-epsilonf*(pexp{t}-pxf{t})+omegaf{t}
+Flexible price export demand	:                                       xflex{t}      = vfflex{t}+phizf*epszf{t}+epskappaf{t}-epsilonf*pexflex{t}+omegaf{t}
+
+%52-55 ---
+World Taylor rule	:	                                                rf{t}         = thetarf*rf{t-1}+(1-thetarf)*(0.25*thetapif*picfannual{t}+thetavf*(vf{t}-vfflex{t}))+epsrf{t}
+World annual CPI inflation definition	:	                            picfannual{t} = picf{t}+picfl1{t}+picfl2{t}+picfl2{t-1}
+World inflation lag definition	:	                                    picfl1{t}     = picf{t-1}
+Second lag of world CPI inflation	:	                                picfl2{t}     = picfl1{t-1}
+
+% -------------------------------------------------------------------------
+% Growth Rates (2)
+% -------------------------------------------------------------------------
+
+%56 ---
+World stochastic trend	:	                                            gammavf{t}-gammaL{t} = epslap{t}
+%57 ---
+Growth in common stochastic trend	:                                   gammaz{t}-gammaL{t}  = epslap{t}-(omegaf{t}-omegaf{t-1})
+% this is weird, not sure we actually need it
+%58
+Hours trend growth	:                                                   gammaL{t}     = sigmanonL*etanonL{t}
+
+% -------------------------------------------------------------------------
+% Auxiliary definitons
+% -------------------------------------------------------------------------
+
+% the growth rate of this domestic energy price determined 'energy price inflation'
+Energy price inflation	:                                               pie{t}         = piz{t}+pe{t}-pe{t-1}
+Annual energy price inflation:                                          pieannual{t}   = (pie{t}+piel{t}+piel2{t}+piel2{t-1})
+1st lag of energy price inflation:                                      piel{t}        = pie{t-1}
+2nd lag of energy price inflation:                                      piel2{t}       = piel{t-1}
+
+Temporary final output price markup forcing process:                    muztemp{t}     = sigmamuztemp*etamuztemp{t}                                                                                                                                                                                                                                                                         
+Definition of first lag of temp final output markup:                    muztempl1{t}   = muztemp{t-1}                                                                                                                                                                                                                                                                                     
+Definition of second lag of temp final output markup:                   muztempl2{t}   = muztempl1{t-1}                                                                                                                                                                                                                                                                                   
+Definition of annual temporary final output markup:                     muztempann{t}  = muztemp{t} + muztempl1{t} + muztempl2{t} + muztempl2{t-1} 
+
+%----------
+% Energy auxiliary variables
+% everything related to energy in CwE is driven by two shocks: (i) etape [the energy price shock] and (ii) etaye [the energy endowment shock]
+% not used
+%Energy endowment process:                                              ye{t}            = rhoye*ye{t-1}+(1-rhoye^2)^0.5*sigmaye*etaye{t}   
+Energy endowment process:                                               ye{t}            = 0   
+                                                                                                                                                                                                                                                       
+Energy imports	:                                                       gammae*me{t}     = (1-alphacz)*c_ss/z_ss*ce{t}+(1-alphazz)*ez{t}-((1-alphacz)*c_ss/z_ss+1-alphazz-gammae)*ye{t}
+Flex price energy imports	:                                           gammae*meflex{t} = (1-alphacz)*c_ss/z_ss*ceflex{t}+(1-alphazz)*ezflex{t}-((1-alphacz)*c_ss/z_ss+1-alphazz-gammae)*ye{t}
+% if we have more energy endowments, we need to import less energy
+% the reason we import energy in the first place is because we need it for production (ez) and for consumption (ce)
+% there is also non-energy consumption, the demand for this comes from the standard Euler eq
+
+% based on energy price inflation pie, we can back out the contribution to overall inflation
+Direct contribution of energy prices to quarterly inflation	:           enprcontr{t}    = (1-alphacz)*(pie{t})
+Direct contribution of energy prices to annual inflation	:           enprcontrann{t} = (1-alphacz)*(pie{t}+piel{t}+piel2{t}+piel2{t-1})
+% why does enprcontr matter?
+% this is the 'direct contribution' that CECD can measure
+% recall for CPI inflation: pic{t} = alphacz*piz{t}+(1-alphacz)*pie{t}
+Annual shock based contribution:                                        etapecontann{t} = etapecont{t}+etapecontl1{t}+etapecontl2{t}+etapecontl2{t-1}
+Lag of inflation based shock measure	:                               etapecontl1{t}  = etapecont{t-1}
+Second lag of inflation based shock measure	:	                        etapecontl2{t}  = etapecontl1{t-1}
+Shock based measure of energy shock impact	:	                        etapeimpact{t}  = (1-alphacz)*pe{t}
+Inflation based shock measure	:                                       etapecont{t}    = etapeimpact{t}-etapeimpact{t-1}
+
+%--------------------- not sure if we really need this
+% experimented with firm-specific energy effects in N22
+Firm Energy price Definition 1	:                                       pieFirm{t}       = peFirm{t}-peFirm{t-1}+piz{t}
+Firm Energy price Definition 2	:                                       peFirm{t}        = pe{t}+epspeFirm{t}                         % firm energy price is just total energy price plus a (i.e. regulatory) shock process
+Energy price contribution to firm price inflation:                      enprcontrF{t}    = pieFirm{t}
+Energy price contribution to firm price inflation, annual:              enprcontrFann{t} = (pieFirm{t}+pieFirml{t}+pieFirml2{t}+pieFirml2{t-1})
+1st lag of firm energy price inflation:                                 pieFirml{t}      = pieFirm{t-1}
+2nd lag of firm energy price inflation:                                 pieFirml2{t}     = pieFirml{t-1}
+Definition of encontF:                                                  encontF{t}       = enprcontrFann{t} 
+Definition of encontHH:                                                 encontHH{t}      = enprcontrann{t}/(1-alphacz) 
+Firm energy price Wedge Shock Process:                                  epspeFirm{t}     = rhopeFirm*epspeFirm{t-1}+(1-rhopeFirm^2)^0.5*sigmapeFirm*etapeFirm{t}   % here is the shock process (maybe iid is enough?)                                                                                                                                                                                                                                                      
+% plus one new flexprice objects
+FlexP Firm Energy price Definition 2	:                               peFirmflex{t}    = peflex{t}+epspeFirm{t}                     % firm energy price is just world price plus a shock process
+
+
+% seems as if this stuff is not used at all
+Production function measure of trend output	:	                        vtrend{t}      = (1-alphal)*k{t-1}+epstfp{t}
+Production function output gap definition	:	                        ytrendgap{t}   = v{t}-vtrend{t}
+Aggregate British investment definition:                                abi{t}         = (i_ss/(i_ss+io_ss))*i{t} + (io_ss/(i_ss+io_ss))*io{t}
+
+
+Demeaned export price inflation	:                                       dlnpx{t}       = pexp{t}-pexp{t-1}-q{t}+q{t-1}+piz{t}
+Demeaned hours worked growth	:                                       dlnl{t}        = l{t}-l{t-1}+gammaL{t}
+Demeaned labour productivity growth	:                                   dlnlabprod{t}  = dlngdp{t}-dlnl{t}
+Demeaned nominal exchange rate change	:                               dlne{t}        = q{t}-q{t-1}-piz{t}+picf{t}
+Demeaned nominal wage growth	:                                       dlnwnom{t}     = piw{t}
+Demeaned real capital stock	:                                           dlnk{t}        = k{t}-k{t-1}+gammaz{t}
+Demeaned real consumption growth	:                                   dlnc{t}        = c{t}-c{t-1}+gammaz{t}
+Demeaned real export growth	:                                           dlnx{t}        = x{t}-x{t-1}+gammaz{t}
+Demeaned real GDP growth	:                                           dlngdp{t}      = v{t}-v{t-1}+gammaz{t}
+Demeaned real government spending growth	:                           dlng{t}        = g{t}-g{t-1}+gammaz{t}
+Demeaned real import growth	:                                           dlnm{t}        = mz{t}-mz{t-1}+gammaz{t}
+Demeaned real investment growth	:                                       dlni{t}        = i{t}-i{t-1}+gammaz{t}
+Demeaned residual component of real TFE growth	:                       dlnio{t}       = io{t}-io{t-1}+gammaz{t}
+Wage growth	:	                                                        dlnw{t}        = w{t}-w{t-1}+(gammaz{t}-gammaL{t})
+World trade growth detrending	:	                                    dlnyf{t}       = zf{t}-zf{t-1}+gammavf{t}
+World GDP growth detrending	:	                                        dlnvf{t}       = vf{t}-vf{t-1}+gammavf{t}
+Demeaned real potential GDP growth	:                                   dlngdpstar{t}  = vflex{t}-vflex{t-1}+gammaz{t}
+
+% -------------------------------------------------------------------------
+% Forcing Processes (24)
+% -------------------------------------------------------------------------
+Government spending forcing process	:                                   epsg{t}      =                       (1-rhog^2)^(1/2)*sigmag*etag{t}
+Consumption preference forcing process	:                               epsc{t}      = rhoc*epsc{t-1}      + (1-rhoc^2)^(1/2)*sigmac*etac{t}
+Import demand forcing process	:                                       epsm{t}      = rhom*epsm{t-1}      + (1-rhom^2)^(1/2)*sigmam*etam{t}
+
+%Interest rate forcing process	:                                       epsr{t}      = sigmar*etar{t}
+Interest rate forcing process	:                                       epsr{t}      = rhorr*epsr{t-1}           +(1-rhorr^2)^(1/2)*sigmar*etar{t}
+
+Investment forcing process	:                                           epsi{t}      = rhoi*epsi{t-1}      + (1-rhoi^2)^(1/2)*sigmai*etai{t}
+Labour augmenting productivity growth forcing process	:               epslap{t}    = rholap*epslap{t-1}  + (1-rholap^2)^(1/2)*sigmalap*etalap{t}
+Labour supply forcing process	:                                       epsl{t}      = rhol*epsl{t-1}      + (1-rhol^2)^(1/2)*sigmal*etal{t}
+
+Import markup forcing process	:                                       mum{t}       = rhomum*mum{t-1}   + (1-rhomum^2)^(1/2)*sigmamum*etamum{t}
+Export markup forcing process	:                                       mux{t}       = rhomux*mux{t-1}   + (1-rhomux^2)^(1/2)*sigmamux*etamux{t}
+Final output markup forcing process	:                                   muz{t}       = rhomuz*muz{t-1}   + (1-rhomuz^2)^(1/2)*sigmamuz*etamuz{t}
+Value added markup forcing process	:	                                muv{t}       = rhomuv*muv{t-1}   + (1-rhomuv^2)^(1/2)*sigmamuv*etamuv{t}
+Wage markup forcing process	:	                                        muw{t}       = rhomuw*muw{t-1}   + (1-rhomuw^2)^(1/2)*sigmamuw*etamuw{t}
+World markup forcing process	:	                                    muvf{t}      = rhomuvf*muvf{t-1} + (1-rhomuvf^2)^(1/2)*sigmamuvf*etamuvf{t}
+
+Other investment forcing process	:	                                epsio{t}     = ((1-rhoio^2)/(1-rhoetaio^2))^(1/2)*sigmaio*(etaio{t}-rhoetaio*setaio{t-1})
+Relative productivity	:	                                            omegaf{t}    = rhoomegaf*omegaf{t-1}      +(1-rhoomegaf^2)^(1/2)*sigmaomegaf*etaomegaf{t}
+Risk premium forcing process	:	                                    epsb{t}      = rhob*epsb{t-1}             +(1-rhob^2)^(1/2)*sigmab*etab{t}
+Shadow residual component of total final expenditure shock	:	        setaio{t}    = etaio{t}
+TFP forcing process	:	                                                epstfp{t}    = rhotfp*epstfp{t-1}         +(1-rhotfp^2)^(1/2)*sigmatfp*etatfp{t}
+UIP risk premium forcing process	:	                                epsbf{t}     = rhobf*epsbf{t-1}           +(1-rhobf^2)^(1/2)*sigmabf*etabf{t}
+World consumption preference forcing process	:	                    epscf{t}     = rhocf*epscf{t-1}           +(1-rhocf^2)^(1/2)*sigmacf*etacf{t}
+World demand forcing process	:	                                    epszf{t}     = rhozf*epszf{t-1}           +(1-rhozf^2)^(1/2)*sigmazf*etazf{t}
+World export price (relative to world final output price) process	:	pxf{t}       = rhopxf*pxf{t-1}            +(1-rhopxf^2)^(1/2)*sigmapxf*etapxf{t}
+World monetary policy forcing process	:	                            epsrf{t}     = rhorf*epsrf{t-1}           +(1-rhorf^2)^(1/2)*sigmarf*etarf{t}
+World preference forcing process	:	                                epskappaf{t} = rhokappaf*epskappaf{t-1}   +(1-rhokappaf^2)^(1/2)*sigmakappaf*etakappaf{t}
+
+Shock etab as model variable	:                                       varetab{t}      = etab{t}
+Shock etamuz as model variable	:                                       varetamuz{t}    = etamuz{t}
+Shock etar as model variable	:                                       varetar{t}      = etar{t}
+Shock etape as model variable	:                                       varetape{t}     = etape{t}
+Shock etag as model variable	:                                       varetag{t}      = etag{t} 
+Shock etabf as model variable	:                                       varetabf{t}     = etabf{t}
+Shock etamum as model variable	:                                       varetamum{t}    = etamum{t}
+Shock etamux as model variable	:                                       varetamux{t}    = etamux{t} 
+Shock etamuw as model variable	:                                       varetamuw{t}    = etamuw{t}
+Shock etacf as model variable	:                                       varetacf{t}     = etacf{t}
+Shock etarf as model variable	:                                       varetarf{t}     = etarf{t} 
+Shock etamuvf as model variable	:                                       varetamuvf{t}   = etamuvf{t}
+Shock etazf as model variable	:                                       varetazf{t}     = etazf{t} 
+Shock etapxf as model variable	:                                       varetapxf{t}    = etapxf{t} 
+Shock etakappaf as model variable	:                                   varetakappaf{t} = etakappaf{t} 
+Shock etatfp as model variable	:                                       varetatfp{t}    = etatfp{t} 
+Shock etac as model variable	:                                       varetac{t}      = etac{t}  
+Shock etalap as model variable	:                                       varetalap{t}    = etalap{t} 
+Shock etanonL as model variable	:                                       varetanonL{t}   = etanonL{t} 
+Shock etam as model variable	:                                       varetam{t}      = etam{t}
+Shock etai as model variable	:                                       varetai{t}      = etai{t} 
+Shock etal as model variable	:                                       varetal{t}      = etal{t}
+Shock etaomegaf as model variable	:                                   varetaomegaf{t} = etaomegaf{t}
+Shock etaio as model variable	:                                       varetaio{t}     = etaio{t}
+Shock etamuv as model variable	:                                       varetamuv{t}    = etamuv{t}  
+Shock etamuztemp as model variable	:                                   varetamuztemp{t}= etamuztemp{t}
+                                                                                                                                                                                                                                                                       
+%====================================================================================================================================================================================
+MEASUREMENT EQUATIONS
+Consumption growth measurement equation:                    dlnckp{t}     = dlnc{t}     + 100*(log(gammaz_ss)+log(gammah_ss)+log(gammac_ss))
+CPI inflation measurement equation:                         dlncpisa{t}   = pic{t}      + 100*(log(pistar))
+Export price inflation measurement equation:                dlnpxdef{t}   = dlnpx{t}    + 100*(log(pistar)-log(gammax_ss))
+Exports growth measurement equation:                        dlnxkp{t}     = dlnx{t}     + 100*(log(gammaz_ss)+log(gammah_ss)+log(gammax_ss))
+GDP growth measurement equation:                            dlngdpkp{t}   = dlngdp{t}   + 100*(log(gammaz_ss)+log(gammah_ss))
+Import price inflation measurement equation:                dlnpmdef{t}   = pim{t}      + 100*(log(pistar)-log(gammax_ss))
+%Imports growth measurement equation:                       dlnmkp{t}     = dlnm{t}     + 100*(log(gammaz_ss)+log(gammah_ss)+log(gammax_ss))
+Imports growth measurement equation:                        dlnmkp{t}     = dlnm{t}     + 100*(log(gammaz_ss)+log(gammah_ss)+log(gammam_ss))
+
+Direct energy contribution to CPI:                          encontqoqobs{t} = enprcontr{t} 
+
+Investment growth measurement equation:                     dlnikkp{t}    = dlni{t}     + 100*(log(gammaz_ss)+log(gammah_ss)+log(gammai_ss))
+Nominal exchange rate measurement equation:                 dlneer{t}     = dlne{t}     + 100*(log(pistar)-log(pistar))
+Nominal interest rate measurement equation:                 robs{t}       = r{t}        + 100*(log(r_ss))
+Real government spending growth measurement equation:       dlngonskp{t}  = dlng{t}     + 100*(log(gammaz_ss)+log(gammag_ss)+log(gammah_ss))
+Total hours worked growth measurement equation:             dlnhrs{t}     = dlnl{t}     + 100*log(gammah_ss)
+Wage inflation measurement equation:                        dlnaweagg{t}  = dlnwnom{t}  + 100*(log(gammaz_ss)+log(pistar))
+
+World CPI inflation measurement equation:                   dlncpif{t}    = picf{t}     + 100*log(pistar)
+World export price inflation measurement equation:          dlnpxfdef{t}  = pixf{t}     + 100*(log(pistar)-log(gammax_ss))
+World interest rate measurement equation:                   robsf{t}      = rf{t}       + 100*log(r_ss)
+
+%World GDP growth measurement equation:                     dlngdpfkp{t}  = dlnvf{t}    + 100*(log(gammaz_ss)+log(gammah_ss))
+%World demand growth measurement equation:                  dlnyfkp{t}    = dlnyf{t}    + 100*(log(gammaz_ss)+log(gammah_ss))
+World GDP growth measurement equation:                      dlngdpfkp{t}  = dlnvf{t}    + 100*(log(gammagdpf_ss))
+World demand growth measurement equation:                   dlnyfkp{t}    = dlnyf{t}    + 100*(log(gammayf_ss))
+
+%====================================================================================================================================================================================
+STEADY STATES & PARAMETER TRANSFORMATIONS
+Steady state nominal interest rate:                         r_ss:           gammaz_ss*pistar/beta
+Share of labour in value added:                             alphal:         1/(1+(rk_ss*kzratio_ss)/(gammai_ss*gammaz_ss*omegawz_ss))
+Share of capital in value added:                            alphak:         1-alphal
+Share of value added in final output:                       alphav:         valaddshare*muz_ss^epsilonv
+
+Steady rental rate of capital:                              rk_ss:          gammai_ss*gammaz_ss/beta-(1-deltak)
+Steady state ratio of capital to final output:              kzratio_ss:     omegaiz_ss*gammai_ss*gammaz_ss/(gammaz_ss*gammah_ss*gammai_ss-(1-deltak))
+Steady state share of consumption in final output:          omegacz_ss:     1-omegaxz_ss-omegaiz_ss-omegaioz_ss-omegagz_ss
+Steady state final output:                                  z_ss:           ((kzratio_ss/(gammaz_ss*gammai_ss))^(alphak/alphal))/(omegavz_ss^(1/alphal)) *l_ss
+%Steady state final nonenergy output:                       zz_ss:          z_ss
+
+Steady state consumption:                                   c_ss:           omegacz_ss*z_ss
+Steady state real consumption wage:                         w_ss:           omegawz_ss*z_ss
+Steady state government spending:                           g_ss:           omegagz_ss*z_ss
+Steady state investment:                                    i_ss:           omegaiz_ss*z_ss
+Steady state residual component of GDP:                     io_ss:          omegaioz_ss*z_ss
+Steady state exports:                                       x_ss:           omegaxz_ss*z_ss
+Elasticity of endogenous discount factor:                   epsilonbeta:    betaFactor*epsilonc/(1-psic)
+Steady state capital:                                       k_ss:           z_ss*kzratio_ss
+Steady state share of wages in final output:                omegawz_ss:     valaddshare*labshare
+Steady state value added to final output ratio:             omegavz_ss:     valaddshare
+Steady state world price level:                             pzf_ss:         1
+Steady state real exchange rate:                            q_ss:           1
+Steady state world energy price:                            pef_ss:         pzf_ss
+Steady state domestic energy price:                         pe_ss:          pef_ss/q_ss
+Steady state relative price of consumption:                 pc_ss:          pe_ss^(1-alphacz)
+Steady state imports:                                       m_ss:           omegamz_ss*z_ss
+Steady state imports to final output ratio:                 omegamz_ss:     ((1-omegavz_ss^((epsilonv-1)/epsilonv)*alphav^(1/epsilonv))/((1-alphav)^(1/epsilonv)))^(epsilonv/(epsilonv-1))
+
+World labour elasticity of value added:                    alphalf:        muvf_ss*labsharef    % assume subsidy is in place
+
