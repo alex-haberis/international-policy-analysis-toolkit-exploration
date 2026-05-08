@@ -1,0 +1,77 @@
+METADATA
+Name: Gali07bookSimpleNK
+Description: Gali 2007 book model
+Author: Alex Haberis
+
+MODEL VARIABLES
+Consumption:                                    c
+Output:                                         y
+Marg product of lab:                            mpn
+Real wage:                                      rw
+Variable desired markup real marginal cost:     mctild
+Const desired markup real marginal cost:        mchat
+Employment:                                     n
+Inflation:                                      pinf
+Ex ante real rate:                              rr
+Flexible price output:                          yn
+Efficient  output:                              ye
+Flex output gap:                                yngap
+WR Output gap:                                  yegap
+Natural rate:                                   rn
+Efficient rate:                                 re
+Interest rate:                                  r
+TFP:                                            a
+Cost push:                                      eps
+Govt spending:                                  g
+
+SHOCKS
+TFP shock:                      etaa
+Mark up shock:                  etaeps
+Govt spending shock:            etag
+Mon pol shock:                  etamp
+
+MODEL EQUATIONS
+Euler equation:                 c{t}        = c{t+1} - (1/sigma)*(r{t} - pinf{t+1})
+Aggregate demand:               y{t}        = (Css/Yss)*c{t} + (Gss/Yss)*g{t}
+Production function:            y{t}        = a{t} + (1-alpha)*n{t}
+MPN equation:                   mpn{t}      = a{t} - alpha*n{t}
+Labour supply:                  rw{t}       = sigma*c{t} + phi*n{t}
+Labour demand:                  mchat{t}    = rw{t} - mpn{t}
+Real marg cost:                 mctild{t}   = mchat{t} + eps{t}
+Phillips curve:                 pinf{t}     = beta*pinf{t+1}+lambda*mctild{t}
+Ex ante real rate defn:         rr{t}       = r{t} - pinf{t+1}
+Efficient output:               ye{t}       = ((phi+1)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*a{t}+(sigma*(Gss/Css)*(1-alpha)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*g{t}
+Flex output:                    yn{t}       = ((phi+1)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*a{t}+(sigma*(Gss/Css)*(1-alpha)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*g{t}-((1-alpha)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*eps{t}
+Flex output gap:                yngap{t}    = y{t} - yn{t}
+WR output gap:                  yegap{t}    = y{t} - ye{t}
+Natural rate:                   rn{t}       = sigma*(Yss/Css)*(yn{t+1}-yn{t}-(Gss/Yss)*(g{t+1}-g{t}))
+Efficient real rate:            re{t}       = sigma*(Yss/Css)*(ye{t+1}-ye{t}-(Gss/Yss)*(g{t+1}-g{t}))
+TR:                             r{t}        = phipinf*pinf{t} + phiygap*yngap{t} + etamp{t}
+Mark up shock process:          eps{t}      = rhoeps*eps{t-1} + etaeps{t}
+TFP process:                    a{t}        = rhoa*a{t-1} + etaa{t}
+Government spending process:	g{t}        = rhog*g{t-1} + etag{t}
+
+PARAMETERS
+Discount factor:                                    beta:       0.99            
+Frisch elasticity of labour supply:                 phi:        1
+Price stickiness:                                   theta:      0.666
+Capital share:                                      alpha:      0.3333
+Elasticity of subst across different products:      epsilon:    6             
+Intertemporal elasticity of substitution:           sigma:      1                
+TR weight on inflation:                             phipinf:    1.5
+TR weight on output gap:                            phiygap:    0.125
+eps persistence:                                    rhoeps:     0.9
+g persistence:                                      rhog:       0.9
+mu persistence:                                     rhoa:       0.9
+%TR smoothing:                                       smooth:     0
+SS TFP:                                             TFP:        1
+Gov spending in Y:                                  gs:         0
+
+STEADY STATES & PARAMETER TRANSFORMATIONS
+bigtheta param: bigtheta :  (1-alpha)/(1-alpha+alpha*epsilon)
+PC slope : 			lambda:(((1-theta*beta)*(1-theta))/theta)*bigtheta
+SS markup:          mubar: epsilon/(epsilon-1)
+Employment subs:    tau: 0
+SS Y:               Yss: TFP*(((1-alpha)*(1-gs)^(-sigma))/(mubar*(1-tau)))^((phi+alpha)/(phi+alpha+sigma*(1-alpha)))
+SS G:               Gss: gs*Yss
+SS C:               Css: Yss-Gss

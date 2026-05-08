@@ -1,0 +1,82 @@
+METADATA
+Name: Gali07bookSimpleNK
+Description: Gali 2007 book model
+Author: Alex Haberis
+
+MODEL VARIABLES
+Interest rate:                                  r
+Consumption:                                    c
+Output:                                         y
+Marg product of lab:                            mpn
+Real wage:                                      rw
+Variable desired markup real marginal cost:     mctild
+Const desired markup real marginal cost:        mchat
+Employment:                                     n
+Inflation:                                      pinf
+Ex ante real rate:                              rr
+Flexible price output:                          yn
+Efficient  output:                              ye
+Flex output gap:                                yngap
+WR Output gap:                                  yegap
+Natural rate:                                   rn
+Efficient rate:                                 re
+TFP:                                            a
+Cost push:                                      u
+Govt spending:                                  g
+Inflation quasi difference:                     pinfqd
+
+SHOCKS
+TFP shock:                      etaa
+Mark up shock:                  etau
+Govt spending shock:            etag
+Mon pol shock:                  etamp
+
+MODEL EQUATIONS
+TR:                             r{t}        = smooth*r{t-1} + (1-smooth)*(phipinf*pinf{t} + phiygap*yngap{t}) + etamp{t}
+Euler equation:                 c{t}        = c{t+1} - (1/sigma)*(r{t} - pinf{t+1})
+Aggregate demand:               y{t}        = (Css/Yss)*c{t} + (Gss/Yss)*g{t}
+Production function:            y{t}        = a{t} + (1-alpha)*n{t}
+MPN equation:                   mpn{t}      = a{t} - alpha*n{t}
+Labour supply:                  rw{t}       = sigma*c{t} + phi*n{t}
+Labour demand:                  mchat{t}    = rw{t} - mpn{t}
+Real marg cost:                 mctild{t}   = mchat{t} + u{t}
+Phillips curve:                 pinf{t}     = (gamma/(1+beta*gamma))*pinf{t-1}+(beta/(1+beta*gamma))*pinf{t+1}+(lambda/(1+beta*gamma))*mctild{t}
+Ex ante real rate defn:         rr{t}       = r{t} - pinf{t+1}
+Efficient output:               ye{t}       = ((phi+1)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*a{t}+(sigma*(Gss/Css)*(1-alpha)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*g{t}
+Flex output:                    yn{t}       = ((phi+1)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*a{t}+(sigma*(Gss/Css)*(1-alpha)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*g{t}-((1-alpha)/(sigma*(Yss/Css)*(1-alpha)+phi+alpha))*u{t}
+Flex output gap:                yngap{t}    = y{t} - yn{t}
+WR output gap:                  yegap{t}    = y{t} - ye{t}
+Inflation quasi difference:     pinfqd{t}   = pinf{t}-gamma*pinf{t-1} 
+Natural rate:                   rn{t}       = sigma*(Yss/Css)*(yn{t+1}-yn{t}-(Gss/Yss)*(g{t+1}-g{t}))
+Efficient real rate:            re{t}       = sigma*(Yss/Css)*(ye{t+1}-ye{t}-(Gss/Yss)*(g{t+1}-g{t}))
+Mark up shock process:          u{t}        = rhou*u{t-1} + etau{t}
+TFP process:                    a{t}        = rhoa*a{t-1} + etaa{t}
+Government spending process:	g{t}        = rhog*g{t-1} + etag{t}
+
+
+PARAMETERS
+Discount factor:                                    beta:       0.99            
+Frisch elasticity of labour supply:                 phi:        1
+Price stickiness:                                   theta:      0.666
+Capital share:                                      alpha:      0.3333
+Elasticity of subst across different products:      epsilon:    6             
+Intertemporal elasticity of substitution:           sigma:      1                
+TR weight on inflation:                             phipinf:    1.5
+TR weight on output gap:                            phiygap:    0.125
+eps persistence:                                    rhou:       0.9
+g persistence:                                      rhog:       0.9
+mu persistence:                                     rhoa:       0.9
+TR smoothing:                                       smooth:     0
+SS TFP:                                             TFP:        1
+Gov spending in Y:                                  gs:         0.2
+Price indexation:                                   gamma:      0.2
+
+
+STEADY STATES & PARAMETER TRANSFORMATIONS
+bigtheta param: bigtheta :  (1-alpha)/(1-alpha+alpha*epsilon)
+PC slope : 			lambda:(((1-theta*beta)*(1-theta))/theta)*bigtheta
+SS markup:          mubar: epsilon/(epsilon-1)
+Employment subs:    tau: (mubar-1)/mubar % Ensures efficiency of the steady state
+SS Y:               Yss: TFP*(((1-alpha)*(1-gs)^(-sigma))/(mubar*(1-tau)))^((phi+alpha)/(phi+alpha+sigma*(1-alpha)))
+SS G:               Gss: gs*Yss
+SS C:               Css: Yss-Gss

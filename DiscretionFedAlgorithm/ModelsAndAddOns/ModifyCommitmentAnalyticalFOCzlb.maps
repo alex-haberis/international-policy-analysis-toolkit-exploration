@@ -1,0 +1,25 @@
+METADATA
+Name: FOCs for discretion in simple NK model
+Description: Modify model so that it is optimal policy under discretion
+Author: Alex Haberis
+
+MODEL VARIABLES
+Add: Lagrange multiplier on ZLB in policy problem:   lagrange1
+Add: Lagrange multiplier on PC in policy problem:    lagrange2
+
+MODEL EQUATIONS
+Remove: TR
+Add: FOC WR output gap:              0           = (kappa/epsilon)*yegap{t}+lagrange1{t}-(1/beta)*lagrange1{t-1}-kappa*lagrange2{t}
+Add: FOC inflation:                  0           = pinfqd{t}-(1/(beta*sigma))*lagrange1{t-1}+lagrange2{t}-lagrange2{t-1}
+Add: Zero lower bound:               0           = lagrange1{t}
+
+PARAMETERS  
+Remove: phipinf
+Remove: phiygap
+Remove: smooth
+
+SHOCKS
+Remove: etamp
+
+STEADY STATES & PARAMETER TRANSFORMATIONS
+Add: Reduced from PC slope:  kappa:  lambda*(sigma*(Yss/Css)+(phi+alpha)/(1-alpha))

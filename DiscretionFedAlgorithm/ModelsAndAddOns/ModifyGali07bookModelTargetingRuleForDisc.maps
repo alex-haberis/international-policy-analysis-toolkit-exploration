@@ -1,0 +1,15 @@
+METADATA
+Name: change policy rule
+Description: Modify model rule to implement targeting rule for OD
+Author: Alex Haberis
+
+MODEL EQUATIONS
+ChangeEquation: TR : 0 = (kappa/epsilon)*yegap{t}+kappa*pinfqd{t}+etamp{t}
+
+PARAMETERS
+Remove: smooth
+Remove: phiygap
+Remove: phipinf
+
+STEADY STATES & PARAMETER TRANSFORMATIONS
+Add: Reduced from PC slope:  kappa:  lambda*(sigma*(Yss/Css)+(phi+alpha)/(1-alpha))
