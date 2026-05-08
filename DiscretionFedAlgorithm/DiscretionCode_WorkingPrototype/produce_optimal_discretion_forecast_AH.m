@@ -184,7 +184,6 @@ while nIter<maxIter && (vAbsDiff>vTol || xAbsDiff>xTol)
         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         % In this version we use Ctilde, which accounts for the effects of
         % offsetting future shocks.
-%         Vmarginal(s) = nuStar;
 %         Vmarginal(s+1:end) = Vmarginal(s+1:end) - (SrD\SrC)*nuStar;
         % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     end

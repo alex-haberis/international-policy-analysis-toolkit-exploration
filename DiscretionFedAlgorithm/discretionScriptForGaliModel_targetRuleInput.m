@@ -3,10 +3,11 @@ clear;
 clc;
 close all;
 delete('*.asv');
-doPathManagement = false; 
+doPathManagement = true; 
 if doPathManagement
     restoredefaultpath;
     MAPScodeDir = 'N:\PolicyAdvisors\RichardHarrison\MAPS2019';
+%     MAPScodeDir = 'C:\Users\932731\Inner_small';
     addpath(genpath(MAPScodeDir));
     addpath('ModelsAndAddOns');
     addpath('DiscretionCode_WorkingPrototype');
@@ -73,6 +74,13 @@ beta = paramsOD(betaInd,1);
 kappa = paramsOD(kappaInd,1);
 epsilon = paramsOD(epsilonInd,1);
 
+%% MONETARY POLCY SHOCK FOR OD MODEL
+etampInd = lookup_index_numbers_in_string_array(zMnemsOD,'etamp');
+ShocksOD_MP.anticipated = zeros(nzOD,H);
+ShocksOD_MP.unanticipated = zeros(nzOD,H);
+ShocksOD_MP.unanticipated(etampInd,1) = 1;
+xOD_MP = project_LSS_model_variables(BOD,PHIOD,FOD,zeros(nxOD,1),ShocksOD_MP);
+
 %% PRODUCE IRFS FOR SHOCKS
 nShocksToUse = size(shocksToUse,1);
 shockInd = lookup_index_numbers_in_string_array(zMnemsTR,shocksToUse);
@@ -104,6 +112,7 @@ xfFedOD = nan(nxtr,H,nShocksToUse);
 xfFedOD_SHOCKBASED = nan(nxtr,H,nShocksToUse);
 Vtotals = nan(1,H,nShocksToUse);
 for iShockToUse = 1:nShocksToUse
+    iShockToUse = 2;
     [xfFedOD_AH(:,:,iShockToUse)] = ...
         produce_optimal_discretion_forecast_AH(...
         ModelOD,xirfTR(:,:,iShockToUse),instrumentInfo,...
@@ -140,7 +149,7 @@ for iShocksToUse = 1:nShocksToUse
             varsToPlot{iVarToPlot,1});
         plot(0:Hplot-1,xirfTR(iVarToPlotInd,1:Hplot,iShocksToUse),'k-'); hold on
         plot(0:Hplot-1,xirfOD(iVarToPlotInd,1:Hplot,iShocksToUse),'rs-'); hold on
-        plot(0:Hplot-1,xfFedOD_SHOCKBASED(iVarToPlotInd,1:Hplot,iShocksToUse),'bd-'); hold on
+%         plot(0:Hplot-1,xfFedOD_SHOCKBASED(iVarToPlotInd,1:Hplot,iShocksToUse),'bd-'); hold on
         plot(0:Hplot-1,xfFedOD_AH(iVarToPlotInd,1:Hplot,iShocksToUse),'c+-'); hold on
 %         plot(0:Hplot-1,xfFedOD(iVarToPlotInd,1:Hplot,iShocksToUse),'gv-'); hold on
         title([varsToPlot{iVarToPlot,1},' - ',shocksToUse{iShocksToUse,1}])
@@ -148,7 +157,7 @@ for iShocksToUse = 1:nShocksToUse
     legendEntries = {...
         'Taylor rule'
         'Discretion analytical OD'
-        'Discretion - Fed algorithm shock based'
+%         'Discretion - Fed algorithm shock based'
         'Discretion - Fed algorithm AH'
 %         'Discretion - Fed algorithm'
         };

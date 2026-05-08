@@ -69,7 +69,7 @@ mu persistence:                                     rhoa:       0.9
 TR smoothing:                                       smooth:     0
 SS TFP:                                             TFP:        1
 Gov spending in Y:                                  gs:         0.2
-Price indexation:                                   gamma:      0.2
+Price indexation:                                   gamma:      0.5
 
 
 STEADY STATES & PARAMETER TRANSFORMATIONS
