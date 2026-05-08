@@ -1,0 +1,36 @@
+Starting Dynare (version 4.5.6).
+Starting preprocessing of the model file ...
+Substitution of endo leads >= 2: added 7 auxiliary variables and equations.
+Substitution of endo lags >= 2: added 127 auxiliary variables and equations.
+Substitution of exo lags: added 18 auxiliary variables and equations.
+Found 439 equation(s).
+Evaluating expressions...done
+Computing static model derivatives:
+ - order 1
+Computing dynamic model derivatives:
+ - order 1
+ - order 2
+Processing outputs ...
+done
+Preprocessing completed.
+{Error using <a href="matlab:matlab.internal.language.introspective.errorDocCallback('print_info')" style="font-weight:bold">print_info</a>
+Blanchard Kahn conditions are not satisfied: no stable equilibrium
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('DsgeSmoother', 'C:\dynare\4.5.6\matlab\DsgeSmoother.m', 108)" style="font-weight:bold">DsgeSmoother</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\DsgeSmoother.m',108,0)">line 108</a>)
+    print_info(info,options_.noprint, options_);
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('evaluate_smoother', 'C:\dynare\4.5.6\matlab\evaluate_smoother.m', 105)" style="font-weight:bold">evaluate_smoother</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\evaluate_smoother.m',105,0)">line 105</a>)
+    DsgeSmoother(parameters,dataset_.nobs,transpose(dataset_.data),dataset_info.missing.aindex,dataset_info.missing.state,M_,oo_,options_,bayestopt_,estim_params_);
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('FRBUS_mcap', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Models\FRBUS_mcap\FRBUS_mcap.m', 9248)" style="font-weight:bold">FRBUS_mcap</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Models\FRBUS_mcap\FRBUS_mcap.m',9248,0)">line 9248</a>)
+[oo_,M_,options_,bayestopt_]=evaluate_smoother('calibration',var_list_,M_,oo_,options_,bayestopt_,estim_params_);
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('dynare', 'C:\dynare\4.5.6\matlab\dynare.m', 235)" style="font-weight:bold">dynare</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\dynare.m',235,0)">line 235</a>)
+evalin('base',fname) ;
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('SolveCOPPs', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Toolkit\SolveCOPPs.m', 33)" style="font-weight:bold">SolveCOPPs</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Toolkit\SolveCOPPs.m',33,0)">line 33</a>)
+    dynare(filename_stub,'-DSMOOTHER');
+
+Error in <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Run_COPPs_edited', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Run_COPPs_edited.m', 63)" style="font-weight:bold">Run_COPPs_edited</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Run_COPPs_edited.m',63,0)">line 63</a>)
+projections = SolveCOPPs(params);
+} 

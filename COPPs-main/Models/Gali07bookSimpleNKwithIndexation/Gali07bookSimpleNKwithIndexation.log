@@ -1,0 +1,67 @@
+Starting Dynare (version 4.5.6).
+Starting preprocessing of the model file ...
+Found 22 equation(s).
+Evaluating expressions...done
+Computing static model derivatives:
+ - order 1
+Computing dynamic model derivatives:
+ - order 1
+ - order 2
+Processing outputs ...
+done
+Preprocessing completed.
+
+STEADY-STATE RESULTS:
+
+r         		 0
+c         		 0
+y         		 0
+mpn       		 0
+rw        		 0
+mctild    		 0
+mchat     		 0
+n         		 0
+pinf      		 0
+rr        		 0
+yn        		 0
+ye        		 0
+yngap     		 0
+yegap     		 0
+rn        		 0
+re        		 0
+a         		 0
+u         		 0
+g         		 0
+pinfqd    		 0
+pinfqdobs 		 0
+yegapobs  		 0
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+
+               0                0                0
+             0.9              0.9                0
+             0.9              0.9                0
+             0.9              0.9                0
+           1.131            1.111           0.2115
+           1.131            1.111          -0.2115
+        2.73e+16         2.73e+16                0
+       5.268e+16       -5.268e+16                0
+       8.494e+16        8.494e+16                0
+
+
+There are 5 eigenvalue(s) larger than 1 in modulus 
+for 5 forward-looking variable(s)
+
+The rank condition is verified.
+
+[Warning: Aggregate variance and sum of variances by shocks differ by more than 0.01 %] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('th_autocovariances', 'C:\dynare\4.5.6\matlab\th_autocovariances.m', 206)" style="font-weight:bold">th_autocovariances</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\th_autocovariances.m',206,0)">line 206</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('disp_th_moments', 'C:\dynare\4.5.6\matlab\disp_th_moments.m', 39)" style="font-weight:bold">disp_th_moments</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\disp_th_moments.m',39,0)">line 39</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('stoch_simul', 'C:\dynare\4.5.6\matlab\stoch_simul.m', 178)" style="font-weight:bold">stoch_simul</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\stoch_simul.m',178,0)">line 178</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Gali07bookSimpleNKwithIndexation', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Models\Gali07bookSimpleNKwithIndexation\Gali07bookSimpleNKwithIndexation.m', 305)" style="font-weight:bold">Gali07bookSimpleNKwithIndexation</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Models\Gali07bookSimpleNKwithIndexation\Gali07bookSimpleNKwithIndexation.m',305,0)">line 305</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('dynare', 'C:\dynare\4.5.6\matlab\dynare.m', 235)" style="font-weight:bold">dynare</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\dynare.m',235,0)">line 235</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('SolveCOPPs', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Toolkit\SolveCOPPs.m', 33)" style="font-weight:bold">SolveCOPPs</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Toolkit\SolveCOPPs.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Run_COPPs_Gali07bookSimpleNKwithIndexation', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Run_COPPs_Gali07bookSimpleNKwithIndexation.m', 88)" style="font-weight:bold">Run_COPPs_Gali07bookSimpleNKwithIndexation</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Run_COPPs_Gali07bookSimpleNKwithIndexation.m',88,0)">line 88</a>)] 
+Total computing time : 0h00m14s
+Note: warning(s) encountered in MATLAB/Octave code

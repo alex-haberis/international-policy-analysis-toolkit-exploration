@@ -1,0 +1,42 @@
+Starting Dynare (version 4.5.6).
+Starting preprocessing of the model file ...
+Substitution of endo lags >= 2: added 2 auxiliary variables and equations.
+Found 18 equation(s).
+Evaluating expressions...done
+Computing static model derivatives:
+ - order 1
+Computing dynamic model derivatives:
+ - order 1
+ - order 2
+Processing outputs ...
+done
+Preprocessing completed.
+
+EIGENVALUES:
+         Modulus             Real        Imaginary
+
+               0               -0                0
+               0               -0                0
+               0                0                0
+       7.378e-17        7.378e-17                0
+             0.8              0.8                0
+             0.9              0.9                0
+           1.153            1.132           0.2197
+           1.153            1.132          -0.2197
+
+
+There are 2 eigenvalue(s) larger than 1 in modulus 
+for 2 forward-looking variable(s)
+
+The rank condition is verified.
+
+[Warning: Aggregate variance and sum of variances by shocks differ by more than 0.01 %] 
+[> In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('th_autocovariances', 'C:\dynare\4.5.6\matlab\th_autocovariances.m', 206)" style="font-weight:bold">th_autocovariances</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\th_autocovariances.m',206,0)">line 206</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('disp_th_moments', 'C:\dynare\4.5.6\matlab\disp_th_moments.m', 39)" style="font-weight:bold">disp_th_moments</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\disp_th_moments.m',39,0)">line 39</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('stoch_simul', 'C:\dynare\4.5.6\matlab\stoch_simul.m', 178)" style="font-weight:bold">stoch_simul</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\stoch_simul.m',178,0)">line 178</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('GaliNK3_costpush_per', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Models\GaliNK3\GaliNK3_costpush_per.m', 277)" style="font-weight:bold">GaliNK3_costpush_per</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Models\GaliNK3\GaliNK3_costpush_per.m',277,0)">line 277</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('dynare', 'C:\dynare\4.5.6\matlab\dynare.m', 235)" style="font-weight:bold">dynare</a> (<a href="matlab: opentoline('C:\dynare\4.5.6\matlab\dynare.m',235,0)">line 235</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('SolveCOPPs', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Toolkit\SolveCOPPs.m', 33)" style="font-weight:bold">SolveCOPPs</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\Toolkit\SolveCOPPs.m',33,0)">line 33</a>)
+In <a href="matlab:matlab.internal.language.introspective.errorDocCallback('Run_COPPs_Fig_3_a', 'N:\Users\932731\InternationalOptimalPolicy\COPPs-main\IndividualProjections\Run_COPPs_Fig_3_a.m', 80)" style="font-weight:bold">Run_COPPs_Fig_3_a</a> (<a href="matlab: opentoline('N:\Users\932731\InternationalOptimalPolicy\COPPs-main\IndividualProjections\Run_COPPs_Fig_3_a.m',80,0)">line 80</a>)] 
+Total computing time : 0h00m07s
+Note: warning(s) encountered in MATLAB/Octave code

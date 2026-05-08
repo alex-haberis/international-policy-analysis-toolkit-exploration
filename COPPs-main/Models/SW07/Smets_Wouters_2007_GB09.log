@@ -1,0 +1,16 @@
+Starting Dynare (version 4.5.6).
+Starting preprocessing of the model file ...
+WARNING: in the 'steady_state_model' block, variable 'qeobs' is not assigned a value
+Substitution of endo lags >= 2: added 4 auxiliary variables and equations.
+Found 53 equation(s).
+Evaluating expressions...done
+Computing static model derivatives:
+ - order 1
+Computing dynamic model derivatives:
+ - order 1
+ - order 2
+Processing outputs ...
+done
+Preprocessing completed.
+Total computing time : 0h00m19s
+Note: 1 warning(s) encountered in the preprocessor
